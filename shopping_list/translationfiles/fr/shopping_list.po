@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: shopping-list-for-nextcloud\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-05-11 21:00+0000\n"
-"PO-Revision-Date: 2026-11-13 14:37\n"
+"PO-Revision-Date: 2026-11-30 09:12\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -292,12 +292,12 @@ msgstr "Tout supprimer"
 #. Asked before "Restore all" puts every checked-off item back on the list.
 #: src/components/ListView.vue
 msgid "Put all checked-off items back on the list?"
-msgstr ""
+msgstr "Remettre tous les éléments cochés dans la liste ?"
 
 #. Asked before "Delete all" removes every checked-off item.
 #: src/components/ListView.vue
 msgid "Delete all checked-off items? This cannot be undone."
-msgstr ""
+msgstr "Supprimer tous les éléments cochés ? Cette action est irréversible."
 
 #. Heading in the list's menu, above the three ways to order the open items.
 #: src/components/ListView.vue
@@ -667,7 +667,7 @@ msgstr "Déplacer vers une liste"
 
 #: src/components/ItemRow.vue
 msgid "Copy to list"
-msgstr ""
+msgstr "Copier vers une liste"
 
 #: src/components/ItemRow.vue
 msgid "Add image"
@@ -692,11 +692,11 @@ msgstr "invité"
 
 #: src/components/ItemRow.vue src/components/PublicListView.vue
 msgid "app"
-msgstr ""
+msgstr "application"
 
 #: src/components/ItemRow.vue src/components/PublicListView.vue
 msgid "{account}, through {label}"
-msgstr ""
+msgstr "{account}, via {label}"
 
 #: src/components/ItemRow.vue
 msgid "Uploading image…"
@@ -724,7 +724,7 @@ msgstr "Vous êtes hors ligne — le déplacement d'articles nécessite une conn
 
 #: src/stores/items.ts
 msgid "Failed to copy item"
-msgstr ""
+msgstr "Échec de la copie de l'élément"
 
 #: src/stores/items.ts
 msgid "Copied \"{name}\" to {list}"
@@ -845,7 +845,7 @@ msgstr "Disponible sur Google Play"
 #. Shown in a notification in place of the name of someone on a public link who gave none
 #: lib/Notification/Notifier.php
 msgid "A guest"
-msgstr ""
+msgstr "Un invité."
 
 #: lib/Notification/Notifier.php
 msgid "Someone"
