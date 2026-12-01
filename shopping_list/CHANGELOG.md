@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a "Guests must give a name" option for public links that can edit,
   with it on a guest has to enter their name before they can add or check off
   items. It is off by default so existing links work as before (#74)
+- Undo after deleting an item, Delete all and Restore all. The change shows
+  straight away with an Undo button in the corner for 10 seconds, and it is
+  only sent to the server once that goes, so Undo puts everything back as it
+  was, who ticked an item included (#62)
 
 ### Fixed
 - On a public link the checked off items now show their area and follow the

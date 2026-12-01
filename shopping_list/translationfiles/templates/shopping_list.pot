@@ -305,7 +305,7 @@ msgstr ""
 
 #. Asked before "Delete all" removes every checked-off item.
 #: src/components/ListView.vue
-msgid "Delete all checked-off items? This cannot be undone."
+msgid "Delete all checked-off items?"
 msgstr ""
 
 #. Heading in the list's menu, above the three ways to order the open items.
@@ -497,6 +497,25 @@ msgstr ""
 #: src/stores/items.ts
 msgid "Failed to uncheck items"
 msgstr ""
+
+#. Shown with an Undo button after one item is deleted.
+#: src/stores/items.ts
+msgid "\"{name}\" deleted"
+msgstr ""
+
+#. Shown with an Undo button after "Delete all" removes the checked-off items.
+#: src/stores/items.ts
+msgid "%n checked-off item deleted"
+msgid_plural "%n checked-off items deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Shown with an Undo button after "Restore all" puts checked-off items back.
+#: src/stores/items.ts
+msgid "%n item put back on the list"
+msgid_plural "%n items put back on the list"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/stores/lists.ts
 msgid "Failed to load shopping lists"
