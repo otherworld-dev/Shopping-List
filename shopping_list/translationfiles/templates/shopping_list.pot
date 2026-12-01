@@ -126,6 +126,14 @@ msgstr ""
 msgid "Your name (optional)"
 msgstr ""
 
+#: src/components/PublicListView.vue
+msgid "Your name"
+msgstr ""
+
+#: src/components/PublicListView.vue
+msgid "Enter your name to add or check off items"
+msgstr ""
+
 #: src/components/ItemEditor.vue
 msgid "Add an item or paste a list..."
 msgstr ""
@@ -448,6 +456,10 @@ msgstr ""
 
 #: src/components/ShareDialog.vue
 msgid "Show members' names"
+msgstr ""
+
+#: src/components/ShareDialog.vue
+msgid "Guests must give a name"
 msgstr ""
 
 #: src/components/TagInput.vue

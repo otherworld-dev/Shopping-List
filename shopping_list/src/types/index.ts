@@ -77,6 +77,7 @@ export interface ListShare {
 	expiresAt?: string | null
 	code?: string | null
 	showNames?: boolean
+	requireGuestName?: boolean
 }
 
 export interface ShopArea {

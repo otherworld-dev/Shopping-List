@@ -1,11 +1,11 @@
 
-.public-list h2[data-v-4f4ea4b2] {
+.public-list h2[data-v-d7d6fc06] {
 	margin: 0 0 16px;
 	font-size: 1.5em;
 	font-weight: 700;
 	color: var(--color-main-text, #fff);
 }
-.public-list__guest-name[data-v-4f4ea4b2] {
+.public-list__guest-name[data-v-d7d6fc06] {
 	width: 100%;
 	height: 32px;
 	margin: 0 0 8px;
@@ -17,7 +17,15 @@
 	font-size: 0.9em;
 	box-sizing: border-box;
 }
-.public-list__by[data-v-4f4ea4b2] {
+.public-list__guest-name--missing[data-v-d7d6fc06] {
+	border-color: var(--color-error, #e9322d);
+}
+.public-list__name-needed[data-v-d7d6fc06] {
+	margin: -4px 0 8px;
+	color: var(--color-error-text, var(--color-error, #e9322d));
+	font-size: 0.9em;
+}
+.public-list__by[data-v-d7d6fc06] {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
@@ -30,13 +38,13 @@
 }
 
 /* Only the name gets cut short; the guest mark always stays in view */
-.public-list__by-name[data-v-4f4ea4b2] {
+.public-list__by-name[data-v-d7d6fc06] {
 	min-width: 0;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 }
-.public-list__by-guest[data-v-4f4ea4b2] {
+.public-list__by-guest[data-v-d7d6fc06] {
 	flex: 0 0 auto;
 	padding: 0 5px;
 	border: 1px solid var(--color-border-dark, rgba(255, 255, 255, 0.3));
@@ -45,17 +53,17 @@
 }
 
 /* An app's mark, kept apart from a guest's at a glance */
-.public-list__by-app[data-v-4f4ea4b2] {
+.public-list__by-app[data-v-d7d6fc06] {
 	border-style: dashed;
 }
 
 /* On a phone the person's name goes on its own line under the item, so the
    item's own name keeps its room next to the quantity, area and menu */
 @media (max-width: 600px) {
-.public-list__item.public-list__item--with-by[data-v-4f4ea4b2] {
+.public-list__item.public-list__item--with-by[data-v-d7d6fc06] {
 		flex-wrap: wrap;
 }
-.public-list__item--with-by .public-list__by[data-v-4f4ea4b2] {
+.public-list__item--with-by .public-list__by[data-v-d7d6fc06] {
 		order: 1;
 		flex: 0 0 100%;
 		max-width: none;
@@ -64,14 +72,14 @@
 		padding-inline-start: 32px;
 }
 }
-.public-list__card[data-v-4f4ea4b2] {
+.public-list__card[data-v-d7d6fc06] {
 	border: 1px solid var(--color-border, rgba(255, 255, 255, 0.15));
 	border-radius: var(--border-radius-large, 10px);
 	background-color: var(--color-main-background, rgba(0, 0, 0, 0.35));
 	backdrop-filter: blur(10px);
 	overflow: hidden;
 }
-.public-list__editor[data-v-4f4ea4b2] {
+.public-list__editor[data-v-d7d6fc06] {
 	display: flex;
 	align-items: center;
 	height: 42px;
@@ -80,7 +88,7 @@
 	border-bottom: 1px solid var(--color-border, rgba(255, 255, 255, 0.1));
 	padding: 0 4px 0 0;
 }
-.public-list__editor-plus[data-v-4f4ea4b2] {
+.public-list__editor-plus[data-v-d7d6fc06] {
 	flex: 0 0 auto;
 	font-size: 1.2em;
 	color: var(--color-primary-element);
@@ -88,7 +96,7 @@
 	user-select: none;
 	font-weight: 700;
 }
-.public-list__editor-input[data-v-4f4ea4b2] {
+.public-list__editor-input[data-v-d7d6fc06] {
 	flex: 1 1 0%;
 	min-width: 0;
 	height: 100%;
@@ -99,21 +107,21 @@
 	outline: none;
 	padding: 0;
 }
-.public-list__editor-input[data-v-4f4ea4b2]::placeholder {
+.public-list__editor-input[data-v-d7d6fc06]::placeholder {
 	color: var(--color-text-maxcontrast);
 	font-style: italic;
 }
-.public-list__loading[data-v-4f4ea4b2] {
+.public-list__loading[data-v-d7d6fc06] {
 	display: flex;
 	justify-content: center;
 	padding: 40px;
 }
-.public-list__empty[data-v-4f4ea4b2] {
+.public-list__empty[data-v-d7d6fc06] {
 	padding: 40px;
 	text-align: center;
 	color: var(--color-text-maxcontrast);
 }
-.public-list__area-group[data-v-4f4ea4b2] {
+.public-list__area-group[data-v-d7d6fc06] {
 	border-top: 1px solid var(--color-border);
 }
 
@@ -122,7 +130,7 @@
    rules are specific enough to beat a single class: they would paint the
    left border near-black and flash the background white on press. The card
    and group classes in front keep these rules ahead without !important. */
-.public-list__card .public-list__area-group > button.public-list__area-header[data-v-4f4ea4b2] {
+.public-list__card .public-list__area-group > button.public-list__area-header[data-v-d7d6fc06] {
 	display: flex;
 	align-items: center;
 	gap: 6px;
@@ -141,14 +149,14 @@
 	text-align: start;
 	cursor: pointer;
 }
-.public-list__card .public-list__area-group > button.public-list__area-header[data-v-4f4ea4b2]:is(:hover, :focus, :active) {
+.public-list__card .public-list__area-group > button.public-list__area-header[data-v-d7d6fc06]:is(:hover, :focus, :active) {
 	border-inline-start-color: var(--color-border-dark, rgba(255, 255, 255, 0.2));
 	color: inherit;
 }
-.public-list__card .public-list__area-group > button.public-list__area-header[data-v-4f4ea4b2]:is(:hover, :active) {
+.public-list__card .public-list__area-group > button.public-list__area-header[data-v-d7d6fc06]:is(:hover, :active) {
 	background-color: var(--color-background-darker, rgba(0, 0, 0, 0.3));
 }
-.public-list__card .public-list__area-group > button.public-list__area-header[data-v-4f4ea4b2]:focus-visible {
+.public-list__card .public-list__area-group > button.public-list__area-header[data-v-d7d6fc06]:focus-visible {
 	outline: 2px solid var(--color-main-text, #fff);
 	outline-offset: -2px;
 }
@@ -156,7 +164,7 @@
 /* The icon wrapper is a 34px box by default, sized for a clickable icon on
    its own. Here it sits inside the header button, so it shrinks to the
    glyph. The header class in front outranks the wrapper's own rule. */
-.public-list__area-header .public-list__area-chevron[data-v-4f4ea4b2] {
+.public-list__area-header .public-list__area-chevron[data-v-d7d6fc06] {
 	display: flex;
 	flex: 0 0 auto;
 	align-items: center;
@@ -168,18 +176,18 @@
 	color: var(--color-text-maxcontrast);
 	transition: transform 0.15s ease;
 }
-.public-list__area-chevron--collapsed[data-v-4f4ea4b2] {
+.public-list__area-chevron--collapsed[data-v-d7d6fc06] {
 	transform: rotate(-90deg);
 }
-.public-list__area-chevron--collapsed[data-v-4f4ea4b2]:dir(rtl) {
+.public-list__area-chevron--collapsed[data-v-d7d6fc06]:dir(rtl) {
 	transform: rotate(90deg);
 }
 @media (prefers-reduced-motion: reduce) {
-.public-list__area-header .public-list__area-chevron[data-v-4f4ea4b2] {
+.public-list__area-header .public-list__area-chevron[data-v-d7d6fc06] {
 		transition: none;
 }
 }
-.public-list__area-name[data-v-4f4ea4b2] {
+.public-list__area-name[data-v-d7d6fc06] {
 	min-width: 0;
 	overflow-wrap: anywhere;
 	font-size: 0.8em;
@@ -188,21 +196,21 @@
 	letter-spacing: 0.5px;
 	color: var(--color-text-maxcontrast);
 }
-.public-list__area-name--muted[data-v-4f4ea4b2] {
+.public-list__area-name--muted[data-v-d7d6fc06] {
 	font-weight: 500;
 }
-.public-list__area-count[data-v-4f4ea4b2] {
+.public-list__area-count[data-v-d7d6fc06] {
 	flex: 0 0 auto;
 	color: var(--color-text-maxcontrast);
 	font-size: 0.75em;
 	opacity: 0.7;
 }
-.public-list__items[data-v-4f4ea4b2] {
+.public-list__items[data-v-d7d6fc06] {
 	display: flex;
 	flex-direction: column;
 	min-width: 0;
 }
-.public-list__item[data-v-4f4ea4b2] {
+.public-list__item[data-v-d7d6fc06] {
 	display: flex;
 	align-items: center;
 	min-width: 0;
@@ -212,17 +220,17 @@
 	gap: 0;
 	color: var(--color-main-text, #fff);
 }
-.public-list__item[data-v-4f4ea4b2]:last-child {
+.public-list__item[data-v-d7d6fc06]:last-child {
 	border-bottom: none;
 }
-.public-list__check[data-v-4f4ea4b2] {
+.public-list__check[data-v-d7d6fc06] {
 	flex: 0 0 auto;
 	display: flex;
 	align-items: center;
 	padding: 0 10px 0 4px;
 	cursor: pointer;
 }
-.public-list__check input[type="checkbox"][data-v-4f4ea4b2] {
+.public-list__check input[type="checkbox"][data-v-d7d6fc06] {
 	width: 18px;
 	height: 18px;
 	cursor: pointer;
@@ -232,7 +240,7 @@
 
 /* Thumbnail. The card and item classes in front keep these rules ahead of
    Nextcloud's global button styling without !important. */
-.public-list .public-list__item > button.public-list__thumb[data-v-4f4ea4b2] {
+.public-list .public-list__item > button.public-list__thumb[data-v-d7d6fc06] {
 	flex: 0 0 auto;
 	display: flex;
 	align-items: center;
@@ -248,38 +256,38 @@
 	overflow: hidden;
 	cursor: zoom-in;
 }
-.public-list .public-list__item > button.public-list__thumb[data-v-4f4ea4b2]:is(:hover, :focus, :active) {
+.public-list .public-list__item > button.public-list__thumb[data-v-d7d6fc06]:is(:hover, :focus, :active) {
 	background-color: var(--color-background-dark, rgba(0, 0, 0, 0.2));
 }
-.public-list .public-list__item > button.public-list__thumb[data-v-4f4ea4b2]:focus-visible {
+.public-list .public-list__item > button.public-list__thumb[data-v-d7d6fc06]:focus-visible {
 	outline: 2px solid var(--color-main-text, #fff);
 	outline-offset: 1px;
 }
-.public-list__thumb img[data-v-4f4ea4b2] {
+.public-list__thumb img[data-v-d7d6fc06] {
 	display: block;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
-.public-list__quantity[data-v-4f4ea4b2] {
+.public-list__quantity[data-v-d7d6fc06] {
 	flex: 0 0 auto;
 	color: var(--color-text-maxcontrast);
 	font-size: 0.85em;
 	white-space: nowrap;
 	padding-inline-end: 8px;
 }
-.public-list__name[data-v-4f4ea4b2] {
+.public-list__name[data-v-d7d6fc06] {
 	flex: 1 1 0%;
 	min-width: 0;
 	font-size: 0.95em;
 	padding-inline-end: 8px;
 	overflow-wrap: anywhere;
 }
-.public-list__name--checked[data-v-4f4ea4b2] {
+.public-list__name--checked[data-v-d7d6fc06] {
 	text-decoration: line-through;
 	color: var(--color-text-maxcontrast);
 }
-.public-list__area[data-v-4f4ea4b2] {
+.public-list__area[data-v-d7d6fc06] {
 	display: inline-flex;
 	align-items: center;
 	gap: 5px;
@@ -292,16 +300,16 @@
 	white-space: nowrap;
 	padding: 0 8px;
 }
-.public-list__area-dot[data-v-4f4ea4b2] {
+.public-list__area-dot[data-v-d7d6fc06] {
 	width: 6px;
 	height: 6px;
 	border-radius: 50%;
 	flex-shrink: 0;
 }
-.public-list__bought[data-v-4f4ea4b2] {
+.public-list__bought[data-v-d7d6fc06] {
 	margin-top: 20px;
 }
-.public-list__bought h3[data-v-4f4ea4b2] {
+.public-list__bought h3[data-v-d7d6fc06] {
 	margin: 0 0 8px;
 	font-size: 0.9em;
 	color: var(--color-text-maxcontrast);
@@ -309,10 +317,10 @@
 	cursor: pointer;
 	user-select: none;
 }
-.public-list__toggle[data-v-4f4ea4b2] {
+.public-list__toggle[data-v-d7d6fc06] {
 	margin-inline-start: 4px;
 }
-.public-list__bought-card[data-v-4f4ea4b2] {
+.public-list__bought-card[data-v-d7d6fc06] {
 	border: 1px solid var(--color-border, rgba(255, 255, 255, 0.15));
 	border-radius: var(--border-radius-large, 10px);
 	background-color: var(--color-main-background, rgba(0, 0, 0, 0.35));
@@ -336,37 +344,37 @@
 	max-width: 100% !important;
 }
 
-.public-app[data-v-2cb5ca96] {
+.public-app[data-v-d1c15bfb] {
 	max-width: 600px;
 	margin: 0 auto;
 	padding: 40px 20px 160px;
 	width: 100%;
 }
-.public-app__loading[data-v-2cb5ca96] {
+.public-app__loading[data-v-d1c15bfb] {
 	display: flex;
 	justify-content: center;
 	padding: 60px;
 }
-.public-app__password[data-v-2cb5ca96] {
+.public-app__password[data-v-d1c15bfb] {
 	display: flex;
 	justify-content: center;
 	padding-top: 80px;
 }
-.public-app__password-card[data-v-2cb5ca96] {
+.public-app__password-card[data-v-d1c15bfb] {
 	text-align: center;
 	max-width: 360px;
 	width: 100%;
 }
-.public-app__password-card h2[data-v-2cb5ca96] {
+.public-app__password-card h2[data-v-d1c15bfb] {
 	margin: 0 0 8px;
 	font-size: 1.3em;
 }
-.public-app__password-card p[data-v-2cb5ca96] {
+.public-app__password-card p[data-v-d1c15bfb] {
 	color: var(--color-text-maxcontrast);
 	margin: 0 0 20px;
 	font-size: 0.9em;
 }
-.public-app__password-input[data-v-2cb5ca96] {
+.public-app__password-input[data-v-d1c15bfb] {
 	width: 100%;
 	height: 42px;
 	padding: 0 14px;
@@ -379,10 +387,10 @@
 	box-sizing: border-box;
 	margin-bottom: 12px;
 }
-.public-app__password-input[data-v-2cb5ca96]:focus {
+.public-app__password-input[data-v-d1c15bfb]:focus {
 	border-color: var(--color-primary-element);
 }
-.public-app__password-btn[data-v-2cb5ca96] {
+.public-app__password-btn[data-v-d1c15bfb] {
 	width: 100%;
 	height: 42px;
 	background: var(--color-primary-element);
@@ -393,28 +401,28 @@
 	font-weight: 600;
 	cursor: pointer;
 }
-.public-app__password-btn[data-v-2cb5ca96]:disabled {
+.public-app__password-btn[data-v-d1c15bfb]:disabled {
 	opacity: 0.5;
 	cursor: default;
 }
-.public-app__password-error[data-v-2cb5ca96] {
+.public-app__password-error[data-v-d1c15bfb] {
 	color: var(--color-error);
 	font-size: 0.9em;
 	margin-top: 12px;
 }
-.public-app__error[data-v-2cb5ca96] {
+.public-app__error[data-v-d1c15bfb] {
 	text-align: center;
 	padding-top: 80px;
 }
-.public-app__error h2[data-v-2cb5ca96] {
+.public-app__error h2[data-v-d1c15bfb] {
 	margin: 0 0 8px;
 	font-size: 1.3em;
 }
-.public-app__error p[data-v-2cb5ca96] {
+.public-app__error p[data-v-d1c15bfb] {
 	color: var(--color-text-maxcontrast);
 	font-size: 0.9em;
 }
-.public-app__open-in-app[data-v-2cb5ca96] {
+.public-app__open-in-app[data-v-d1c15bfb] {
 	display: block;
 	margin: 0 0 20px;
 	padding: 10px 14px;

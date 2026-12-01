@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Added a "Guests must give a name" option for public links that can edit,
+  with it on a guest has to enter their name before they can add or check off
+  items. It is off by default so existing links work as before (#74)
+
 ### Fixed
 - On a public link the checked off items now show their area and follow the
   list's area order, the same as in the app, rather than sitting in the order

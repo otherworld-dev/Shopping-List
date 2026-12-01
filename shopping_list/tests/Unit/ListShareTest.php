@@ -35,4 +35,15 @@ class ListShareTest extends TestCase {
 		self::assertFalse($share->showsNames());
 		self::assertFalse($share->jsonSerialize()['showNames']);
 	}
+
+	public function testALinkLeavesGuestNamesOptionalUntilTurnedOn(): void {
+		$share = new ListShare();
+		$share->setSharedWithType(3);
+		self::assertFalse($share->requiresGuestName());
+		self::assertFalse($share->jsonSerialize()['requireGuestName']);
+
+		$share->setRequireGuestName(true);
+		self::assertTrue($share->requiresGuestName());
+		self::assertTrue($share->jsonSerialize()['requireGuestName']);
+	}
 }

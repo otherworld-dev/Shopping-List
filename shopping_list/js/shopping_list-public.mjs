@@ -1,6 +1,6 @@
 const appName = "shopping_list";
 const appVersion = "1.15.0";
-import { aS as browserStorage, l as defineComponent, ak as translate, aV as useCollapsedAreas, aA as onMounted, bj as publicApi, J as ref, aO as createIngredientParser, an as getParsingPack, o as openBlock, c as createElementBlock, b as createBaseVNode, t as toDisplayString, w as withDirectives, aE as vModelText, y as unref, k as createCommentVNode, aC as withKeys, aD as withModifiers, d as createVNode, g as NcLoadingIcon, F as Fragment, D as renderList, aF as normalizeStyle, n as normalizeClass, aZ as mdiChevronDown, a as NcIconSvgWrapper, a_ as vShow, K as createTextVNode, i as createBlock, aJ as ImageViewer, I as computed, bk as publicItemImageUrl, aL as attribution, as as tickFrom, ar as NO_TICK, aK as Permission, b1 as sortBought, al as getLanguage, ay as _export_sfc, ah as loadState, bg as createPinia, bh as offlinePersistPlugin, bi as createApp } from "./useCollapsedAreas-BRPIqrvu.chunk.mjs";
+import { aS as browserStorage, l as defineComponent, ak as translate, aV as useCollapsedAreas, aA as onMounted, bj as publicApi, J as ref, at as watch, aO as createIngredientParser, an as getParsingPack, o as openBlock, c as createElementBlock, b as createBaseVNode, t as toDisplayString, w as withDirectives, aE as vModelText, y as unref, n as normalizeClass, k as createCommentVNode, aC as withKeys, aD as withModifiers, d as createVNode, g as NcLoadingIcon, F as Fragment, D as renderList, aF as normalizeStyle, aZ as mdiChevronDown, a as NcIconSvgWrapper, a_ as vShow, K as createTextVNode, i as createBlock, aJ as ImageViewer, I as computed, bk as publicItemImageUrl, aL as attribution, as as tickFrom, ar as NO_TICK, aK as Permission, b1 as sortBought, al as getLanguage, ay as _export_sfc, ah as loadState, bg as createPinia, bh as offlinePersistPlugin, bi as createApp } from "./useCollapsedAreas-BRPIqrvu.chunk.mjs";
 const KEY = "shopping_list_guest_name";
 function readGuestName(storage = browserStorage()) {
   try {
@@ -20,75 +20,81 @@ function writeGuestName(name, storage = browserStorage()) {
   }
 }
 const _hoisted_1$1 = { class: "public-list" };
-const _hoisted_2$1 = ["placeholder", "aria-label"];
-const _hoisted_3$1 = { class: "public-list__card" };
-const _hoisted_4$1 = {
+const _hoisted_2$1 = ["required", "aria-invalid", "aria-describedby", "placeholder", "aria-label"];
+const _hoisted_3$1 = {
+  key: 1,
+  id: "public-list-name-needed",
+  role: "alert",
+  class: "public-list__name-needed"
+};
+const _hoisted_4$1 = { class: "public-list__card" };
+const _hoisted_5$1 = {
   key: 0,
   class: "public-list__editor"
 };
-const _hoisted_5$1 = ["placeholder", "onKeydown"];
-const _hoisted_6$1 = {
+const _hoisted_6$1 = ["placeholder", "onKeydown"];
+const _hoisted_7$1 = {
   key: 1,
   class: "public-list__loading"
 };
-const _hoisted_7$1 = {
+const _hoisted_8$1 = {
   key: 0,
   class: "public-list__empty"
 };
-const _hoisted_8$1 = ["aria-expanded", "aria-controls", "onClick"];
-const _hoisted_9$1 = { class: "public-list__area-count" };
-const _hoisted_10 = ["id"];
-const _hoisted_11 = { class: "public-list__check" };
-const _hoisted_12 = ["checked", "disabled", "onChange"];
-const _hoisted_13 = ["aria-label", "onClick"];
-const _hoisted_14 = ["src", "onError"];
-const _hoisted_15 = {
+const _hoisted_9$1 = ["aria-expanded", "aria-controls", "onClick"];
+const _hoisted_10 = { class: "public-list__area-count" };
+const _hoisted_11 = ["id"];
+const _hoisted_12 = { class: "public-list__check" };
+const _hoisted_13 = ["checked", "disabled", "onChange"];
+const _hoisted_14 = ["aria-label", "onClick"];
+const _hoisted_15 = ["src", "onError"];
+const _hoisted_16 = {
   key: 1,
   class: "public-list__quantity"
 };
-const _hoisted_16 = ["title"];
-const _hoisted_17 = { class: "public-list__by-name" };
-const _hoisted_18 = {
+const _hoisted_17 = ["title"];
+const _hoisted_18 = { class: "public-list__by-name" };
+const _hoisted_19 = {
   key: 0,
   class: "public-list__by-guest"
 };
-const _hoisted_19 = {
+const _hoisted_20 = {
   key: 1,
   class: "public-list__by-guest public-list__by-app"
 };
-const _hoisted_20 = {
+const _hoisted_21 = {
   key: 3,
   class: "public-list__area"
 };
-const _hoisted_21 = {
-  key: 1,
+const _hoisted_22 = {
+  key: 2,
   class: "public-list__bought"
 };
-const _hoisted_22 = { class: "public-list__toggle" };
-const _hoisted_23 = {
+const _hoisted_23 = { class: "public-list__toggle" };
+const _hoisted_24 = {
   key: 0,
   class: "public-list__bought-card"
 };
-const _hoisted_24 = { class: "public-list__check" };
-const _hoisted_25 = ["disabled", "onChange"];
-const _hoisted_26 = ["aria-label", "onClick"];
-const _hoisted_27 = ["src", "onError"];
-const _hoisted_28 = {
+const _hoisted_25 = { class: "public-list__check" };
+const _hoisted_26 = ["disabled", "onChange"];
+const _hoisted_27 = ["aria-label", "onClick"];
+const _hoisted_28 = ["src", "onError"];
+const _hoisted_29 = {
   key: 1,
   class: "public-list__quantity"
 };
-const _hoisted_29 = { class: "public-list__name public-list__name--checked" };
-const _hoisted_30 = ["title"];
-const _hoisted_31 = { class: "public-list__by-name" };
-const _hoisted_32 = {
+const _hoisted_30 = { class: "public-list__name public-list__name--checked" };
+const _hoisted_31 = ["title"];
+const _hoisted_32 = { class: "public-list__by-name" };
+const _hoisted_33 = {
   key: 0,
   class: "public-list__by-guest"
 };
-const _hoisted_33 = {
+const _hoisted_34 = {
   key: 1,
   class: "public-list__by-guest public-list__by-app"
 };
-const _hoisted_34 = {
+const _hoisted_35 = {
   key: 3,
   class: "public-list__area"
 };
@@ -97,7 +103,8 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
   props: {
     token: {},
     title: {},
-    permission: {}
+    permission: {},
+    requireGuestName: { type: Boolean }
   },
   setup(__props) {
     const props = __props;
@@ -183,7 +190,30 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
       }
     });
     const guestName = ref(readGuestName());
-    const yourNameText = translate("shopping_list", "Your name (optional)");
+    const guestNameRef = ref(null);
+    const nameRequired = ref(props.requireGuestName === true);
+    const nameMissing = ref(false);
+    const yourNameText = computed(() => nameRequired.value ? translate("shopping_list", "Your name") : translate("shopping_list", "Your name (optional)"));
+    const nameNeededText = translate("shopping_list", "Enter your name to add or check off items");
+    watch(guestName, (name) => {
+      if (name.trim()) nameMissing.value = false;
+    });
+    function nameToSend() {
+      const name = guestName.value.trim();
+      if (name) return name;
+      if (!nameRequired.value) return void 0;
+      nameMissing.value = true;
+      guestNameRef.value?.focus();
+      return null;
+    }
+    function refusedForName(e) {
+      const err = e;
+      if (err.response?.status !== 400 || err.response.data?.ocs?.data?.message !== "Name required") return false;
+      nameRequired.value = true;
+      nameMissing.value = true;
+      guestNameRef.value?.focus();
+      return true;
+    }
     const guestText = translate("shopping_list", "guest");
     const appText = translate("shopping_list", "app");
     function byline(item) {
@@ -201,27 +231,36 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
       if (!line) return;
       const { name, quantity } = parseIngredient(line);
       if (!name) return;
+      const who = nameToSend();
+      if (who === null) return;
       newItemName.value = "";
       try {
         const amount = quantity ? { quantity, quantityExplicit: true } : {};
-        const response = await publicApi.createItem(props.token, { name, ...amount, guestName: guestName.value.trim() || void 0 });
+        const response = await publicApi.createItem(props.token, { name, ...amount, guestName: who });
         items.value.push(response.data.ocs.data);
       } catch (e) {
+        if (refusedForName(e)) {
+          newItemName.value = line;
+          return;
+        }
         console.error("Failed to add item", e);
       }
       editorRef.value?.focus();
     }
     async function onToggleCheck(item) {
       const newChecked = !item.checked;
+      const who = newChecked ? nameToSend() : void 0;
+      if (who === null) return;
       const previousTick = tickFrom(item);
       item.checked = newChecked;
       if (!newChecked) {
         Object.assign(item, NO_TICK);
       }
       try {
-        const response = await publicApi.checkItem(props.token, item.id, newChecked, guestName.value.trim() || void 0);
+        const response = await publicApi.checkItem(props.token, item.id, newChecked, who);
         Object.assign(item, tickFrom(response.data.ocs.data));
-      } catch {
+      } catch (e) {
+        refusedForName(e);
         item.checked = !newChecked;
         Object.assign(item, previousTick);
       }
@@ -231,19 +270,25 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
         createBaseVNode("h2", null, toDisplayString(__props.title), 1),
         canEdit.value ? withDirectives((openBlock(), createElementBlock("input", {
           key: 0,
+          ref_key: "guestNameRef",
+          ref: guestNameRef,
           "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => guestName.value = $event),
           type: "text",
           maxlength: "40",
           autocomplete: "nickname",
-          placeholder: unref(yourNameText),
-          "aria-label": unref(yourNameText),
-          class: "public-list__guest-name",
+          required: nameRequired.value,
+          "aria-invalid": nameMissing.value,
+          "aria-describedby": nameMissing.value ? "public-list-name-needed" : void 0,
+          placeholder: yourNameText.value,
+          "aria-label": yourNameText.value,
+          class: normalizeClass(["public-list__guest-name", { "public-list__guest-name--missing": nameMissing.value }]),
           onChange: _cache[1] || (_cache[1] = ($event) => unref(writeGuestName)(guestName.value))
-        }, null, 40, _hoisted_2$1)), [
+        }, null, 42, _hoisted_2$1)), [
           [vModelText, guestName.value]
         ]) : createCommentVNode("", true),
-        createBaseVNode("div", _hoisted_3$1, [
-          canEdit.value ? (openBlock(), createElementBlock("div", _hoisted_4$1, [
+        nameMissing.value ? (openBlock(), createElementBlock("p", _hoisted_3$1, toDisplayString(unref(nameNeededText)), 1)) : createCommentVNode("", true),
+        createBaseVNode("div", _hoisted_4$1, [
+          canEdit.value ? (openBlock(), createElementBlock("div", _hoisted_5$1, [
             _cache[5] || (_cache[5] = createBaseVNode("span", { class: "public-list__editor-plus" }, "+", -1)),
             withDirectives(createBaseVNode("input", {
               ref_key: "editorRef",
@@ -254,14 +299,14 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
               placeholder: unref(addItemText),
               class: "public-list__editor-input",
               onKeydown: withKeys(withModifiers(onAddItem, ["prevent"]), ["enter"])
-            }, null, 40, _hoisted_5$1), [
+            }, null, 40, _hoisted_6$1), [
               [vModelText, newItemName.value]
             ])
           ])) : createCommentVNode("", true),
-          loading.value ? (openBlock(), createElementBlock("div", _hoisted_6$1, [
+          loading.value ? (openBlock(), createElementBlock("div", _hoisted_7$1, [
             createVNode(unref(NcLoadingIcon))
           ])) : (openBlock(), createElementBlock(Fragment, { key: 2 }, [
-            uncheckedItems.value.length === 0 && checkedItems.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_7$1, toDisplayString(unref(emptyText)), 1)) : createCommentVNode("", true),
+            uncheckedItems.value.length === 0 && checkedItems.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_8$1, toDisplayString(unref(emptyText)), 1)) : createCommentVNode("", true),
             (openBlock(true), createElementBlock(Fragment, null, renderList(areaGroups.value, (group) => {
               return openBlock(), createElementBlock("div", {
                 key: group.areaId ?? "none",
@@ -284,8 +329,8 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
                   createBaseVNode("span", {
                     class: normalizeClass(["public-list__area-name", { "public-list__area-name--muted": !group.areaName }])
                   }, toDisplayString(group.areaName || unref(uncategorizedText)), 3),
-                  createBaseVNode("span", _hoisted_9$1, toDisplayString(group.items.length), 1)
-                ], 12, _hoisted_8$1)) : createCommentVNode("", true),
+                  createBaseVNode("span", _hoisted_10, toDisplayString(group.items.length), 1)
+                ], 12, _hoisted_9$1)) : createCommentVNode("", true),
                 withDirectives(createBaseVNode("div", {
                   id: groupElementId(group),
                   class: "public-list__items"
@@ -295,13 +340,13 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
                       key: item.id,
                       class: normalizeClass(["public-list__item", { "public-list__item--checked": item.checked, "public-list__item--with-by": byline(item) }])
                     }, [
-                      createBaseVNode("label", _hoisted_11, [
+                      createBaseVNode("label", _hoisted_12, [
                         createBaseVNode("input", {
                           type: "checkbox",
                           checked: item.checked,
                           disabled: !canEdit.value,
                           onChange: ($event) => onToggleCheck(item)
-                        }, null, 40, _hoisted_12)
+                        }, null, 40, _hoisted_13)
                       ]),
                       thumbUrl(item) ? (openBlock(), createElementBlock("button", {
                         key: 0,
@@ -317,9 +362,9 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
                           loading: "lazy",
                           decoding: "async",
                           onError: ($event) => brokenThumbs.value.add(item.id)
-                        }, null, 40, _hoisted_14)
-                      ], 8, _hoisted_13)) : createCommentVNode("", true),
-                      item.quantity ? (openBlock(), createElementBlock("span", _hoisted_15, toDisplayString(item.quantity) + toDisplayString(item.unit ? " " + item.unit : ""), 1)) : createCommentVNode("", true),
+                        }, null, 40, _hoisted_15)
+                      ], 8, _hoisted_14)) : createCommentVNode("", true),
+                      item.quantity ? (openBlock(), createElementBlock("span", _hoisted_16, toDisplayString(item.quantity) + toDisplayString(item.unit ? " " + item.unit : ""), 1)) : createCommentVNode("", true),
                       createBaseVNode("span", {
                         class: normalizeClass(["public-list__name", { "public-list__name--checked": item.checked }])
                       }, toDisplayString(item.name), 3),
@@ -328,10 +373,10 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
                         class: "public-list__by",
                         title: bylineTitle(item)
                       }, [
-                        createBaseVNode("span", _hoisted_17, toDisplayString(byline(item).name), 1),
-                        byline(item).guest ? (openBlock(), createElementBlock("span", _hoisted_18, toDisplayString(unref(guestText)), 1)) : byline(item).app ? (openBlock(), createElementBlock("span", _hoisted_19, toDisplayString(unref(appText)), 1)) : createCommentVNode("", true)
-                      ], 8, _hoisted_16)) : createCommentVNode("", true),
-                      getAreaName(item.shopAreaId) ? (openBlock(), createElementBlock("span", _hoisted_20, [
+                        createBaseVNode("span", _hoisted_18, toDisplayString(byline(item).name), 1),
+                        byline(item).guest ? (openBlock(), createElementBlock("span", _hoisted_19, toDisplayString(unref(guestText)), 1)) : byline(item).app ? (openBlock(), createElementBlock("span", _hoisted_20, toDisplayString(unref(appText)), 1)) : createCommentVNode("", true)
+                      ], 8, _hoisted_17)) : createCommentVNode("", true),
+                      getAreaName(item.shopAreaId) ? (openBlock(), createElementBlock("span", _hoisted_21, [
                         getAreaColor(item.shopAreaId) ? (openBlock(), createElementBlock("span", {
                           key: 0,
                           class: "public-list__area-dot",
@@ -341,33 +386,33 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
                       ])) : createCommentVNode("", true)
                     ], 2);
                   }), 128))
-                ], 8, _hoisted_10), [
+                ], 8, _hoisted_11), [
                   [vShow, !isGroupCollapsed(group)]
                 ])
               ]);
             }), 128))
           ], 64))
         ]),
-        !loading.value && checkedItems.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_21, [
+        !loading.value && checkedItems.value.length > 0 ? (openBlock(), createElementBlock("div", _hoisted_22, [
           createBaseVNode("h3", {
             onClick: _cache[3] || (_cache[3] = ($event) => showChecked.value = !showChecked.value)
           }, [
             createTextVNode(toDisplayString(unref(boughtText)) + " (" + toDisplayString(checkedItems.value.length) + ") ", 1),
-            createBaseVNode("span", _hoisted_22, toDisplayString(showChecked.value ? "▾" : "▸"), 1)
+            createBaseVNode("span", _hoisted_23, toDisplayString(showChecked.value ? "▾" : "▸"), 1)
           ]),
-          showChecked.value ? (openBlock(), createElementBlock("div", _hoisted_23, [
+          showChecked.value ? (openBlock(), createElementBlock("div", _hoisted_24, [
             (openBlock(true), createElementBlock(Fragment, null, renderList(checkedItems.value, (item) => {
               return openBlock(), createElementBlock("div", {
                 key: item.id,
                 class: normalizeClass(["public-list__item public-list__item--checked", { "public-list__item--with-by": byline(item) }])
               }, [
-                createBaseVNode("label", _hoisted_24, [
+                createBaseVNode("label", _hoisted_25, [
                   createBaseVNode("input", {
                     type: "checkbox",
                     checked: true,
                     disabled: !canEdit.value,
                     onChange: ($event) => onToggleCheck(item)
-                  }, null, 40, _hoisted_25)
+                  }, null, 40, _hoisted_26)
                 ]),
                 thumbUrl(item) ? (openBlock(), createElementBlock("button", {
                   key: 0,
@@ -383,19 +428,19 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
                     loading: "lazy",
                     decoding: "async",
                     onError: ($event) => brokenThumbs.value.add(item.id)
-                  }, null, 40, _hoisted_27)
-                ], 8, _hoisted_26)) : createCommentVNode("", true),
-                item.quantity ? (openBlock(), createElementBlock("span", _hoisted_28, toDisplayString(item.quantity) + toDisplayString(item.unit ? " " + item.unit : ""), 1)) : createCommentVNode("", true),
-                createBaseVNode("span", _hoisted_29, toDisplayString(item.name), 1),
+                  }, null, 40, _hoisted_28)
+                ], 8, _hoisted_27)) : createCommentVNode("", true),
+                item.quantity ? (openBlock(), createElementBlock("span", _hoisted_29, toDisplayString(item.quantity) + toDisplayString(item.unit ? " " + item.unit : ""), 1)) : createCommentVNode("", true),
+                createBaseVNode("span", _hoisted_30, toDisplayString(item.name), 1),
                 byline(item) ? (openBlock(), createElementBlock("span", {
                   key: 2,
                   class: "public-list__by",
                   title: bylineTitle(item)
                 }, [
-                  createBaseVNode("span", _hoisted_31, toDisplayString(byline(item).name), 1),
-                  byline(item).guest ? (openBlock(), createElementBlock("span", _hoisted_32, toDisplayString(unref(guestText)), 1)) : byline(item).app ? (openBlock(), createElementBlock("span", _hoisted_33, toDisplayString(unref(appText)), 1)) : createCommentVNode("", true)
-                ], 8, _hoisted_30)) : createCommentVNode("", true),
-                getAreaName(item.shopAreaId) ? (openBlock(), createElementBlock("span", _hoisted_34, [
+                  createBaseVNode("span", _hoisted_32, toDisplayString(byline(item).name), 1),
+                  byline(item).guest ? (openBlock(), createElementBlock("span", _hoisted_33, toDisplayString(unref(guestText)), 1)) : byline(item).app ? (openBlock(), createElementBlock("span", _hoisted_34, toDisplayString(unref(appText)), 1)) : createCommentVNode("", true)
+                ], 8, _hoisted_31)) : createCommentVNode("", true),
+                getAreaName(item.shopAreaId) ? (openBlock(), createElementBlock("span", _hoisted_35, [
                   getAreaColor(item.shopAreaId) ? (openBlock(), createElementBlock("span", {
                     key: 0,
                     class: "public-list__area-dot",
@@ -408,7 +453,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
           ])) : createCommentVNode("", true)
         ])) : createCommentVNode("", true),
         viewerItem.value && viewerUrl.value ? (openBlock(), createBlock(ImageViewer, {
-          key: 2,
+          key: 3,
           src: viewerUrl.value,
           name: viewerItem.value.name,
           onClose: _cache[4] || (_cache[4] = ($event) => viewerItem.value = null)
@@ -417,7 +462,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const PublicListView = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["__scopeId", "data-v-4f4ea4b2"]]);
+const PublicListView = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["__scopeId", "data-v-d7d6fc06"]]);
 const ANDROID_PACKAGE = "dev.otherworld.shoppinglist";
 const APP_WEBSITE = "https://shoppinglist.otherworld.dev/";
 function isAndroid(userAgent) {
@@ -457,6 +502,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
     const notFound = ref(false);
     const listTitle = ref("");
     const listPermission = ref(Permission.READ);
+    const requireGuestName = ref(false);
     const password = ref("");
     const passwordError = ref(false);
     const passwordRef = ref(null);
@@ -479,6 +525,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
         } else {
           listTitle.value = data.title;
           listPermission.value = data.permission;
+          requireGuestName.value = data.requireGuestName === true;
         }
       } catch (e) {
         const err = e;
@@ -498,6 +545,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
         const data = response.data.ocs.data;
         listTitle.value = data.title;
         listPermission.value = data.permission;
+        requireGuestName.value = data.requireGuestName === true;
         needsPassword.value = false;
       } catch {
         passwordError.value = true;
@@ -547,13 +595,14 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
           key: 4,
           token: unref(token),
           title: listTitle.value,
-          permission: listPermission.value
-        }, null, 8, ["token", "title", "permission"]))
+          permission: listPermission.value,
+          "require-guest-name": requireGuestName.value
+        }, null, 8, ["token", "title", "permission", "require-guest-name"]))
       ]);
     };
   }
 });
-const PublicApp = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-2cb5ca96"]]);
+const PublicApp = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-d1c15bfb"]]);
 const pinia = createPinia();
 pinia.use(offlinePersistPlugin);
 const app = createApp(PublicApp);

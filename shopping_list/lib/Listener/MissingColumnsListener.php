@@ -28,6 +28,7 @@ class MissingColumnsListener implements IEventListener {
 			'expires_at' => [Types::DATETIME, ['notnull' => false, 'default' => null]],
 			'code' => [Types::STRING, ['notnull' => false, 'default' => null, 'length' => 8]],
 			'show_names' => [Types::BOOLEAN, ['notnull' => false, 'default' => null]],
+			'require_guest_name' => [Types::BOOLEAN, ['notnull' => false, 'default' => null]],
 		],
 		'shopping_list_areas' => [
 			'name_key' => [Types::STRING, ['notnull' => false, 'default' => null, 'length' => 64]],

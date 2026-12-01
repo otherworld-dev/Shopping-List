@@ -140,6 +140,14 @@
 								@change="onShowNamesChange(($event.target as HTMLInputElement).checked)">
 						</label>
 
+						<!-- Only a link that can edit has guests adding or ticking anything -->
+						<label v-if="linkShare.permission >= 1" class="share-modal__link-option">
+							{{ requireGuestNameLabel }}
+							<input type="checkbox"
+								:checked="linkShare.requireGuestName === true"
+								@change="onRequireGuestNameChange(($event.target as HTMLInputElement).checked)">
+						</label>
+
 						<label class="share-modal__link-option">
 							{{ passwordLabel }}
 							<div class="share-modal__link-password-row">
@@ -236,6 +244,7 @@ const expiryLabel = t('shopping_list', 'Expires')
 const deleteLinkText = t('shopping_list', 'Delete public link')
 const showQrText = t('shopping_list', 'Show QR code')
 const showNamesLabel = t('shopping_list', "Show members' names")
+const requireGuestNameLabel = t('shopping_list', 'Guests must give a name')
 const hideQrText = t('shopping_list', 'Hide QR code')
 const qrAltText = t('shopping_list', 'QR code of the public link')
 const inviteCodeText = t('shopping_list', 'Invite code')
@@ -371,6 +380,12 @@ async function onLinkPermissionChange(permission: number) {
 async function onShowNamesChange(showNames: boolean) {
 	if (linkShare.value) {
 		await sharesStore.updateLinkShare(linkShare.value.id, props.listId, { showNames })
+	}
+}
+
+async function onRequireGuestNameChange(requireGuestName: boolean) {
+	if (linkShare.value) {
+		await sharesStore.updateLinkShare(linkShare.value.id, props.listId, { requireGuestName })
 	}
 }
 

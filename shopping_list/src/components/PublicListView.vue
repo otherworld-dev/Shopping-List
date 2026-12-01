@@ -3,14 +3,25 @@
 		<h2>{{ title }}</h2>
 
 		<input v-if="canEdit"
+			ref="guestNameRef"
 			v-model="guestName"
 			type="text"
 			maxlength="40"
 			autocomplete="nickname"
+			:required="nameRequired"
+			:aria-invalid="nameMissing"
+			:aria-describedby="nameMissing ? 'public-list-name-needed' : undefined"
 			:placeholder="yourNameText"
 			:aria-label="yourNameText"
 			class="public-list__guest-name"
+			:class="{ 'public-list__guest-name--missing': nameMissing }"
 			@change="writeGuestName(guestName)">
+		<p v-if="nameMissing"
+			id="public-list-name-needed"
+			role="alert"
+			class="public-list__name-needed">
+			{{ nameNeededText }}
+		</p>
 
 		<div class="public-list__card">
 			<div v-if="canEdit" class="public-list__editor">
@@ -155,7 +166,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import { NcIconSvgWrapper, NcLoadingIcon } from '@nextcloud/vue'
 import { mdiChevronDown } from '@mdi/js'
 import { getLanguage, t } from '@nextcloud/l10n'
@@ -177,6 +188,7 @@ const props = defineProps<{
 	token: string
 	title: string
 	permission: number
+	requireGuestName?: boolean
 }>()
 
 const items = ref<Item[]>([])
@@ -296,9 +308,41 @@ onMounted(async () => {
 	}
 })
 
-// The name this guest goes by, remembered in this browser; optional
+// The name this guest goes by, remembered in this browser. Optional unless
+// the owner set the link to require one; the server holds to that as well,
+// so a link switched over while this page was open is caught on the next try.
 const guestName = ref(readGuestName())
-const yourNameText = t('shopping_list', 'Your name (optional)')
+const guestNameRef = ref<HTMLInputElement | null>(null)
+const nameRequired = ref(props.requireGuestName === true)
+const nameMissing = ref(false)
+const yourNameText = computed(() => nameRequired.value
+	? t('shopping_list', 'Your name')
+	: t('shopping_list', 'Your name (optional)'))
+const nameNeededText = t('shopping_list', 'Enter your name to add or check off items')
+
+watch(guestName, (name) => {
+	if (name.trim()) nameMissing.value = false
+})
+
+/** The name to send, or null after asking for it when the link requires one */
+function nameToSend(): string | undefined | null {
+	const name = guestName.value.trim()
+	if (name) return name
+	if (!nameRequired.value) return undefined
+	nameMissing.value = true
+	guestNameRef.value?.focus()
+	return null
+}
+
+/** True when the server turned the change down for want of a name */
+function refusedForName(e: unknown): boolean {
+	const err = e as { response?: { status?: number, data?: { ocs?: { data?: { message?: string } } } } }
+	if (err.response?.status !== 400 || err.response.data?.ocs?.data?.message !== 'Name required') return false
+	nameRequired.value = true
+	nameMissing.value = true
+	guestNameRef.value?.focus()
+	return true
+}
 const guestText = t('shopping_list', 'guest')
 const appText = t('shopping_list', 'app')
 
@@ -324,13 +368,20 @@ async function onAddItem() {
 	if (!line) return
 	const { name, quantity } = parseIngredient(line)
 	if (!name) return
+	const who = nameToSend()
+	if (who === null) return
 
 	newItemName.value = ''
 	try {
 		const amount = quantity ? { quantity, quantityExplicit: true } : {}
-		const response = await publicApi.createItem(props.token, { name, ...amount, guestName: guestName.value.trim() || undefined })
+		const response = await publicApi.createItem(props.token, { name, ...amount, guestName: who })
 		items.value.push(response.data.ocs.data)
 	} catch (e) {
+		if (refusedForName(e)) {
+			// Keep what they typed so it goes in once they've given a name
+			newItemName.value = line
+			return
+		}
 		console.error('Failed to add item', e)
 	}
 	editorRef.value?.focus()
@@ -338,15 +389,19 @@ async function onAddItem() {
 
 async function onToggleCheck(item: Item) {
 	const newChecked = !item.checked
+	// Unticking clears who ticked it, so it needs no name
+	const who = newChecked ? nameToSend() : undefined
+	if (who === null) return
 	const previousTick = tickFrom(item)
 	item.checked = newChecked // optimistic
 	if (!newChecked) {
 		Object.assign(item, NO_TICK)
 	}
 	try {
-		const response = await publicApi.checkItem(props.token, item.id, newChecked, guestName.value.trim() || undefined)
+		const response = await publicApi.checkItem(props.token, item.id, newChecked, who)
 		Object.assign(item, tickFrom(response.data.ocs.data as Item))
-	} catch {
+	} catch (e) {
+		refusedForName(e)
 		item.checked = !newChecked // revert
 		Object.assign(item, previousTick)
 	}
@@ -372,6 +427,16 @@ async function onToggleCheck(item: Item) {
 	color: var(--color-main-text, #fff);
 	font-size: 0.9em;
 	box-sizing: border-box;
+}
+
+.public-list__guest-name--missing {
+	border-color: var(--color-error, #e9322d);
+}
+
+.public-list__name-needed {
+	margin: -4px 0 8px;
+	color: var(--color-error-text, var(--color-error, #e9322d));
+	font-size: 0.9em;
 }
 
 .public-list__by {
