@@ -44355,7 +44355,8 @@ const api = {
     delete: (id) => cancelableClient.delete(url(`lists/${id}`)),
     setPinned: (id, isPinned) => cancelableClient.patch(url(`lists/${id}/preferences`), { isPinned }),
     reorder: (listIds) => cancelableClient.post(url("lists/reorder"), { listIds }),
-    setDefaultArea: (id, shopAreaId) => cancelableClient.put(url(`lists/${id}/default-area`), { shopAreaId })
+    setDefaultArea: (id, shopAreaId) => cancelableClient.put(url(`lists/${id}/default-area`), { shopAreaId }),
+    setSharedKeywords: (id, enabled) => cancelableClient.put(url(`lists/${id}/shared-keywords`), { enabled })
   },
   items: {
     getAll: (listId) => cancelableClient.get(url(`lists/${listId}/items`)),
@@ -44390,7 +44391,9 @@ const api = {
     update: (listId, id, data) => cancelableClient.put(url(`lists/${listId}/areas/${id}`), data),
     delete: (listId, id) => cancelableClient.delete(url(`lists/${listId}/areas/${id}`)),
     copy: (listId, sourceListId) => cancelableClient.post(url(`lists/${listId}/areas/copy`), { sourceListId }),
-    applyKeywords: (listId) => cancelableClient.post(url(`lists/${listId}/areas/apply-keywords`))
+    applyKeywords: (listId) => cancelableClient.post(url(`lists/${listId}/areas/apply-keywords`)),
+    setShared: (listId, id, keywords) => cancelableClient.put(url(`lists/${listId}/areas/${id}/shared-keywords`), { keywords }),
+    moveToShared: (listId) => cancelableClient.post(url(`lists/${listId}/areas/move-to-shared`))
   },
   tags: {
     getAll: () => cancelableClient.get(url("tags")),
@@ -45460,4 +45463,4 @@ export {
   unref as y,
   resolveDynamicComponent as z
 };
-//# sourceMappingURL=useCollapsedAreas-BRPIqrvu.chunk.mjs.map
+//# sourceMappingURL=useCollapsedAreas-DLCk2wYH.chunk.mjs.map

@@ -592,6 +592,46 @@ msgstr ""
 msgid "Items that match no keyword go here."
 msgstr ""
 
+#: src/components/AreaKeywordsSettings.vue
+msgid "Use my shared keywords"
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Shared keywords work in every list of yours that uses them. Keywords marked \"this list\" only work here."
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "This list also uses its owner's shared keywords. Only the owner can change them."
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Move this list's keywords to shared"
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Move this list's keywords to your shared keywords? Your other lists that use shared keywords will start using them too."
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Add shared keyword..."
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "shared"
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "this list"
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Move to shared keywords"
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Keep for this list only"
+msgstr ""
+
 #: src/stores/shopAreas.ts
 msgid "Keywords for your language added"
 msgstr ""
@@ -610,6 +650,18 @@ msgstr ""
 
 #: src/stores/shopAreas.ts
 msgid "Failed to delete shop area"
+msgstr ""
+
+#: src/stores/shopAreas.ts
+msgid "Failed to update shared keywords"
+msgstr ""
+
+#: src/stores/shopAreas.ts
+msgid "Keywords moved to shared"
+msgstr ""
+
+#: src/stores/shopAreas.ts
+msgid "Failed to move keywords"
 msgstr ""
 
 #: src/stores/tags.ts

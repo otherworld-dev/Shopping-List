@@ -46,6 +46,7 @@ class MissingColumnsListener implements IEventListener {
 		],
 		'shopping_list_lists' => [
 			'default_area_id' => [Types::INTEGER, ['notnull' => false, 'default' => null]],
+			'use_shared_keywords' => [Types::BOOLEAN, ['notnull' => false, 'default' => null]],
 		],
 	];
 

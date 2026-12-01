@@ -8,6 +8,8 @@ use DateTime;
 use OCA\Shopping_List\Db\Item;
 use OCA\Shopping_List\Db\ItemMapper;
 use OCA\Shopping_List\Db\ItemTagMapper;
+use OCA\Shopping_List\Db\SharedKeywords;
+use OCA\Shopping_List\Db\SharedKeywordsMapper;
 use OCA\Shopping_List\Db\ShopArea;
 use OCA\Shopping_List\Db\ShopAreaMapper;
 use OCA\Shopping_List\Db\ShoppingList;
@@ -38,6 +40,7 @@ class BackupService {
 		private UserListPreferenceMapper $preferenceMapper,
 		private BackupSerializer $serializer,
 		private IDBConnection $db,
+		private SharedKeywordsMapper $sharedKeywordsMapper,
 	) {
 	}
 
@@ -89,6 +92,10 @@ class BackupService {
 			$tagNamesByItemId,
 			$pinnedByListId,
 			new DateTime(),
+			array_map(
+				static fn (SharedKeywords $row): array => $row->getKeywordsArray(),
+				$this->sharedKeywordsMapper->findByUser($userId),
+			),
 		);
 	}
 
@@ -137,6 +144,17 @@ class BackupService {
 				}
 			}
 
+			// Added to the user's shared keywords, never replacing them, so a
+			// restore cannot lose a keyword already there.
+			$rows = $this->sharedKeywordsMapper->findByUser($userId);
+			foreach ($this->serializer->parseSharedKeywords($payload) as $key => $words) {
+				$current = isset($rows[$key]) ? $rows[$key]->getKeywordsArray() : [];
+				$merged = array_values(array_unique(array_merge($current, $words)));
+				if (count($merged) !== count($current)) {
+					$this->sharedKeywordsMapper->put($userId, (string)$key, $merged, $rows[$key] ?? null);
+				}
+			}
+
 			return $counts;
 		}, $this->db);
 	}
@@ -145,6 +163,7 @@ class BackupService {
 		$list = new ShoppingList();
 		$list->setUserId($userId);
 		$list->setTitle($parsed['title']);
+		$list->setUseSharedKeywords($parsed['useSharedKeywords'] ?? false);
 		$list->setCreatedAt($this->date($parsed['createdAt']));
 		$list->setUpdatedAt($this->date($parsed['updatedAt']));
 		return $this->listMapper->insert($list);

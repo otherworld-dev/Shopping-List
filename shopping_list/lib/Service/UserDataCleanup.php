@@ -9,6 +9,7 @@ use OCA\Shopping_List\Db\AddedItemMapper;
 use OCA\Shopping_List\Db\ItemMapper;
 use OCA\Shopping_List\Db\ListShareMapper;
 use OCA\Shopping_List\Db\PhotoMapper;
+use OCA\Shopping_List\Db\SharedKeywordsMapper;
 use OCA\Shopping_List\Db\ShoppingListMapper;
 use OCA\Shopping_List\Db\UserListPreferenceMapper;
 use Psr\Log\LoggerInterface;
@@ -34,6 +35,7 @@ class UserDataCleanup {
 		private ItemMapper $items,
 		private LoggerInterface $logger,
 		private AddedItemMapper $added,
+		private SharedKeywordsMapper $sharedKeywords,
 	) {
 	}
 
@@ -60,6 +62,7 @@ class UserDataCleanup {
 		$this->step('clear checked by', fn () => $this->items->clearCheckedBy($userId));
 		$this->step('clear added by', fn () => $this->items->clearAddedBy($userId));
 		$this->step('drop pending notifications', fn () => $this->added->deleteByUser($userId));
+		$this->step('drop shared keywords', fn () => $this->sharedKeywords->deleteByUser($userId));
 	}
 
 	private function step(string $what, callable $run): void {
