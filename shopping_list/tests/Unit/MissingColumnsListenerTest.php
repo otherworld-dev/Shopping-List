@@ -46,6 +46,7 @@ class MissingColumnsListenerTest extends TestCase {
 			'shopping_list_shares.expires_at',
 			'shopping_list_shares.code',
 			'shopping_list_shares.show_names',
+			'shopping_list_shares.require_guest_name',
 			'shopping_list_areas.name_key',
 			'shopping_list_items.image_key',
 			'shopping_list_items.added_by',

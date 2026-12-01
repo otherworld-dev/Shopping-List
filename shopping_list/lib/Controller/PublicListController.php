@@ -75,6 +75,20 @@ class PublicListController extends OCSController {
 		return $item;
 	}
 
+	/**
+	 * The name the guest sent, tidied. A link set to require one refuses
+	 * a change without it, so every guest's add and tick has a name on it.
+	 *
+	 * @throws \InvalidArgumentException when the link requires a name and none was given
+	 */
+	private function guestName(ListShare $share): ?string {
+		$name = GuestName::clean($this->request->getParam('guestName'));
+		if ($name === null && $share->requiresGuestName()) {
+			throw new \InvalidArgumentException('Name required');
+		}
+		return $name;
+	}
+
 	/** A name sent through the link, held to the rules for adding an item. Null when it can't be one. */
 	private static function validName(mixed $name): ?string {
 		if (!is_string($name)) {
@@ -131,6 +145,7 @@ class PublicListController extends OCSController {
 			return new DataResponse([
 				'title' => $list->getTitle(),
 				'permission' => $share->getPermission(),
+				'requireGuestName' => $share->requiresGuestName(),
 			]);
 		} catch (PasswordRequiredException) {
 			return new DataResponse(['passwordRequired' => true], Http::STATUS_FORBIDDEN);
@@ -150,6 +165,7 @@ class PublicListController extends OCSController {
 			return new DataResponse([
 				'title' => $this->listMapper->find($share->getListId())->getTitle(),
 				'permission' => $share->getPermission(),
+				'requireGuestName' => $share->requiresGuestName(),
 			]);
 		} catch (PasswordRequiredException) {
 			return new DataResponse(['passwordRequired' => true], Http::STATUS_FORBIDDEN);
@@ -211,6 +227,7 @@ class PublicListController extends OCSController {
 			if ($name === null) {
 				return new DataResponse(['message' => 'Invalid name'], Http::STATUS_BAD_REQUEST);
 			}
+			$guestName = $this->guestName($share);
 
 			// The public page sends no area at all, so a guest's item is placed
 			// here: by the list's keywords, else in the list's default area.
@@ -230,7 +247,7 @@ class PublicListController extends OCSController {
 			$item->setSortOrder(0);
 			$item->setImageKey($this->images->rememberedKey($share->getListId(), $name));
 			$item->setAddedBy(null);
-			$item->setAddedByName(GuestName::clean($this->request->getParam('guestName')));
+			$item->setAddedByName($guestName);
 			$now = new DateTime();
 			$item->setCreatedAt($now);
 			$item->setUpdatedAt($now);
@@ -317,14 +334,18 @@ class PublicListController extends OCSController {
 			$this->assertWrite($share);
 
 			$item = $this->findItem($share, $id);
+			// Unticking clears the name, so it needs none
+			$guestName = $checked ? $this->guestName($share) : null;
 
 			$item->setChecked($checked);
 			$item->setCheckedBy(null);
-			$item->setCheckedByName($checked ? GuestName::clean($this->request->getParam('guestName')) : null);
+			$item->setCheckedByName($guestName);
 			$item->setCheckedVia(null);
 			$item->setUpdatedAt(new DateTime());
 
 			return new DataResponse($this->forLink($share, $this->itemMapper->update($item)));
+		} catch (\InvalidArgumentException $e) {
+			return new DataResponse(['message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);
 		} catch (PasswordRequiredException) {
 			return new DataResponse(['passwordRequired' => true], Http::STATUS_FORBIDDEN);
 		} catch (NoPermissionException $e) {

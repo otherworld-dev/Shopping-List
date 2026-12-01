@@ -18463,12 +18463,17 @@ const _hoisted_40 = { value: 0 };
 const _hoisted_41 = { value: 1 };
 const _hoisted_42 = { class: "share-modal__link-option" };
 const _hoisted_43 = ["checked"];
-const _hoisted_44 = { class: "share-modal__link-option" };
-const _hoisted_45 = { class: "share-modal__link-password-row" };
-const _hoisted_46 = ["placeholder"];
-const _hoisted_47 = { class: "share-modal__link-option" };
-const _hoisted_48 = ["value", "min"];
-const _hoisted_49 = {
+const _hoisted_44 = {
+  key: 0,
+  class: "share-modal__link-option"
+};
+const _hoisted_45 = ["checked"];
+const _hoisted_46 = { class: "share-modal__link-option" };
+const _hoisted_47 = { class: "share-modal__link-password-row" };
+const _hoisted_48 = ["placeholder"];
+const _hoisted_49 = { class: "share-modal__link-option" };
+const _hoisted_50 = ["value", "min"];
+const _hoisted_51 = {
   key: 4,
   class: "share-modal__empty"
 };
@@ -18508,6 +18513,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
     const deleteLinkText = translate("shopping_list", "Delete public link");
     const showQrText = translate("shopping_list", "Show QR code");
     const showNamesLabel = translate("shopping_list", "Show members' names");
+    const requireGuestNameLabel = translate("shopping_list", "Guests must give a name");
     const hideQrText = translate("shopping_list", "Hide QR code");
     const qrAltText = translate("shopping_list", "QR code of the public link");
     const inviteCodeText = translate("shopping_list", "Invite code");
@@ -18623,6 +18629,11 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
         await sharesStore.updateLinkShare(linkShare.value.id, props.listId, { showNames });
       }
     }
+    async function onRequireGuestNameChange(requireGuestName) {
+      if (linkShare.value) {
+        await sharesStore.updateLinkShare(linkShare.value.id, props.listId, { requireGuestName });
+      }
+    }
     async function onSetPassword() {
       if (linkShare.value && linkPassword.value) {
         await sharesStore.updateLinkShare(linkShare.value.id, props.listId, { password: linkPassword.value });
@@ -18649,7 +18660,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
         class: "share-overlay",
-        onClick: _cache[8] || (_cache[8] = withModifiers(($event) => _ctx.$emit("close"), ["self"]))
+        onClick: _cache[9] || (_cache[9] = withModifiers(($event) => _ctx.$emit("close"), ["self"]))
       }, [
         createBaseVNode("div", _hoisted_1$1, [
           createBaseVNode("div", _hoisted_2$1, [
@@ -18785,15 +18796,23 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                     onChange: _cache[5] || (_cache[5] = ($event) => onShowNamesChange($event.target.checked))
                   }, null, 40, _hoisted_43)
                 ]),
-                createBaseVNode("label", _hoisted_44, [
+                linkShare.value.permission >= 1 ? (openBlock(), createElementBlock("label", _hoisted_44, [
+                  createTextVNode(toDisplayString(unref(requireGuestNameLabel)) + " ", 1),
+                  createBaseVNode("input", {
+                    type: "checkbox",
+                    checked: linkShare.value.requireGuestName === true,
+                    onChange: _cache[6] || (_cache[6] = ($event) => onRequireGuestNameChange($event.target.checked))
+                  }, null, 40, _hoisted_45)
+                ])) : createCommentVNode("", true),
+                createBaseVNode("label", _hoisted_46, [
                   createTextVNode(toDisplayString(unref(passwordLabel)) + " ", 1),
-                  createBaseVNode("div", _hoisted_45, [
+                  createBaseVNode("div", _hoisted_47, [
                     withDirectives(createBaseVNode("input", {
-                      "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => linkPassword.value = $event),
+                      "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => linkPassword.value = $event),
                       type: "password",
                       placeholder: linkShare.value.hasPassword ? unref(passwordSetText) : unref(passwordPlaceholder),
                       class: "share-modal__link-input"
-                    }, null, 8, _hoisted_46), [
+                    }, null, 8, _hoisted_48), [
                       [vModelText, linkPassword.value]
                     ]),
                     linkPassword.value ? (openBlock(), createElementBlock("button", {
@@ -18808,15 +18827,15 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                     }, toDisplayString(unref(removeText)), 1)) : createCommentVNode("", true)
                   ])
                 ]),
-                createBaseVNode("label", _hoisted_47, [
+                createBaseVNode("label", _hoisted_49, [
                   createTextVNode(toDisplayString(unref(expiryLabel)) + " ", 1),
                   createBaseVNode("input", {
                     type: "date",
                     value: linkShare.value.expiresAt?.split("T")[0] ?? "",
                     min: unref(todayStr),
                     class: "share-modal__link-input",
-                    onChange: _cache[7] || (_cache[7] = ($event) => onExpiryChange($event.target.value))
-                  }, null, 40, _hoisted_48)
+                    onChange: _cache[8] || (_cache[8] = ($event) => onExpiryChange($event.target.value))
+                  }, null, 40, _hoisted_50)
                 ])
               ]),
               createBaseVNode("button", {
@@ -18825,13 +18844,13 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
               }, toDisplayString(unref(deleteLinkText)), 1)
             ]))
           ])) : createCommentVNode("", true),
-          shares.value.length === 0 && searchQuery.value.length === 0 && !linkShare.value ? (openBlock(), createElementBlock("div", _hoisted_49, toDisplayString(unref(emptyText)), 1)) : createCommentVNode("", true)
+          shares.value.length === 0 && searchQuery.value.length === 0 && !linkShare.value ? (openBlock(), createElementBlock("div", _hoisted_51, toDisplayString(unref(emptyText)), 1)) : createCommentVNode("", true)
         ])
       ]);
     };
   }
 });
-const ShareDialog = /* @__PURE__ */ _export_sfc$1(_sfc_main$3, [["__scopeId", "data-v-68c481e8"]]);
+const ShareDialog = /* @__PURE__ */ _export_sfc$1(_sfc_main$3, [["__scopeId", "data-v-47a09943"]]);
 const notes = [
   {
     version: "1.15.0",
