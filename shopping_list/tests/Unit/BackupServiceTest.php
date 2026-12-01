@@ -49,6 +49,7 @@ class BackupServiceTest extends TestCase {
 			$this->preferenceMapper,
 			new BackupSerializer(),
 			$this->db,
+			$this->createMock(\OCA\Shopping_List\Db\SharedKeywordsMapper::class),
 		);
 	}
 

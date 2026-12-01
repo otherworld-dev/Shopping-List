@@ -11,10 +11,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added a "Guests must give a name" option for public links that can edit,
   with it on a guest has to enter their name before they can add or check off
   items. It is off by default so existing links work as before (#74)
+- Added shared keywords, a "Use my shared keywords" option in List settings
+  lets a list use one set of keywords shared across all of your lists as well
+  as its own. Areas are matched by name, each keyword is marked as shared or
+  this list and can be moved between the two, and a keyword learned by picking
+  an area is saved to your shared keywords. New lists have it on, existing
+  lists keep their own keywords until it is turned on, and only the list owner
+  can change them. Backups include them as well (#72)
 - Undo after deleting an item, Delete all and Restore all. The change shows
   straight away with an Undo button in the corner for 10 seconds, and it is
   only sent to the server once that goes, so Undo puts everything back as it
   was, who ticked an item included (#62)
+
+### Changed
+- An item that arrives with no area is now matched against the list's
+  keywords on the server before going to the default area, so items added from
+  apps that don't know about shared keywords yet still go in the right place
 
 ### Fixed
 - On a public link the checked off items now show their area and follow the

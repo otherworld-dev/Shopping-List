@@ -44355,7 +44355,8 @@ const api = {
     delete: (id) => cancelableClient.delete(url(`lists/${id}`)),
     setPinned: (id, isPinned) => cancelableClient.patch(url(`lists/${id}/preferences`), { isPinned }),
     reorder: (listIds) => cancelableClient.post(url("lists/reorder"), { listIds }),
-    setDefaultArea: (id, shopAreaId) => cancelableClient.put(url(`lists/${id}/default-area`), { shopAreaId })
+    setDefaultArea: (id, shopAreaId) => cancelableClient.put(url(`lists/${id}/default-area`), { shopAreaId }),
+    setSharedKeywords: (id, enabled) => cancelableClient.put(url(`lists/${id}/shared-keywords`), { enabled })
   },
   items: {
     getAll: (listId) => cancelableClient.get(url(`lists/${listId}/items`)),
@@ -44390,7 +44391,9 @@ const api = {
     update: (listId, id, data) => cancelableClient.put(url(`lists/${listId}/areas/${id}`), data),
     delete: (listId, id) => cancelableClient.delete(url(`lists/${listId}/areas/${id}`)),
     copy: (listId, sourceListId) => cancelableClient.post(url(`lists/${listId}/areas/copy`), { sourceListId }),
-    applyKeywords: (listId) => cancelableClient.post(url(`lists/${listId}/areas/apply-keywords`))
+    applyKeywords: (listId) => cancelableClient.post(url(`lists/${listId}/areas/apply-keywords`)),
+    setShared: (listId, id, keywords) => cancelableClient.put(url(`lists/${listId}/areas/${id}/shared-keywords`), { keywords }),
+    moveToShared: (listId) => cancelableClient.post(url(`lists/${listId}/areas/move-to-shared`))
   },
   tags: {
     getAll: () => cancelableClient.get(url("tags")),
@@ -44665,7 +44668,7 @@ const __vite_glob_0_13 = {
   prepositions: prepositions$j,
   decimalSeparators: decimalSeparators$j
 };
-const units$i = ["cucchiaino", "cucchiaini", "tsp", "cucchiaio", "cucchiai", "tbsp", "tazza", "tazze", "oncia", "once", "oz", "libbra", "libbre", "lb", "lbs", "grammo", "grammi", "g", "chilogrammo", "chilogrammi", "kg", "millimetro", "millimetri", "ml", "litro", "litri", "l", "pizzico", "pizzichi", "mazzo", "mazzi", "spicchio", "spicchi", "lattina", "lattine", "bottiglia", "bottiglie", "pezzo", "pezzi", "fetta", "fette", "testa", "teste", "gambo", "gambi", "ramo", "rami", "confezione", "confezioni", "bustina", "bustine", "busta", "buste", "fl oz", "pc", "pcs", "pkg", "dag", "dkg", "jar", "jars", "tub", "tubs", "pot", "pots", "leaf", "leaves", "pint", "pints", "litre", "litres", "loaf", "loaves", "tin", "tins", "box", "boxes", "carton", "cartons"];
+const units$i = ["cucchiaino", "cucchiaini", "tsp", "cucchiaio", "cucchiai", "tbsp", "tazza", "tazze", "oncia", "once", "oz", "libbra", "libbre", "lb", "lbs", "grammo", "grammi", "g", "chilogrammo", "chilogrammi", "kg", "millimetro", "millimetri", "ml", "litro", "litri", "l", "pizzico", "pizzichi", "mazzo", "mazzi", "spicchio", "spicchi", "lattina", "lattine", "bottiglia", "bottiglie", "pezzo", "pezzi", "fetta", "fette", "testa", "teste", "gambo", "gambi", "ramo", "rami", "confezione", "confezioni", "bustina", "bustine", "busta", "buste", "fl oz", "pezzo", "pezzi", "pacchetto", "dag", "dkg", "vasetto", "vasetti", "vaschetta", "vaschette", "pentola", "pentole", "foglia", "foglie", "pinta", "pinte", "litro", "litri", "pagnotta", "pagnotte", "scatoletta", "scatolette", "scatola", "scatole", "cartone", "cartoni"];
 const leadingUnits$i = ["pizzico", "pizzichi", "mazzo", "mazzi", "scorza", "goccio", "pugno"];
 const prepositions$i = ["di"];
 const decimalSeparators$i = [","];
@@ -45460,4 +45463,4 @@ export {
   unref as y,
   resolveDynamicComponent as z
 };
-//# sourceMappingURL=useCollapsedAreas-DKAw_Pz_.chunk.mjs.map
+//# sourceMappingURL=useCollapsedAreas-B4vKh4T5.chunk.mjs.map

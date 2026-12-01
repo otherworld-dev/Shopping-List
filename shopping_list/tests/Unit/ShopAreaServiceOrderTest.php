@@ -25,6 +25,7 @@ class ShopAreaServiceOrderTest extends TestCase {
 			$this->createMock(IDBConnection::class),
 			$this->createMock(IL10N::class),
 			$this->createMock(ShoppingListMapper::class),
+			$this->createMock(\OCA\Shopping_List\Db\SharedKeywordsMapper::class),
 		);
 	}
 

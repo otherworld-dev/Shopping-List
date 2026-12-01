@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace OCA\Shopping_List\Service;
 
+use OCA\Shopping_List\Db\SharedKeywords;
+use OCA\Shopping_List\Db\SharedKeywordsMapper;
 use OCA\Shopping_List\Db\ShopArea;
 use OCA\Shopping_List\Db\ShopAreaMapper;
 use OCA\Shopping_List\Db\ShoppingListMapper;
@@ -17,7 +19,63 @@ class ShopAreaService {
 		private IDBConnection $db,
 		private IL10N $l,
 		private ShoppingListMapper $lists,
+		private SharedKeywordsMapper $shared,
 	) {
+	}
+
+	/**
+	 * The key an area has in its owner's shared keywords: the stable English
+	 * name of a default area, otherwise its own name, folded so "Dairy" in one
+	 * list and "dairy" in another are the same area.
+	 */
+	public function areaKey(ShopArea $area): string {
+		$key = $area->getNameKey();
+		return $this->fold($key !== null && $key !== '' ? $key : $area->getName());
+	}
+
+	/**
+	 * The owner and their shared keywords for a list that uses them, or null
+	 * for a list that doesn't (or is gone).
+	 *
+	 * @return array{string, array<string, SharedKeywords>}|null
+	 */
+	private function sharedPoolFor(int $listId): ?array {
+		try {
+			$list = $this->lists->find($listId);
+		} catch (DoesNotExistException) {
+			return null;
+		}
+		if ($list->getUseSharedKeywords() !== true) {
+			return null;
+		}
+		return [$list->getUserId(), $this->shared->findByUser($list->getUserId())];
+	}
+
+	/**
+	 * Translate default-area names and fill in each area's shared keywords,
+	 * the shape every endpoint returns areas in.
+	 *
+	 * @param ShopArea[] $areas
+	 * @return ShopArea[]
+	 */
+	private function decorate(array $areas, int $listId): array {
+		return $this->translateNames($this->withShared($areas, $listId));
+	}
+
+	/**
+	 * Fill in each area's shared keywords, leaving the stored names alone
+	 * (matching compares stored names).
+	 *
+	 * @param ShopArea[] $areas
+	 * @return ShopArea[]
+	 */
+	private function withShared(array $areas, int $listId): array {
+		$pool = $this->sharedPoolFor($listId);
+		foreach ($areas as $area) {
+			$row = $pool !== null ? ($pool[1][$this->areaKey($area)] ?? null) : null;
+			$area->setSharedKeywords($row !== null ? $row->getKeywordsArray() : []);
+		}
+		return $areas;
 	}
 
 	// [stable English name, sortOrder, color]. Keyword sets live in
@@ -150,7 +208,7 @@ class ShopAreaService {
 	 * @return ShopArea[]
 	 */
 	public function findAll(int $listId): array {
-		return $this->translateNames($this->mapper->findByList($listId));
+		return $this->decorate($this->mapper->findByList($listId), $listId);
 	}
 
 	/**
@@ -205,7 +263,7 @@ class ShopAreaService {
 	 * Mirrors the frontend detectArea() folding.
 	 */
 	public function findAreaForMove(int $targetListId, ?string $sourceAreaName, string $itemName): ?int {
-		$areas = $this->mapper->findByList($targetListId);
+		$areas = $this->withShared($this->mapper->findByList($targetListId), $targetListId);
 
 		if ($sourceAreaName !== null && $sourceAreaName !== '') {
 			$foldedSource = $this->fold($sourceAreaName);
@@ -222,24 +280,33 @@ class ShopAreaService {
 	/**
 	 * The area of a list whose keyword the item's name contains, or null when
 	 * none does; the list's default is left to the caller. Mirrors the
-	 * frontend detectArea(): the longest keyword wins, a tie keeps the earlier area.
+	 * frontend detectArea(): the longest keyword wins, then a list's own
+	 * keyword over a shared one, then the earlier area.
 	 */
 	public function detectArea(int $listId, string $itemName): ?int {
-		return $this->keywordArea($this->mapper->findByList($listId), $itemName);
+		return $this->keywordArea($this->withShared($this->mapper->findByList($listId), $listId), $itemName);
 	}
 
-	/** @param ShopArea[] $areas */
+	/**
+	 * Scores each match as twice its folded length, plus one for the list's own
+	 * keywords, so a tie in length goes to the list's keyword and only a
+	 * strictly better score moves the pick to a later area.
+	 *
+	 * @param ShopArea[] $areas
+	 */
 	private function keywordArea(array $areas, string $itemName): ?int {
 		$needle = $this->fold($itemName);
 		$bestId = null;
-		$bestLen = 0;
+		$bestScore = 0;
 		foreach ($areas as $area) {
-			foreach ($area->getKeywordsArray() as $keyword) {
-				$k = $this->fold($keyword);
-				$len = mb_strlen($k);
-				if ($k !== '' && $len > $bestLen && str_contains($needle, $k)) {
-					$bestLen = $len;
-					$bestId = $area->getId();
+			foreach ([[$area->getKeywordsArray(), 1], [$area->getSharedKeywords(), 0]] as [$keywords, $own]) {
+				foreach ($keywords as $keyword) {
+					$k = $this->fold($keyword);
+					$score = mb_strlen($k) * 2 + $own;
+					if ($k !== '' && $score > $bestScore && str_contains($needle, $k)) {
+						$bestScore = $score;
+						$bestId = $area->getId();
+					}
 				}
 			}
 		}
@@ -341,7 +408,7 @@ class ShopAreaService {
 			throw $e;
 		}
 
-		return $this->translateNames($this->mapper->findByList($targetListId));
+		return $this->decorate($this->mapper->findByList($targetListId), $targetListId);
 	}
 
 	/**
@@ -356,7 +423,7 @@ class ShopAreaService {
 	public function applyLanguageKeywords(int $listId): array {
 		$keywordsByArea = $this->loadKeywordDefaults($this->l->getLanguageCode());
 		if ($keywordsByArea === []) {
-			return $this->translateNames($this->mapper->findByList($listId));
+			return $this->decorate($this->mapper->findByList($listId), $listId);
 		}
 
 		$areas = $this->mapper->findByList($listId);
@@ -388,7 +455,7 @@ class ShopAreaService {
 			throw $e;
 		}
 
-		return $this->translateNames($this->mapper->findByList($listId));
+		return $this->decorate($this->mapper->findByList($listId), $listId);
 	}
 
 	public function update(int $id, int $listId, ?string $name, ?string $color, ?int $sortOrder, ?array $keywords): ShopArea {
@@ -418,20 +485,31 @@ class ShopAreaService {
 			$area->setKeywordsArray($keywords);
 		}
 
-		return $this->translateNames([$this->mapper->update($area)])[0];
+		return $this->decorate([$this->mapper->update($area)], $listId)[0];
 	}
 
 	/**
 	 * Learn a keyword from an explicit user area assignment.
 	 * Adds the normalized item name to the target area and removes it from other areas in the same list.
+	 *
+	 * On a list that uses shared keywords, the owner's choice is learned into
+	 * their shared keywords instead (and taken out of this list's own, so the
+	 * shared one decides). Anyone else's choice stays with this list, where it
+	 * beats a shared keyword of the same length.
 	 */
-	public function learnKeyword(int $listId, int $areaId, string $itemName): void {
+	public function learnKeyword(int $listId, int $areaId, string $itemName, ?string $userId = null): void {
 		$keyword = mb_strtolower(trim($itemName));
 		if ($keyword === '') {
 			return;
 		}
 
 		$areas = $this->mapper->findByList($listId);
+		$pool = $this->sharedPoolFor($listId);
+		if ($pool !== null && $userId !== null && $pool[0] === $userId) {
+			$this->learnShared($areas, $areaId, $keyword, $pool[0], $pool[1]);
+			return;
+		}
+
 		foreach ($areas as $area) {
 			$keywords = $area->getKeywordsArray();
 			if ($area->getId() === $areaId) {
@@ -450,6 +528,156 @@ class ShopAreaService {
 				}
 			}
 		}
+	}
+
+	/**
+	 * @param ShopArea[] $areas the list's areas
+	 * @param array<string, SharedKeywords> $rows the owner's shared keywords by area key
+	 */
+	private function learnShared(array $areas, int $areaId, string $keyword, string $ownerId, array $rows): void {
+		$target = null;
+		foreach ($areas as $area) {
+			if ($area->getId() === $areaId) {
+				$target = $area;
+			}
+		}
+		if ($target === null) {
+			return;
+		}
+		$targetKey = $this->areaKey($target);
+
+		$this->db->beginTransaction();
+		try {
+			foreach ($rows as $key => $row) {
+				if ($key === $targetKey) {
+					continue;
+				}
+				$keywords = $row->getKeywordsArray();
+				$filtered = array_values(array_filter($keywords, fn ($k) => $k !== $keyword));
+				if (count($filtered) !== count($keywords)) {
+					$this->shared->put($ownerId, $key, $filtered, $row);
+				}
+			}
+			$current = isset($rows[$targetKey]) ? $rows[$targetKey]->getKeywordsArray() : [];
+			if (!in_array($keyword, $current, true)) {
+				$current[] = $keyword;
+				$this->shared->put($ownerId, $targetKey, $current, $rows[$targetKey] ?? null);
+			}
+			foreach ($areas as $area) {
+				$keywords = $area->getKeywordsArray();
+				$filtered = array_values(array_filter($keywords, fn ($k) => $k !== $keyword));
+				if (count($filtered) !== count($keywords)) {
+					$area->setKeywordsArray($filtered);
+					$this->mapper->update($area);
+				}
+			}
+			$this->db->commit();
+		} catch (\Throwable $e) {
+			$this->db->rollBack();
+			throw $e;
+		}
+	}
+
+	/**
+	 * Replace the owner's shared keywords for this area's key. Every list of
+	 * theirs that uses shared keywords sees the change. The caller checks the
+	 * user owns the list.
+	 *
+	 * @param string[] $keywords
+	 * @throws NotFoundException
+	 * @throws NoPermissionException when the area is not this list's
+	 */
+	public function setSharedKeywords(int $listId, int $areaId, array $keywords): ShopArea {
+		$area = $this->find($areaId);
+		if ($area->getListId() !== $listId) {
+			throw new NoPermissionException('Area does not belong to this list');
+		}
+		try {
+			$ownerId = $this->lists->find($listId)->getUserId();
+		} catch (DoesNotExistException) {
+			throw new NotFoundException('List not found');
+		}
+		$this->shared->put($ownerId, $this->areaKey($area), $this->cleanKeywords($keywords));
+		return $this->decorate([$area], $listId)[0];
+	}
+
+	/**
+	 * Move this list's own keywords into its owner's shared keywords, area by
+	 * area. A keyword the shared keywords already file under a different area
+	 * stays with this list, so neither this list nor the owner's other lists
+	 * start sorting it differently. The caller checks the user owns the list.
+	 *
+	 * @return ShopArea[] the list's areas afterwards
+	 * @throws NotFoundException
+	 */
+	public function moveKeywordsToShared(int $listId): array {
+		try {
+			$ownerId = $this->lists->find($listId)->getUserId();
+		} catch (DoesNotExistException) {
+			throw new NotFoundException('List not found');
+		}
+		$rows = $this->shared->findByUser($ownerId);
+		$keyOf = [];
+		foreach ($rows as $key => $row) {
+			foreach ($row->getKeywordsArray() as $kw) {
+				$keyOf[$kw] ??= $key;
+			}
+		}
+
+		$areas = $this->mapper->findByList($listId);
+		$this->db->beginTransaction();
+		try {
+			$added = [];
+			foreach ($areas as $area) {
+				$key = $this->areaKey($area);
+				$kept = [];
+				foreach ($area->getKeywordsArray() as $kw) {
+					$owner = $keyOf[$kw] ?? null;
+					if ($owner !== null && $owner !== $key) {
+						$kept[] = $kw;
+						continue;
+					}
+					if ($owner === null) {
+						$keyOf[$kw] = $key;
+						$added[$key][] = $kw;
+					}
+				}
+				if (count($kept) !== count($area->getKeywordsArray())) {
+					$area->setKeywordsArray($kept);
+					$this->mapper->update($area);
+				}
+			}
+			foreach ($added as $key => $words) {
+				$current = isset($rows[$key]) ? $rows[$key]->getKeywordsArray() : [];
+				$this->shared->put($ownerId, (string)$key, array_merge($current, $words), $rows[$key] ?? null);
+			}
+			$this->db->commit();
+		} catch (\Throwable $e) {
+			$this->db->rollBack();
+			throw $e;
+		}
+
+		return $this->decorate($this->mapper->findByList($listId), $listId);
+	}
+
+	/**
+	 * Trimmed, lower-cased, de-duplicated and non-empty, as learned keywords are.
+	 *
+	 * @param mixed[] $keywords
+	 * @return string[]
+	 */
+	private function cleanKeywords(array $keywords): array {
+		$seen = [];
+		foreach ($keywords as $kw) {
+			if (!is_string($kw)) {
+				continue;
+			}
+			$k = mb_strtolower(trim($kw));
+			if ($k !== '') {
+				$seen[$k] = true;
+			}
+		}
+		return array_map('strval', array_keys($seen));
 	}
 
 	public function delete(int $id, int $listId): void {
