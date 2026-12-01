@@ -62,9 +62,14 @@ class ItemService {
 		// A name added on its own gets the amount it had last time in this list.
 		$item->setQuantity($quantity ?? $this->amounts->recall($listId, $name) ?? '1');
 		$item->setUnit($unit);
-		// A client sends no area when no keyword matched, and the list's default
-		// area is for exactly those items.
-		$item->setShopAreaId($shopAreaId ?? $this->shopAreaService->defaultAreaFor($listId));
+		// A client sends no area when none of its keywords matched. The server
+		// tries its own, which take in the owner's shared keywords that an
+		// older client knows nothing of, then the list's default area.
+		$item->setShopAreaId(
+			$shopAreaId
+			?? ($areaExplicit ? null : $this->shopAreaService->detectArea($listId, $name))
+			?? $this->shopAreaService->defaultAreaFor($listId),
+		);
 		// A pasted "[x] Milk" line arrives as already bought, so it lands in the
 		// checked-off section straight away instead of among the open items.
 		$item->setChecked($checked);
@@ -87,7 +92,7 @@ class ItemService {
 			$this->amounts->remember($listId, $name, $quantity);
 		}
 		if ($areaExplicit && $shopAreaId !== null) {
-			$this->shopAreaService->learnKeyword($listId, $shopAreaId, $name);
+			$this->shopAreaService->learnKeyword($listId, $shopAreaId, $name, $userId);
 		}
 
 		$this->pushService->notifyItemUpdate($listId, $item->getId(), 'created', $userId);
@@ -140,7 +145,7 @@ class ItemService {
 		$areaExplicit = !empty($fields['areaExplicit']);
 		if ($areaExplicit && array_key_exists('shopAreaId', $fields) && $fields['shopAreaId'] !== null) {
 			$itemName = $fields['name'] ?? $item->getName();
-			$this->shopAreaService->learnKeyword($item->getListId(), (int)$fields['shopAreaId'], $itemName);
+			$this->shopAreaService->learnKeyword($item->getListId(), (int)$fields['shopAreaId'], $itemName, $userId);
 		}
 
 		$this->pushService->notifyItemUpdate($item->getListId(), $id, 'updated', $userId);

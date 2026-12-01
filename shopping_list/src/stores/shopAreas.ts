@@ -84,8 +84,37 @@ export const useShopAreasStore = defineStore('shopAreas', () => {
 		}
 	}
 
+	/** Owner only: replace one area's shared keywords, used by all their lists that share. */
+	async function setShared(listId: number, id: number, keywords: string[]) {
+		try {
+			const response = await api.areas.setShared(listId, id, keywords)
+			const updated: ShopArea = response.data.ocs.data
+			const areas = areasByList.value[listId]
+			const idx = areas ? areas.findIndex(a => a.id === id) : -1
+			if (areas && idx !== -1) areas[idx] = updated
+			return true
+		} catch (e) {
+			showError(t('shopping_list', 'Failed to update shared keywords'))
+			console.error(e)
+			return false
+		}
+	}
+
+	async function moveToShared(listId: number) {
+		try {
+			const response = await api.areas.moveToShared(listId)
+			areasByList.value[listId] = response.data.ocs.data
+			showSuccess(t('shopping_list', 'Keywords moved to shared'))
+		} catch (e) {
+			showError(t('shopping_list', 'Failed to move keywords'))
+			console.error(e)
+		}
+	}
+
 	return {
 		areasByList,
+		setShared,
+		moveToShared,
 		fetchByList,
 		create,
 		update,

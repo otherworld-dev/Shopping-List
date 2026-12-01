@@ -97,6 +97,9 @@ class ListService {
 		$list = new ShoppingList();
 		$list->setUserId($userId);
 		$list->setTitle($title);
+		// New lists use the owner's shared keywords; older ones keep their own
+		// matching until the owner switches it on.
+		$list->setUseSharedKeywords(true);
 		$now = new DateTime();
 		$list->setCreatedAt($now);
 		$list->setUpdatedAt($now);
@@ -154,6 +157,26 @@ class ListService {
 		$list = $this->mapper->update($list);
 		$list->setIsOwner($list->getUserId() === $userId);
 		$list->setPermission($list->getIsOwner() ? 1 : $this->getPermission($id, $userId));
+		$this->applyPreference($list, $this->findPreference($id, $userId));
+		$this->pushService->notifyListUpdate($id, $userId);
+		return $list;
+	}
+
+	/**
+	 * Switch the list's use of its owner's shared keywords on or off. Only the
+	 * owner may, as the shared keywords are theirs.
+	 *
+	 * @throws NotFoundException
+	 * @throws NoPermissionException
+	 */
+	public function setUseSharedKeywords(int $id, bool $enabled, string $userId): ShoppingList {
+		$this->assertOwner($id, $userId);
+		$list = $this->mapper->find($id);
+		$list->setUseSharedKeywords($enabled);
+		$list->setUpdatedAt(new DateTime());
+		$list = $this->mapper->update($list);
+		$list->setIsOwner(true);
+		$list->setPermission(1);
 		$this->applyPreference($list, $this->findPreference($id, $userId));
 		$this->pushService->notifyListUpdate($id, $userId);
 		return $list;

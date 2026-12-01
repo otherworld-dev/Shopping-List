@@ -11,21 +11,28 @@ import type { ShopArea } from '../types'
  *
  * The longest (most specific) matching keyword wins across all areas, so a
  * short token in an early area ("ham") can't shadow a specific one in a later
- * area ("shampoo"). The areas come sort-ordered, so a tie keeps the earlier.
+ * area ("shampoo"). The owner's shared keywords count too, but on a tie in
+ * length the list's own keyword wins. The areas come sort-ordered, so a tie
+ * after that keeps the earlier. Mirrors ShopAreaService::keywordArea().
  */
 export function detectArea(name: string, areas: ShopArea[]): number | null {
 	const needle = fold(name)
 	let bestArea: number | null = null
-	let bestLen = 0
+	// Twice the length, plus one for the list's own keywords
+	let bestScore = 0
 
 	for (const area of areas) {
-		if (!area.keywords) continue
-		for (const keyword of area.keywords) {
-			if (!keyword) continue
-			const k = fold(keyword)
-			if (k.length > bestLen && needle.includes(k)) {
-				bestLen = k.length
-				bestArea = area.id
+		const sets: Array<[string[] | undefined, number]> = [[area.keywords, 1], [area.sharedKeywords, 0]]
+		for (const [keywords, own] of sets) {
+			if (!keywords) continue
+			for (const keyword of keywords) {
+				if (!keyword) continue
+				const k = fold(keyword)
+				const score = k.length * 2 + own
+				if (score > bestScore && needle.includes(k)) {
+					bestScore = score
+					bestArea = area.id
+				}
 			}
 		}
 	}

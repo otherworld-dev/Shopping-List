@@ -30,6 +30,7 @@ return [
 		['name' => 'list#destroy', 'url' => '/api/v1/lists/{id}', 'verb' => 'DELETE'],
 		['name' => 'preferences#update', 'url' => '/api/v1/lists/{id}/preferences', 'verb' => 'PATCH'],
 		['name' => 'list#setDefaultArea', 'url' => '/api/v1/lists/{id}/default-area', 'verb' => 'PUT'],
+		['name' => 'list#setSharedKeywords', 'url' => '/api/v1/lists/{id}/shared-keywords', 'verb' => 'PUT'],
 
 		// The user's own settings (not per list)
 		['name' => 'settings#index', 'url' => '/api/v1/settings', 'verb' => 'GET'],
@@ -79,7 +80,9 @@ return [
 		['name' => 'shop_area#create', 'url' => '/api/v1/lists/{listId}/areas', 'verb' => 'POST'],
 		['name' => 'shop_area#copy', 'url' => '/api/v1/lists/{listId}/areas/copy', 'verb' => 'POST'],
 		['name' => 'shop_area#applyKeywords', 'url' => '/api/v1/lists/{listId}/areas/apply-keywords', 'verb' => 'POST'],
+		['name' => 'shop_area#moveToShared', 'url' => '/api/v1/lists/{listId}/areas/move-to-shared', 'verb' => 'POST'],
 		['name' => 'shop_area#update', 'url' => '/api/v1/lists/{listId}/areas/{id}', 'verb' => 'PUT'],
+		['name' => 'shop_area#setShared', 'url' => '/api/v1/lists/{listId}/areas/{id}/shared-keywords', 'verb' => 'PUT'],
 		['name' => 'shop_area#destroy', 'url' => '/api/v1/lists/{listId}/areas/{id}', 'verb' => 'DELETE'],
 
 		// Tags

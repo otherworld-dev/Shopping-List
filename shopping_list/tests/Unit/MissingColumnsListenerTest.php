@@ -56,6 +56,7 @@ class MissingColumnsListenerTest extends TestCase {
 			'shopping_list_items.checked_via',
 			'shopping_list_prefs.position',
 			'shopping_list_lists.default_area_id',
+			'shopping_list_lists.use_shared_keywords',
 		], array_keys($this->declared()));
 	}
 

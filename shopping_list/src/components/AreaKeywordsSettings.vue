@@ -86,6 +86,29 @@
 			</button>
 		</div>
 
+		<!-- One collection of keywords used by all the owner's lists that opt in -->
+		<div v-if="isOwner" class="area-settings__shared">
+			<label class="area-settings__shared-toggle">
+				<input type="checkbox"
+					:checked="usesShared"
+					:disabled="savingShared"
+					@change="onToggleShared">
+				{{ useSharedText }}
+			</label>
+			<p class="area-settings__default-hint">
+				{{ useSharedHint }}
+			</p>
+			<button v-if="usesShared"
+				class="area-settings__loadlang-btn"
+				:disabled="movingToShared"
+				@click="onMoveToShared">
+				{{ moveAllToSharedText }}
+			</button>
+		</div>
+		<p v-else-if="usesShared" class="area-settings__default-hint area-settings__shared">
+			{{ sharedByOwnerHint }}
+		</p>
+
 		<div class="area-settings__search">
 			<input v-model="search"
 				type="text"
@@ -131,7 +154,7 @@
 				</template>
 
 				<!-- Keyword count -->
-				<span class="area-settings__section-count">{{ filteredKeywords(area).length }}</span>
+				<span class="area-settings__section-count">{{ filteredKeywords(area).length + filteredShared(area).length }}</span>
 
 				<!-- Reorder buttons -->
 				<template v-if="canEdit">
@@ -161,7 +184,7 @@
 				<div v-if="canEdit" class="area-settings__add">
 					<input v-model="newKeyword[area.id]"
 						type="text"
-						:placeholder="addPlaceholder"
+						:placeholder="editsShared ? addSharedPlaceholder : addPlaceholder"
 						class="area-settings__add-input"
 						@keydown.enter.prevent="onAddKeyword(area)">
 					<button class="area-settings__add-btn"
@@ -172,12 +195,33 @@
 				</div>
 				<div class="area-settings__keywords">
 					<span v-for="word in filteredKeywords(area)"
-						:key="word"
+						:key="'own-' + word"
 						class="area-settings__keyword">
 						{{ word }}
+						<span v-if="usesShared" class="area-settings__keyword-tag">{{ thisListTag }}</span>
+						<button v-if="editsShared"
+							class="area-settings__keyword-move"
+							:title="moveToSharedTitle"
+							@click="onMoveKeywordToShared(area, word)">
+							⇄
+						</button>
 						<button v-if="canEdit" class="area-settings__keyword-remove" @click="onRemoveKeyword(area, word)">✕</button>
 					</span>
-					<span v-if="filteredKeywords(area).length === 0" class="area-settings__empty">
+					<span v-for="word in filteredShared(area)"
+						:key="'shared-' + word"
+						class="area-settings__keyword area-settings__keyword--shared">
+						{{ word }}
+						<span class="area-settings__keyword-tag">{{ sharedTag }}</span>
+						<template v-if="editsShared">
+							<button class="area-settings__keyword-move"
+								:title="moveToListTitle"
+								@click="onMoveKeywordToList(area, word)">
+								⇄
+							</button>
+							<button class="area-settings__keyword-remove" @click="onRemoveShared(area, word)">✕</button>
+						</template>
+					</span>
+					<span v-if="filteredKeywords(area).length + filteredShared(area).length === 0" class="area-settings__empty">
 						{{ noKeywordsText }}
 					</span>
 				</div>
@@ -221,6 +265,16 @@ const loadLangHint = t('shopping_list', 'Adds your language\'s grocery keywords 
 const defaultAreaText = t('shopping_list', 'Default area')
 const noDefaultAreaText = t('shopping_list', 'None')
 const defaultAreaHint = t('shopping_list', 'Items that match no keyword go here.')
+const useSharedText = t('shopping_list', 'Use my shared keywords')
+const useSharedHint = t('shopping_list', 'Shared keywords work in every list of yours that uses them. Keywords marked "this list" only work here.')
+const sharedByOwnerHint = t('shopping_list', 'This list also uses its owner\'s shared keywords. Only the owner can change them.')
+const moveAllToSharedText = t('shopping_list', 'Move this list\'s keywords to shared')
+const moveAllToSharedConfirm = t('shopping_list', 'Move this list\'s keywords to your shared keywords? Your other lists that use shared keywords will start using them too.')
+const addSharedPlaceholder = t('shopping_list', 'Add shared keyword...')
+const sharedTag = t('shopping_list', 'shared')
+const thisListTag = t('shopping_list', 'this list')
+const moveToSharedTitle = t('shopping_list', 'Move to shared keywords')
+const moveToListTitle = t('shopping_list', 'Keep for this list only')
 
 const search = ref('')
 const newKeyword = ref<Record<number, string>>({})
@@ -264,6 +318,81 @@ async function onDefaultAreaChange(event: Event) {
 	} finally {
 		savingDefault.value = false
 	}
+}
+
+// --- Shared keywords ---
+
+const isOwner = computed(() => listsStore.currentList?.isOwner === true)
+const usesShared = computed(() => listsStore.currentList?.useSharedKeywords === true)
+// Only the owner changes shared keywords; they reach all of the owner's lists
+const editsShared = computed(() => isOwner.value && usesShared.value)
+const savingShared = ref(false)
+const movingToShared = ref(false)
+
+async function onToggleShared(event: Event) {
+	const { checked } = event.target as HTMLInputElement
+	if (listId.value === null || savingShared.value) return
+	const lid = listId.value
+	savingShared.value = true
+	try {
+		if (await listsStore.setUseSharedKeywords(lid, checked)) {
+			await shopAreasStore.fetchByList(lid)
+		}
+	} finally {
+		savingShared.value = false
+	}
+}
+
+async function onMoveToShared() {
+	if (listId.value === null || movingToShared.value) return
+	if (!confirm(moveAllToSharedConfirm)) return
+	movingToShared.value = true
+	try {
+		await shopAreasStore.moveToShared(listId.value)
+	} finally {
+		movingToShared.value = false
+	}
+}
+
+function filteredShared(area: ShopArea): string[] {
+	const words = area.sharedKeywords ?? []
+	const q = search.value.toLowerCase().trim()
+	if (!q) return [...words].sort()
+	return words.filter(w => w.includes(q)).sort()
+}
+
+/** Save the list's own keywords straight away, dropping any pending debounced save. */
+async function saveOwnNow(area: ShopArea, keywords: string[]) {
+	if (listId.value === null) return
+	if (saveTimeout[area.id]) clearTimeout(saveTimeout[area.id])
+	area.keywords = keywords
+	await shopAreasStore.update(listId.value, area.id, { keywords })
+}
+
+async function onMoveKeywordToShared(area: ShopArea, word: string) {
+	if (listId.value === null) return
+	const shared = area.sharedKeywords ?? []
+	const lid = listId.value
+	const own = area.keywords.filter(w => w !== word)
+	if (await shopAreasStore.setShared(lid, area.id, shared.includes(word) ? shared : [...shared, word])) {
+		const updated = areas.value.find(a => a.id === area.id)
+		if (updated) await saveOwnNow(updated, own)
+	}
+}
+
+async function onMoveKeywordToList(area: ShopArea, word: string) {
+	if (listId.value === null) return
+	const lid = listId.value
+	const own = area.keywords.includes(word) ? area.keywords : [...area.keywords, word]
+	if (await shopAreasStore.setShared(lid, area.id, (area.sharedKeywords ?? []).filter(w => w !== word))) {
+		const updated = areas.value.find(a => a.id === area.id)
+		if (updated) await saveOwnNow(updated, own)
+	}
+}
+
+async function onRemoveShared(area: ShopArea, word: string) {
+	if (listId.value === null) return
+	await shopAreasStore.setShared(listId.value, area.id, (area.sharedKeywords ?? []).filter(w => w !== word))
 }
 
 // Other lists to copy categories from
@@ -317,6 +446,14 @@ function toggleSection(areaId: number) {
 function onAddKeyword(area: ShopArea) {
 	const word = newKeyword.value[area.id]?.trim().toLowerCase()
 	if (!word || listId.value === null) return
+	if (editsShared.value) {
+		const shared = area.sharedKeywords ?? []
+		newKeyword.value[area.id] = ''
+		if (!shared.includes(word)) {
+			shopAreasStore.setShared(listId.value, area.id, [...shared, word])
+		}
+		return
+	}
 	if (area.keywords.includes(word)) {
 		newKeyword.value[area.id] = ''
 		return
@@ -838,6 +975,48 @@ async function onDeleteArea(area: ShopArea) {
 	background: var(--color-background-dark);
 	font-size: 0.8em;
 	color: var(--color-main-text);
+}
+
+/* A keyword from the owner's shared collection, set apart from the list's own */
+.area-settings__keyword--shared {
+	background: var(--color-primary-element-light);
+	color: var(--color-primary-element-light-text);
+}
+
+.area-settings__keyword-tag {
+	font-size: 0.85em;
+	opacity: 0.7;
+}
+
+.area-settings__keyword-move {
+	background: none;
+	border: none;
+	color: var(--color-text-maxcontrast);
+	cursor: pointer;
+	font-size: 0.8em;
+	padding: 0 2px;
+	line-height: 1;
+}
+
+.area-settings__keyword-move:hover {
+	color: var(--color-primary-element);
+}
+
+.area-settings__shared {
+	margin-bottom: 16px;
+}
+
+.area-settings__shared-toggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.9em;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.area-settings__shared .area-settings__loadlang-btn {
+	margin-top: 8px;
 }
 
 .area-settings__keyword-remove {

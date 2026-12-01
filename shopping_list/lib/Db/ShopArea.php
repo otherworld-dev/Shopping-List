@@ -31,6 +31,9 @@ class ShopArea extends Entity implements JsonSerializable {
 	// translated live per viewer. Null once a user renames the area (custom name).
 	protected $nameKey;
 
+	/** @var string[] The list owner's shared keywords for this area when the list uses them; not a column */
+	private array $sharedKeywords = [];
+
 	public function __construct() {
 		$this->addType('id', 'integer');
 		$this->addType('listId', 'integer');
@@ -50,6 +53,16 @@ class ShopArea extends Entity implements JsonSerializable {
 		$this->setKeywords(json_encode(array_values($keywords)));
 	}
 
+	/** @return string[] */
+	public function getSharedKeywords(): array {
+		return $this->sharedKeywords;
+	}
+
+	/** @param string[] $keywords */
+	public function setSharedKeywords(array $keywords): void {
+		$this->sharedKeywords = array_values($keywords);
+	}
+
 	public function jsonSerialize(): array {
 		return [
 			'id' => $this->id,
@@ -59,6 +72,8 @@ class ShopArea extends Entity implements JsonSerializable {
 			'color' => $this->color,
 			'keywords' => $this->getKeywordsArray(),
 			'nameKey' => $this->nameKey,
+			// Read-only here: only the list owner changes them, through their own endpoint
+			'sharedKeywords' => $this->sharedKeywords,
 		];
 	}
 }

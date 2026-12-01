@@ -91,6 +91,40 @@ class ShopAreaController extends OCSController {
 		}
 	}
 
+	/**
+	 * Replace the owner's shared keywords for this area. Owner only: they
+	 * apply to every list of theirs that uses shared keywords.
+	 */
+	#[NoAdminRequired]
+	public function setShared(int $listId, int $id, mixed $keywords = null): DataResponse {
+		if (!is_array($keywords)) {
+			return new DataResponse(['message' => 'keywords must be an array'], Http::STATUS_BAD_REQUEST);
+		}
+		try {
+			$this->listService->assertOwner($listId, $this->userId);
+			return new DataResponse($this->service->setSharedKeywords($listId, $id, $keywords));
+		} catch (NotFoundException $e) {
+			return new DataResponse(['message' => $e->getMessage()], Http::STATUS_NOT_FOUND);
+		} catch (NoPermissionException $e) {
+			return new DataResponse(['message' => $e->getMessage()], Http::STATUS_FORBIDDEN);
+		}
+	}
+
+	/**
+	 * Move this list's own keywords into the owner's shared keywords. Owner only.
+	 */
+	#[NoAdminRequired]
+	public function moveToShared(int $listId): DataResponse {
+		try {
+			$this->listService->assertOwner($listId, $this->userId);
+			return new DataResponse($this->service->moveKeywordsToShared($listId));
+		} catch (NotFoundException $e) {
+			return new DataResponse(['message' => $e->getMessage()], Http::STATUS_NOT_FOUND);
+		} catch (NoPermissionException $e) {
+			return new DataResponse(['message' => $e->getMessage()], Http::STATUS_FORBIDDEN);
+		}
+	}
+
 	#[NoAdminRequired]
 	public function destroy(int $listId, int $id): DataResponse {
 		try {

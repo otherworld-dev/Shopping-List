@@ -30,6 +30,11 @@ export interface ShoppingList {
 	 */
 	defaultShopAreaId?: number | null
 	/**
+	 * Whether the list also matches on its owner's shared keywords. Missing
+	 * from older servers and old caches, which reads as no.
+	 */
+	useSharedKeywords?: boolean
+	/**
 	 * How many items were unticked when the server sent the list. Only the
 	 * list of lists carries it; missing from older servers and old caches.
 	 */
@@ -90,4 +95,9 @@ export interface ShopArea {
 	// Stable English key for default areas (e.g. "Produce"); null for custom/renamed
 	// areas. The server resolves it to the viewer's language in `name`.
 	nameKey: string | null
+	/**
+	 * The list owner's shared keywords for this area, when the list uses them.
+	 * Read-only here; only the owner changes them. Missing from older servers.
+	 */
+	sharedKeywords?: string[]
 }
