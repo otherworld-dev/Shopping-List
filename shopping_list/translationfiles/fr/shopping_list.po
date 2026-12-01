@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: shopping-list-for-nextcloud\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-05-11 21:00+0000\n"
-"PO-Revision-Date: 2026-11-30 09:12\n"
+"PO-Revision-Date: 2026-12-01 16:39\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -279,7 +279,7 @@ msgstr "Non catégorisé"
 
 #: src/components/ListView.vue src/components/PublicListView.vue src/components/ItemEditor.vue
 msgid "Checked off"
-msgstr "Décoché"
+msgstr "Cochés"
 
 #: src/components/ListView.vue
 msgid "Restore all"
