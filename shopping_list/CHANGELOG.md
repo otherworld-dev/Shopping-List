@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   an area is saved to your shared keywords. New lists have it on, existing
   lists keep their own keywords until it is turned on, and only the list owner
   can change them. Backups include them as well (#72)
+- Undo after deleting an item, Delete all and Restore all. The change shows
+  straight away with an Undo button in the corner for 10 seconds, and it is
+  only sent to the server once that goes, so Undo puts everything back as it
+  was, who ticked an item included (#62)
 
 ### Changed
 - An item that arrives with no area is now matched against the list's

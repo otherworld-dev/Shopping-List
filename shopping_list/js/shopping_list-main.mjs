@@ -1,7 +1,7 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-D2Ap90KV.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-DLCk2wYH.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-lVVPXr1r.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-B4vKh4T5.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
 const appName = "shopping_list";
 const appVersion = "1.15.0";
-import { _ as _export_sfc, N as NC_ACTIONS_IS_SEMANTIC_MENU, o as openBlock, c as createElementBlock, t as toDisplayString, A as ActionGlobalMixin, a as NcIconSvgWrapper, r as resolveComponent, b as createBaseVNode, w as withDirectives, v as vModelRadio, n as normalizeClass, d as createVNode, m as mdiRadioboxMarked, e as mdiRadioboxBlank, u as useModel, f as createElementId, g as NcLoadingIcon, h as NcInputConfirmCancel, i as createBlock, j as renderSlot, k as createCommentVNode, l as defineComponent, p as useSlots, q as useTemplateRef, s as useElementSize, x as withCtx, y as unref, z as resolveDynamicComponent, B as mergeProps, C as toHandlers, F as Fragment, D as renderList, E as _sfc_main$p, G as NcModal, H as mergeModels, I as computed, J as ref, K as createTextVNode, L as useCssModule, M as provide, O as NC_FORM_BOX_CONTEXT_KEY, P as INSIDE_RADIO_GROUP_KEY, Q as NOOP, R as extend$1, S as isString, T as NO, U as isSymbol, V as isBuiltInDirective, W as capitalize, X as camelize, Y as EMPTY_OBJ, Z as isObject, $ as toHandlerKey, a0 as isArray, a1 as isOn, a2 as isReservedProp, a3 as isVoidTag, a4 as isHTMLTag, a5 as isSVGTag, a6 as isMathMLTag, a7 as parseStringStyle, a8 as makeMap, a9 as generateCodeFrame, aa as getAugmentedNamespace, ab as runtimeDom_esmBundler, ac as shared_esmBundler, ad as getDefaultExportFromCjs, ae as getGettextBuilder, af as getLoggerBuilder, ag as defineStore, ah as loadState, ai as api, aj as markServerFetched, ak as translate, al as getLanguage, am as hasMorphology, an as getParsingPack, ao as loadValue, ap as saveValue, aq as readonly, ar as NO_TICK, as as tickFrom, at as watch, au as mdiPlus, av as NcAppNavigationCaption, aw as NcActionButton, ax as NcAppNavigationItem, ay as _export_sfc$1, az as getCurrentUser, aA as onMounted, aB as onUnmounted, aC as withKeys, aD as withModifiers, aE as vModelText, aF as normalizeStyle, aG as Teleport, aH as mdiDeleteOutline, aI as NcActions, aJ as ImageViewer, aK as Permission, aL as attribution, aM as nextTick, aN as itemImageUrl, aO as createIngredientParser, aP as NcPopover, aQ as NcButton, aR as mdiHelpCircleOutline, aS as browserStorage, aT as loadOpenSort, aU as loadBoughtSort, aV as useCollapsedAreas, aW as ShareType, aX as NcAvatar, aY as isRef, aZ as mdiChevronDown, a_ as vShow, a$ as saveOpenSort, b0 as saveBoughtSort, b1 as sortBought, b2 as shallowRef, b3 as groupOpenItems, b4 as vModelSelect, b5 as NcCheckboxRadioSwitch, b6 as translatePlural, b7 as Transition, b8 as getRootUrl, b9 as generateOcsUrl, ba as cancelableClient, bb as generateUrl, bc as NcAppNavigation, bd as NcAppNavigationSettings, be as NcAppContent, bf as NcContent, bg as createPinia, bh as offlinePersistPlugin, bi as createApp } from "./useCollapsedAreas-DLCk2wYH.chunk.mjs";
+import { _ as _export_sfc, N as NC_ACTIONS_IS_SEMANTIC_MENU, o as openBlock, c as createElementBlock, t as toDisplayString, A as ActionGlobalMixin, a as NcIconSvgWrapper, r as resolveComponent, b as createBaseVNode, w as withDirectives, v as vModelRadio, n as normalizeClass, d as createVNode, m as mdiRadioboxMarked, e as mdiRadioboxBlank, u as useModel, f as createElementId, g as NcLoadingIcon, h as NcInputConfirmCancel, i as createBlock, j as renderSlot, k as createCommentVNode, l as defineComponent, p as useSlots, q as useTemplateRef, s as useElementSize, x as withCtx, y as unref, z as resolveDynamicComponent, B as mergeProps, C as toHandlers, F as Fragment, D as renderList, E as _sfc_main$p, G as NcModal, H as mergeModels, I as computed, J as ref, K as createTextVNode, L as useCssModule, M as provide, O as NC_FORM_BOX_CONTEXT_KEY, P as INSIDE_RADIO_GROUP_KEY, Q as NOOP, R as extend$1, S as isString, T as NO, U as isSymbol, V as isBuiltInDirective, W as capitalize, X as camelize, Y as EMPTY_OBJ, Z as isObject, $ as toHandlerKey, a0 as isArray, a1 as isOn, a2 as isReservedProp, a3 as isVoidTag, a4 as isHTMLTag, a5 as isSVGTag, a6 as isMathMLTag, a7 as parseStringStyle, a8 as makeMap, a9 as generateCodeFrame, aa as getAugmentedNamespace, ab as runtimeDom_esmBundler, ac as shared_esmBundler, ad as getDefaultExportFromCjs, ae as getGettextBuilder, af as getLoggerBuilder, ag as defineStore, ah as loadState, ai as api, aj as markServerFetched, ak as translate, al as getLanguage, am as hasMorphology, an as getParsingPack, ao as loadValue, ap as saveValue, aq as readonly, ar as NO_TICK, as as tickFrom, at as translatePlural, au as watch, av as mdiPlus, aw as NcAppNavigationCaption, ax as NcActionButton, ay as NcAppNavigationItem, az as _export_sfc$1, aA as getCurrentUser, aB as onMounted, aC as onUnmounted, aD as withKeys, aE as withModifiers, aF as vModelText, aG as normalizeStyle, aH as Teleport, aI as mdiDeleteOutline, aJ as NcActions, aK as ImageViewer, aL as Permission, aM as attribution, aN as nextTick, aO as itemImageUrl, aP as createIngredientParser, aQ as NcPopover, aR as NcButton, aS as mdiHelpCircleOutline, aT as browserStorage, aU as loadOpenSort, aV as loadBoughtSort, aW as useCollapsedAreas, aX as ShareType, aY as NcAvatar, aZ as isRef, a_ as mdiChevronDown, a$ as vShow, b0 as saveOpenSort, b1 as saveBoughtSort, b2 as sortBought, b3 as shallowRef, b4 as groupOpenItems, b5 as vModelSelect, b6 as NcCheckboxRadioSwitch, b7 as Transition, b8 as getRootUrl, b9 as generateOcsUrl, ba as cancelableClient, bb as generateUrl, bc as NcAppNavigation, bd as NcAppNavigationSettings, be as NcAppContent, bf as NcContent, bg as createPinia, bh as offlinePersistPlugin, bi as createApp } from "./useCollapsedAreas-B4vKh4T5.chunk.mjs";
 const _sfc_main$o = {
   name: "NcActionCaption",
   inject: {
@@ -13942,7 +13942,7 @@ for (const data of [{ "language": "ar", "translations": [{ "msgid": '"{name}" is
 }
 const gt = gtBuilder.build();
 gt.ngettext.bind(gt);
-gt.gettext.bind(gt);
+const t = gt.gettext.bind(gt);
 /*!
  * SPDX-FileCopyrightText: 2023 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
@@ -13957,6 +13957,7 @@ var ToastAriaLive = /* @__PURE__ */ ((ToastAriaLive2) => {
   ToastAriaLive2[ToastAriaLive2["ASSERTIVE"] = TOAST_ARIA_LIVE_ASSERTIVE] = "ASSERTIVE";
   return ToastAriaLive2;
 })(ToastAriaLive || {});
+const TOAST_UNDO_TIMEOUT = 1e4;
 const TOAST_DEFAULT_TIMEOUT = 7e3;
 function showMessage(data, options) {
   options = {
@@ -14017,6 +14018,35 @@ function showSuccess(text, options) {
     type: "toast-success"
     /* SUCCESS */
   });
+}
+function showUndo(text, onUndo, options) {
+  if (!(onUndo instanceof Function)) {
+    throw new Error("Please provide a valid onUndo method");
+  }
+  options = Object.assign(options || {}, {
+    // force 10 seconds of timeout
+    timeout: TOAST_UNDO_TIMEOUT
+  });
+  const undoContent = document.createElement("span");
+  const undoButton = document.createElement("button");
+  undoContent.classList.add("toast-undo-container");
+  undoButton.classList.add("toast-undo-button");
+  undoButton.innerText = t("Undo");
+  undoContent.innerText = text;
+  undoContent.appendChild(undoButton);
+  const toast = showMessage(undoContent, {
+    ...options,
+    type: "toast-undo"
+    /* UNDO */
+  });
+  undoButton.addEventListener("click", function(event) {
+    event.stopPropagation();
+    onUndo(event);
+    if (toast?.hideToast instanceof Function) {
+      toast.hideToast();
+    }
+  });
+  return toast;
 }
 const LIST_SORTS = ["updated", "alpha", "custom"];
 function readListSort(raw) {
@@ -14624,7 +14654,73 @@ function clearImageKeys(items, imageKey, name) {
     }
   }
 }
+function applyPending(listId, items, pending) {
+  let result = items;
+  for (const change of pending) {
+    if (change.listId !== listId) continue;
+    if (change.hide) {
+      const hide = change.hide;
+      result = result.filter((i) => !hide.has(i.id));
+    }
+    if (change.uncheck) {
+      const uncheck = change.uncheck;
+      result = result.map((i) => uncheck.has(i.id) && i.checked ? { ...i, checked: false, ...NO_TICK } : i);
+    }
+  }
+  return result;
+}
+function reinsert(items, removed) {
+  const result = [...items];
+  const sorted = [...removed].sort((a, b) => a.index - b.index);
+  for (const { index: index2, item } of sorted) {
+    if (result.some((i) => i.id === item.id)) continue;
+    result.splice(Math.min(index2, result.length), 0, item);
+  }
+  return result;
+}
 const imageUploads = ref({});
+const pendingChanges = [];
+const pendingFinishes = /* @__PURE__ */ new Map();
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", () => {
+    for (const finish of [...pendingFinishes.keys()]) finish();
+  });
+}
+async function flushPending(listId) {
+  const finishes = [...pendingFinishes].filter(([, id]) => id === listId).map(([finish]) => finish);
+  await Promise.all(finishes.map((finish) => finish()));
+}
+function holdForUndo(change, text, send, undo) {
+  pendingChanges.push(change);
+  let undone = false;
+  let finished = false;
+  const drop3 = () => {
+    const index2 = pendingChanges.indexOf(change);
+    if (index2 !== -1) pendingChanges.splice(index2, 1);
+  };
+  let toast = null;
+  const finish = async () => {
+    if (finished) return;
+    finished = true;
+    pendingFinishes.delete(finish);
+    toast?.hideToast();
+    if (undone) {
+      drop3();
+      undo();
+      return;
+    }
+    const sent = await send();
+    drop3();
+    if (!sent) undo();
+  };
+  pendingFinishes.set(finish, change.listId);
+  toast = showUndo(text, () => {
+    undone = true;
+    finish();
+  }, { onRemove: () => {
+    finish();
+  } });
+}
 const useItemsStore = defineStore("items", () => {
   const itemsByList = ref({});
   const loading = ref(false);
@@ -14656,7 +14752,7 @@ const useItemsStore = defineStore("items", () => {
     }
     try {
       const response = await api.items.getAll(listId);
-      itemsByList.value[listId] = response.data.ocs.data;
+      itemsByList.value[listId] = applyPending(listId, response.data.ocs.data, pendingChanges);
       markServerFetched("items");
     } catch (e) {
       if (isInitialLoad) {
@@ -14815,6 +14911,7 @@ const useItemsStore = defineStore("items", () => {
     if (!item.checked) {
       Object.assign(item, NO_TICK);
     }
+    await flushPending(listId);
     if (!isOnline2.value) {
       await enqueue({ type: "item.check", listId, itemId: id, payload: { checked: item.checked } });
       return;
@@ -14841,25 +14938,36 @@ const useItemsStore = defineStore("items", () => {
     const index2 = items.findIndex((i) => i.id === id);
     if (index2 === -1) return;
     const removed = items.splice(index2, 1)[0];
+    holdForUndo(
+      { listId, hide: /* @__PURE__ */ new Set([id]) },
+      translate("shopping_list", '"{name}" deleted', { name: removed.name }),
+      () => sendDelete(listId, id),
+      () => putBack(listId, [{ index: index2, item: removed }])
+    );
+  }
+  async function sendDelete(listId, id) {
     if (!isOnline2.value) {
       if (id > 0) {
         await enqueue({ type: "item.delete", listId, itemId: id, payload: {} });
       }
-      return;
+      return true;
     }
     try {
       await api.items.delete(listId, id);
     } catch (e) {
-      if (isNetworkError(e)) {
-        if (id > 0) {
-          await enqueue({ type: "item.delete", listId, itemId: id, payload: {} });
-        }
-      } else {
-        items.splice(index2, 0, removed);
+      if (!isNetworkError(e)) {
         showError(translate("shopping_list", "Failed to delete item"));
         console.error(e);
+        return false;
+      }
+      if (id > 0) {
+        await enqueue({ type: "item.delete", listId, itemId: id, payload: {} });
       }
     }
+    return true;
+  }
+  function putBack(listId, removed) {
+    itemsByList.value[listId] = reinsert(itemsByList.value[listId] ?? [], removed);
   }
   async function move(listId, id, targetListId) {
     const items = itemsByList.value[listId] ?? [];
@@ -14931,49 +15039,77 @@ const useItemsStore = defineStore("items", () => {
     }
   }
   async function clearChecked(listId) {
+    await flushPending(listId);
     const items = itemsByList.value[listId] ?? [];
-    const previousItems = [...items];
+    const removed = items.map((item, index2) => ({ index: index2, item })).filter((r) => r.item.checked);
+    if (removed.length === 0) return;
     itemsByList.value[listId] = items.filter((i) => !i.checked);
+    holdForUndo(
+      { listId, hide: new Set(removed.map((r) => r.item.id)) },
+      translatePlural("shopping_list", "%n checked-off item deleted", "%n checked-off items deleted", removed.length),
+      () => sendClearChecked(listId),
+      () => putBack(listId, removed)
+    );
+  }
+  async function sendClearChecked(listId) {
     if (!isOnline2.value) {
       await enqueue({ type: "item.clearChecked", listId, payload: {} });
-      return;
+      return true;
     }
     try {
       await api.items.clearChecked(listId);
     } catch (e) {
-      if (isNetworkError(e)) {
-        await enqueue({ type: "item.clearChecked", listId, payload: {} });
-      } else {
-        itemsByList.value[listId] = previousItems;
+      if (!isNetworkError(e)) {
         showError(translate("shopping_list", "Failed to clear checked items"));
         console.error(e);
+        return false;
       }
+      await enqueue({ type: "item.clearChecked", listId, payload: {} });
     }
+    return true;
   }
   async function uncheckAll(listId) {
+    await flushPending(listId);
     const items = itemsByList.value[listId] ?? [];
-    const previousStates = items.map((i) => ({ id: i.id, checked: i.checked }));
-    items.forEach((i) => {
-      i.checked = false;
-    });
+    const ticked = /* @__PURE__ */ new Map();
+    for (const item of items) {
+      if (item.checked) ticked.set(item.id, { ...tickFrom(item), updatedAt: item.updatedAt });
+    }
+    if (ticked.size === 0) return;
+    for (const item of items) {
+      if (item.checked) {
+        item.checked = false;
+        Object.assign(item, NO_TICK);
+      }
+    }
+    holdForUndo(
+      { listId, uncheck: new Set(ticked.keys()) },
+      translatePlural("shopping_list", "%n item put back on the list", "%n items put back on the list", ticked.size),
+      () => sendUncheckAll(listId),
+      () => {
+        for (const item of itemsByList.value[listId] ?? []) {
+          const before = ticked.get(item.id);
+          if (before && !item.checked) Object.assign(item, { checked: true, ...before });
+        }
+      }
+    );
+  }
+  async function sendUncheckAll(listId) {
     if (!isOnline2.value) {
       await enqueue({ type: "item.uncheckAll", listId, payload: {} });
-      return;
+      return true;
     }
     try {
       await api.items.uncheckAll(listId);
     } catch (e) {
-      if (isNetworkError(e)) {
-        await enqueue({ type: "item.uncheckAll", listId, payload: {} });
-      } else {
-        previousStates.forEach(({ id, checked }) => {
-          const item = items.find((i) => i.id === id);
-          if (item) item.checked = checked;
-        });
+      if (!isNetworkError(e)) {
         showError(translate("shopping_list", "Failed to uncheck items"));
         console.error(e);
+        return false;
       }
+      await enqueue({ type: "item.uncheckAll", listId, payload: {} });
     }
+    return true;
   }
   function replaceTempId(listId, tempId, realItem) {
     const items = itemsByList.value[listId];
@@ -16443,7 +16579,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
     const uncheckAllText = translate("shopping_list", "Restore all");
     const clearCheckedText = translate("shopping_list", "Delete all");
     const confirmUncheckAllText = translate("shopping_list", "Put all checked-off items back on the list?");
-    const confirmClearCheckedText = translate("shopping_list", "Delete all checked-off items? This cannot be undone.");
+    const confirmClearCheckedText = translate("shopping_list", "Delete all checked-off items?");
     const sortItemsText = translate("shopping_list", "Sort items");
     const sortCheckedText = translate("shopping_list", "Sort checked-off items");
     const byAreaText = translate("shopping_list", "By area");
@@ -16757,7 +16893,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const ListView = /* @__PURE__ */ _export_sfc$1(_sfc_main$c, [["__scopeId", "data-v-634a28c7"]]);
+const ListView = /* @__PURE__ */ _export_sfc$1(_sfc_main$c, [["__scopeId", "data-v-28cbc798"]]);
 function planAreaMove(areas, index2, direction) {
   const target = index2 + direction;
   if (index2 < 0 || index2 >= areas.length || target < 0 || target >= areas.length) {
@@ -19255,7 +19391,7 @@ function usePush() {
   if (hasPushServer) {
     try {
       __vitePreload(async () => {
-        const { listen } = await import("./index-D2Ap90KV.chunk.mjs").then((n) => n.i);
+        const { listen } = await import("./index-lVVPXr1r.chunk.mjs").then((n) => n.i);
         return { listen };
       }, true ? __vite__mapDeps([0,1,2]) : void 0, import.meta.url).then(({ listen }) => {
         listen("shopping_list_item_update", () => {
