@@ -42499,21 +42499,21 @@ const _hoisted_2$1 = {
         const date = props.modelValue instanceof Date ? props.modelValue : /* @__PURE__ */ new Date();
         return { year: date.getUTCFullYear(), month: date.getUTCMonth() };
       } else if (props.type === "time") {
-        const time = props.modelValue instanceof Date ? props.modelValue : /* @__PURE__ */ new Date();
+        const time2 = props.modelValue instanceof Date ? props.modelValue : /* @__PURE__ */ new Date();
         return {
-          hours: time.getHours(),
-          minutes: time.getMinutes(),
-          seconds: time.getSeconds()
+          hours: time2.getHours(),
+          minutes: time2.getMinutes(),
+          seconds: time2.getSeconds()
         };
       } else if (props.type === "time-range") {
-        const time = [props.modelValue].flat();
-        if (time.length !== 2) {
+        const time2 = [props.modelValue].flat();
+        if (time2.length !== 2) {
           const start = /* @__PURE__ */ new Date();
           const end = new Date(start);
           end.setHours(end.getHours() + 1);
-          time.splice(0, 2, start, end);
+          time2.splice(0, 2, start, end);
         }
-        return time.map((date) => ({
+        return time2.map((date) => ({
           hours: date.getHours(),
           minutes: date.getMinutes(),
           seconds: date.getSeconds()
@@ -42610,11 +42610,11 @@ const _hoisted_2$1 = {
         emit2("update:modelValue", value2);
       }
     }
-    function formatLibraryTime(time) {
+    function formatLibraryTime(time2) {
       const date = /* @__PURE__ */ new Date();
-      date.setHours(time.hours);
-      date.setMinutes(time.minutes);
-      date.setSeconds(time.seconds);
+      date.setHours(time2.hours);
+      date.setMinutes(time2.minutes);
+      date.setSeconds(time2.seconds);
       return date;
     }
     const weekStart = getFirstDay();
@@ -45172,6 +45172,95 @@ function browserStorage() {
     return null;
   }
 }
+const OPEN_SORTS = ["area", "areaAlpha", "alpha"];
+const BOUGHT_SORTS = ["area", "alpha", "recent"];
+const OPEN_SORT_KEY = "shopping_list.openSort";
+const BOUGHT_SORT_KEY = "shopping_list.boughtSort";
+function byName(language) {
+  const collator = new Intl.Collator(language, { sensitivity: "base", numeric: true });
+  return (a2, b2) => collator.compare(a2.name, b2.name);
+}
+function time(item) {
+  const ms = Date.parse(item.updatedAt);
+  return Number.isNaN(ms) ? -Infinity : ms;
+}
+function groupOpenItems(items, areas, sort, language) {
+  if (items.length === 0) return [];
+  if (sort === "alpha") {
+    return [{ areaId: null, areaName: null, areaColor: null, items: [...items].sort(byName(language)) }];
+  }
+  const grouped = /* @__PURE__ */ new Map();
+  for (const item of items) {
+    const list = grouped.get(item.shopAreaId);
+    if (list) {
+      list.push(item);
+    } else {
+      grouped.set(item.shopAreaId, [item]);
+    }
+  }
+  const result = [];
+  for (const area of areas) {
+    const areaItems = grouped.get(area.id);
+    if (areaItems) {
+      result.push({ areaId: area.id, areaName: area.name, areaColor: area.color, items: areaItems });
+      grouped.delete(area.id);
+    }
+  }
+  const uncategorized = [...grouped.values()].flat();
+  if (uncategorized.length > 0) {
+    result.push({ areaId: null, areaName: null, areaColor: null, items: uncategorized });
+  }
+  if (sort === "areaAlpha") {
+    const compare = byName(language);
+    for (const group of result) group.items.sort(compare);
+  }
+  return result;
+}
+function sortBought(items, sort, areas, language) {
+  const sorted = [...items];
+  if (sort === "area") {
+    const position = new Map(areas.map((area, index) => [area.id, index]));
+    const rank = (item) => (item.shopAreaId === null ? void 0 : position.get(item.shopAreaId)) ?? areas.length;
+    sorted.sort((a2, b2) => rank(a2) - rank(b2));
+  } else if (sort === "alpha") {
+    sorted.sort(byName(language));
+  } else {
+    sorted.sort((a2, b2) => time(b2) - time(a2));
+  }
+  return sorted;
+}
+function loadChoice(storage, key, choices) {
+  if (!storage) return choices[0];
+  try {
+    const raw = storage.getItem(key);
+    return choices.find((choice) => choice === raw) ?? choices[0];
+  } catch {
+    return choices[0];
+  }
+}
+function saveChoice(storage, key, choices, value) {
+  if (!storage) return;
+  try {
+    if (value === choices[0]) {
+      storage.removeItem(key);
+    } else {
+      storage.setItem(key, value);
+    }
+  } catch {
+  }
+}
+function loadOpenSort(storage) {
+  return loadChoice(storage, OPEN_SORT_KEY, OPEN_SORTS);
+}
+function saveOpenSort(storage, sort) {
+  saveChoice(storage, OPEN_SORT_KEY, OPEN_SORTS, sort);
+}
+function loadBoughtSort(storage) {
+  return loadChoice(storage, BOUGHT_SORT_KEY, BOUGHT_SORTS);
+}
+function saveBoughtSort(storage, sort) {
+  saveChoice(storage, BOUGHT_SORT_KEY, BOUGHT_SORTS, sort);
+}
 function areaKey(areaId) {
   return areaId === null ? "none" : String(areaId);
 }
@@ -45253,7 +45342,7 @@ export {
   isObject$2 as Z,
   _export_sfc$1 as _,
   NcIconSvgWrapper as a,
-  NcCheckboxRadioSwitch as a$,
+  saveOpenSort as a$,
   isArray$1 as a0,
   isOn as a1,
   isReservedProp as a2,
@@ -45283,14 +45372,14 @@ export {
   NcButton as aQ,
   mdiHelpCircleOutline as aR,
   browserStorage as aS,
-  useCollapsedAreas as aT,
-  ShareType as aU,
-  NcAvatar as aV,
-  isRef as aW,
-  mdiChevronDown as aX,
-  vShow as aY,
-  shallowRef as aZ,
-  vModelSelect as a_,
+  loadOpenSort as aT,
+  loadBoughtSort as aU,
+  useCollapsedAreas as aV,
+  ShareType as aW,
+  NcAvatar as aX,
+  isRef as aY,
+  mdiChevronDown as aZ,
+  vShow as a_,
   getAugmentedNamespace as aa,
   runtimeDom_esmBundler as ab,
   shared_esmBundler as ac,
@@ -45318,28 +45407,34 @@ export {
   _export_sfc as ay,
   getCurrentUser as az,
   createBaseVNode as b,
-  translatePlural as b0,
-  Transition as b1,
-  getRootUrl as b2,
-  generateOcsUrl as b3,
-  cancelableClient as b4,
-  generateUrl as b5,
-  NcAppNavigation as b6,
-  NcAppNavigationSettings as b7,
-  NcAppContent as b8,
-  NcContent as b9,
-  createPinia as ba,
-  offlinePersistPlugin as bb,
-  createApp as bc,
-  publicApi as bd,
-  publicItemImageUrl as be,
-  dist as bf,
-  requireMajor as bg,
-  requireValid as bh,
-  dist$1 as bi,
-  process$1 as bj,
-  commonjsGlobal as bk,
-  Buffer as bl,
+  saveBoughtSort as b0,
+  sortBought as b1,
+  shallowRef as b2,
+  groupOpenItems as b3,
+  vModelSelect as b4,
+  NcCheckboxRadioSwitch as b5,
+  translatePlural as b6,
+  Transition as b7,
+  getRootUrl as b8,
+  generateOcsUrl as b9,
+  cancelableClient as ba,
+  generateUrl as bb,
+  NcAppNavigation as bc,
+  NcAppNavigationSettings as bd,
+  NcAppContent as be,
+  NcContent as bf,
+  createPinia as bg,
+  offlinePersistPlugin as bh,
+  createApp as bi,
+  publicApi as bj,
+  publicItemImageUrl as bk,
+  dist as bl,
+  requireMajor as bm,
+  requireValid as bn,
+  dist$1 as bo,
+  process$1 as bp,
+  commonjsGlobal as bq,
+  Buffer as br,
   createElementBlock as c,
   createVNode as d,
   mdiRadioboxBlank as e,
@@ -45365,4 +45460,4 @@ export {
   unref as y,
   resolveDynamicComponent as z
 };
-//# sourceMappingURL=useCollapsedAreas-LuuIo5Zy.chunk.mjs.map
+//# sourceMappingURL=useCollapsedAreas-BRPIqrvu.chunk.mjs.map

@@ -1,6 +1,6 @@
 const appName = "shopping_list";
 const appVersion = "1.15.0";
-import { aS as browserStorage, l as defineComponent, ak as translate, aT as useCollapsedAreas, aA as onMounted, bd as publicApi, J as ref, aO as createIngredientParser, an as getParsingPack, o as openBlock, c as createElementBlock, b as createBaseVNode, t as toDisplayString, w as withDirectives, aE as vModelText, y as unref, k as createCommentVNode, aC as withKeys, aD as withModifiers, d as createVNode, g as NcLoadingIcon, F as Fragment, D as renderList, aF as normalizeStyle, n as normalizeClass, aX as mdiChevronDown, a as NcIconSvgWrapper, aY as vShow, K as createTextVNode, i as createBlock, aJ as ImageViewer, I as computed, be as publicItemImageUrl, aL as attribution, as as tickFrom, ar as NO_TICK, aK as Permission, ay as _export_sfc, ah as loadState, ba as createPinia, bb as offlinePersistPlugin, bc as createApp } from "./useCollapsedAreas-LuuIo5Zy.chunk.mjs";
+import { aS as browserStorage, l as defineComponent, ak as translate, aV as useCollapsedAreas, aA as onMounted, bj as publicApi, J as ref, aO as createIngredientParser, an as getParsingPack, o as openBlock, c as createElementBlock, b as createBaseVNode, t as toDisplayString, w as withDirectives, aE as vModelText, y as unref, k as createCommentVNode, aC as withKeys, aD as withModifiers, d as createVNode, g as NcLoadingIcon, F as Fragment, D as renderList, aF as normalizeStyle, n as normalizeClass, aZ as mdiChevronDown, a as NcIconSvgWrapper, a_ as vShow, K as createTextVNode, i as createBlock, aJ as ImageViewer, I as computed, bk as publicItemImageUrl, aL as attribution, as as tickFrom, ar as NO_TICK, aK as Permission, b1 as sortBought, al as getLanguage, ay as _export_sfc, ah as loadState, bg as createPinia, bh as offlinePersistPlugin, bi as createApp } from "./useCollapsedAreas-BRPIqrvu.chunk.mjs";
 const KEY = "shopping_list_guest_name";
 function readGuestName(storage = browserStorage()) {
   try {
@@ -88,6 +88,10 @@ const _hoisted_33 = {
   key: 1,
   class: "public-list__by-guest public-list__by-app"
 };
+const _hoisted_34 = {
+  key: 3,
+  class: "public-list__area"
+};
 const _sfc_main$1 = /* @__PURE__ */ defineComponent({
   __name: "PublicListView",
   props: {
@@ -117,7 +121,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
       return publicItemImageUrl(props.token, item, "thumbnail");
     }
     const uncheckedItems = computed(() => items.value.filter((i) => !i.checked));
-    const checkedItems = computed(() => items.value.filter((i) => i.checked));
+    const checkedItems = computed(() => sortBought(items.value.filter((i) => i.checked), "area", areas.value, getLanguage()));
     const areaGroups = computed(() => {
       const unchecked = uncheckedItems.value;
       if (unchecked.length === 0) return [];
@@ -390,7 +394,15 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
                 }, [
                   createBaseVNode("span", _hoisted_31, toDisplayString(byline(item).name), 1),
                   byline(item).guest ? (openBlock(), createElementBlock("span", _hoisted_32, toDisplayString(unref(guestText)), 1)) : byline(item).app ? (openBlock(), createElementBlock("span", _hoisted_33, toDisplayString(unref(appText)), 1)) : createCommentVNode("", true)
-                ], 8, _hoisted_30)) : createCommentVNode("", true)
+                ], 8, _hoisted_30)) : createCommentVNode("", true),
+                getAreaName(item.shopAreaId) ? (openBlock(), createElementBlock("span", _hoisted_34, [
+                  getAreaColor(item.shopAreaId) ? (openBlock(), createElementBlock("span", {
+                    key: 0,
+                    class: "public-list__area-dot",
+                    style: normalizeStyle({ backgroundColor: getAreaColor(item.shopAreaId) })
+                  }, null, 4)) : createCommentVNode("", true),
+                  createTextVNode(" " + toDisplayString(getAreaName(item.shopAreaId)), 1)
+                ])) : createCommentVNode("", true)
               ], 2);
             }), 128))
           ])) : createCommentVNode("", true)
@@ -405,7 +417,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const PublicListView = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["__scopeId", "data-v-414cd1f0"]]);
+const PublicListView = /* @__PURE__ */ _export_sfc(_sfc_main$1, [["__scopeId", "data-v-4f4ea4b2"]]);
 const ANDROID_PACKAGE = "dev.otherworld.shoppinglist";
 const APP_WEBSITE = "https://shoppinglist.otherworld.dev/";
 function isAndroid(userAgent) {
