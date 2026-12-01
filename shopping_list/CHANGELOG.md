@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- On a public link the checked off items now show their area and follow the
+  list's area order, the same as in the app, rather than sitting in the order
+  they were added (#71)
+
 ## [1.15.0] - 2026-11-13
 
 ### Added

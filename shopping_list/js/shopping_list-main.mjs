@@ -1,7 +1,7 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-aVGx_bNd.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-LuuIo5Zy.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-Ca3dn0Lj.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-BRPIqrvu.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
 const appName = "shopping_list";
 const appVersion = "1.15.0";
-import { _ as _export_sfc, N as NC_ACTIONS_IS_SEMANTIC_MENU, o as openBlock, c as createElementBlock, t as toDisplayString, A as ActionGlobalMixin, a as NcIconSvgWrapper, r as resolveComponent, b as createBaseVNode, w as withDirectives, v as vModelRadio, n as normalizeClass, d as createVNode, m as mdiRadioboxMarked, e as mdiRadioboxBlank, u as useModel, f as createElementId, g as NcLoadingIcon, h as NcInputConfirmCancel, i as createBlock, j as renderSlot, k as createCommentVNode, l as defineComponent, p as useSlots, q as useTemplateRef, s as useElementSize, x as withCtx, y as unref, z as resolveDynamicComponent, B as mergeProps, C as toHandlers, F as Fragment, D as renderList, E as _sfc_main$p, G as NcModal, H as mergeModels, I as computed, J as ref, K as createTextVNode, L as useCssModule, M as provide, O as NC_FORM_BOX_CONTEXT_KEY, P as INSIDE_RADIO_GROUP_KEY, Q as NOOP, R as extend$1, S as isString, T as NO, U as isSymbol, V as isBuiltInDirective, W as capitalize, X as camelize, Y as EMPTY_OBJ, Z as isObject, $ as toHandlerKey, a0 as isArray, a1 as isOn, a2 as isReservedProp, a3 as isVoidTag, a4 as isHTMLTag, a5 as isSVGTag, a6 as isMathMLTag, a7 as parseStringStyle, a8 as makeMap, a9 as generateCodeFrame, aa as getAugmentedNamespace, ab as runtimeDom_esmBundler, ac as shared_esmBundler, ad as getDefaultExportFromCjs, ae as getGettextBuilder, af as getLoggerBuilder, ag as defineStore, ah as loadState, ai as api, aj as markServerFetched, ak as translate, al as getLanguage, am as hasMorphology, an as getParsingPack, ao as loadValue, ap as saveValue, aq as readonly, ar as NO_TICK, as as tickFrom, at as watch, au as mdiPlus, av as NcAppNavigationCaption, aw as NcActionButton, ax as NcAppNavigationItem, ay as _export_sfc$1, az as getCurrentUser, aA as onMounted, aB as onUnmounted, aC as withKeys, aD as withModifiers, aE as vModelText, aF as normalizeStyle, aG as Teleport, aH as mdiDeleteOutline, aI as NcActions, aJ as ImageViewer, aK as Permission, aL as attribution, aM as nextTick, aN as itemImageUrl, aO as createIngredientParser, aP as NcPopover, aQ as NcButton, aR as mdiHelpCircleOutline, aS as browserStorage, aT as useCollapsedAreas, aU as ShareType, aV as NcAvatar, aW as isRef, aX as mdiChevronDown, aY as vShow, aZ as shallowRef, a_ as vModelSelect, a$ as NcCheckboxRadioSwitch, b0 as translatePlural, b1 as Transition, b2 as getRootUrl, b3 as generateOcsUrl, b4 as cancelableClient, b5 as generateUrl, b6 as NcAppNavigation, b7 as NcAppNavigationSettings, b8 as NcAppContent, b9 as NcContent, ba as createPinia, bb as offlinePersistPlugin, bc as createApp } from "./useCollapsedAreas-LuuIo5Zy.chunk.mjs";
+import { _ as _export_sfc, N as NC_ACTIONS_IS_SEMANTIC_MENU, o as openBlock, c as createElementBlock, t as toDisplayString, A as ActionGlobalMixin, a as NcIconSvgWrapper, r as resolveComponent, b as createBaseVNode, w as withDirectives, v as vModelRadio, n as normalizeClass, d as createVNode, m as mdiRadioboxMarked, e as mdiRadioboxBlank, u as useModel, f as createElementId, g as NcLoadingIcon, h as NcInputConfirmCancel, i as createBlock, j as renderSlot, k as createCommentVNode, l as defineComponent, p as useSlots, q as useTemplateRef, s as useElementSize, x as withCtx, y as unref, z as resolveDynamicComponent, B as mergeProps, C as toHandlers, F as Fragment, D as renderList, E as _sfc_main$p, G as NcModal, H as mergeModels, I as computed, J as ref, K as createTextVNode, L as useCssModule, M as provide, O as NC_FORM_BOX_CONTEXT_KEY, P as INSIDE_RADIO_GROUP_KEY, Q as NOOP, R as extend$1, S as isString, T as NO, U as isSymbol, V as isBuiltInDirective, W as capitalize, X as camelize, Y as EMPTY_OBJ, Z as isObject, $ as toHandlerKey, a0 as isArray, a1 as isOn, a2 as isReservedProp, a3 as isVoidTag, a4 as isHTMLTag, a5 as isSVGTag, a6 as isMathMLTag, a7 as parseStringStyle, a8 as makeMap, a9 as generateCodeFrame, aa as getAugmentedNamespace, ab as runtimeDom_esmBundler, ac as shared_esmBundler, ad as getDefaultExportFromCjs, ae as getGettextBuilder, af as getLoggerBuilder, ag as defineStore, ah as loadState, ai as api, aj as markServerFetched, ak as translate, al as getLanguage, am as hasMorphology, an as getParsingPack, ao as loadValue, ap as saveValue, aq as readonly, ar as NO_TICK, as as tickFrom, at as watch, au as mdiPlus, av as NcAppNavigationCaption, aw as NcActionButton, ax as NcAppNavigationItem, ay as _export_sfc$1, az as getCurrentUser, aA as onMounted, aB as onUnmounted, aC as withKeys, aD as withModifiers, aE as vModelText, aF as normalizeStyle, aG as Teleport, aH as mdiDeleteOutline, aI as NcActions, aJ as ImageViewer, aK as Permission, aL as attribution, aM as nextTick, aN as itemImageUrl, aO as createIngredientParser, aP as NcPopover, aQ as NcButton, aR as mdiHelpCircleOutline, aS as browserStorage, aT as loadOpenSort, aU as loadBoughtSort, aV as useCollapsedAreas, aW as ShareType, aX as NcAvatar, aY as isRef, aZ as mdiChevronDown, a_ as vShow, a$ as saveOpenSort, b0 as saveBoughtSort, b1 as sortBought, b2 as shallowRef, b3 as groupOpenItems, b4 as vModelSelect, b5 as NcCheckboxRadioSwitch, b6 as translatePlural, b7 as Transition, b8 as getRootUrl, b9 as generateOcsUrl, ba as cancelableClient, bb as generateUrl, bc as NcAppNavigation, bd as NcAppNavigationSettings, be as NcAppContent, bf as NcContent, bg as createPinia, bh as offlinePersistPlugin, bi as createApp } from "./useCollapsedAreas-BRPIqrvu.chunk.mjs";
 const _sfc_main$o = {
   name: "NcActionCaption",
   inject: {
@@ -14022,13 +14022,13 @@ const LIST_SORTS = ["updated", "alpha", "custom"];
 function readListSort(raw) {
   return LIST_SORTS.find((sort2) => sort2 === raw) ?? "updated";
 }
-function time$1(list) {
+function time(list) {
   const ms = Date.parse(list.updatedAt);
   return Number.isNaN(ms) ? -Infinity : ms;
 }
 function newestFirst(a, b) {
-  const ta = time$1(a);
-  const tb = time$1(b);
+  const ta = time(a);
+  const tb = time(b);
   if (ta === tb) return 0;
   return tb > ta ? 1 : -1;
 }
@@ -16287,95 +16287,6 @@ function formatListAsText(items) {
     parts.push(item.name);
     return parts.join(" ");
   }).join("\n");
-}
-const OPEN_SORTS = ["area", "areaAlpha", "alpha"];
-const BOUGHT_SORTS = ["area", "alpha", "recent"];
-const OPEN_SORT_KEY = "shopping_list.openSort";
-const BOUGHT_SORT_KEY = "shopping_list.boughtSort";
-function byName(language) {
-  const collator = new Intl.Collator(language, { sensitivity: "base", numeric: true });
-  return (a, b) => collator.compare(a.name, b.name);
-}
-function time(item) {
-  const ms = Date.parse(item.updatedAt);
-  return Number.isNaN(ms) ? -Infinity : ms;
-}
-function groupOpenItems(items, areas, sort2, language) {
-  if (items.length === 0) return [];
-  if (sort2 === "alpha") {
-    return [{ areaId: null, areaName: null, areaColor: null, items: [...items].sort(byName(language)) }];
-  }
-  const grouped = /* @__PURE__ */ new Map();
-  for (const item of items) {
-    const list = grouped.get(item.shopAreaId);
-    if (list) {
-      list.push(item);
-    } else {
-      grouped.set(item.shopAreaId, [item]);
-    }
-  }
-  const result = [];
-  for (const area of areas) {
-    const areaItems = grouped.get(area.id);
-    if (areaItems) {
-      result.push({ areaId: area.id, areaName: area.name, areaColor: area.color, items: areaItems });
-      grouped.delete(area.id);
-    }
-  }
-  const uncategorized = [...grouped.values()].flat();
-  if (uncategorized.length > 0) {
-    result.push({ areaId: null, areaName: null, areaColor: null, items: uncategorized });
-  }
-  if (sort2 === "areaAlpha") {
-    const compare = byName(language);
-    for (const group of result) group.items.sort(compare);
-  }
-  return result;
-}
-function sortBought(items, sort2, areas, language) {
-  const sorted = [...items];
-  if (sort2 === "area") {
-    const position = new Map(areas.map((area, index2) => [area.id, index2]));
-    const rank = (item) => (item.shopAreaId === null ? void 0 : position.get(item.shopAreaId)) ?? areas.length;
-    sorted.sort((a, b) => rank(a) - rank(b));
-  } else if (sort2 === "alpha") {
-    sorted.sort(byName(language));
-  } else {
-    sorted.sort((a, b) => time(b) - time(a));
-  }
-  return sorted;
-}
-function loadChoice(storage, key, choices) {
-  if (!storage) return choices[0];
-  try {
-    const raw = storage.getItem(key);
-    return choices.find((choice) => choice === raw) ?? choices[0];
-  } catch {
-    return choices[0];
-  }
-}
-function saveChoice(storage, key, choices, value) {
-  if (!storage) return;
-  try {
-    if (value === choices[0]) {
-      storage.removeItem(key);
-    } else {
-      storage.setItem(key, value);
-    }
-  } catch {
-  }
-}
-function loadOpenSort(storage) {
-  return loadChoice(storage, OPEN_SORT_KEY, OPEN_SORTS);
-}
-function saveOpenSort(storage, sort2) {
-  saveChoice(storage, OPEN_SORT_KEY, OPEN_SORTS, sort2);
-}
-function loadBoughtSort(storage) {
-  return loadChoice(storage, BOUGHT_SORT_KEY, BOUGHT_SORTS);
-}
-function saveBoughtSort(storage, sort2) {
-  saveChoice(storage, BOUGHT_SORT_KEY, BOUGHT_SORTS, sort2);
 }
 const _hoisted_1$9 = { class: "list-view" };
 const _hoisted_2$8 = { class: "list-view__header" };
@@ -19132,7 +19043,7 @@ function usePush() {
   if (hasPushServer) {
     try {
       __vitePreload(async () => {
-        const { listen } = await import("./index-aVGx_bNd.chunk.mjs").then((n) => n.i);
+        const { listen } = await import("./index-Ca3dn0Lj.chunk.mjs").then((n) => n.i);
         return { listen };
       }, true ? __vite__mapDeps([0,1,2]) : void 0, import.meta.url).then(({ listen }) => {
         listen("shopping_list_item_update", () => {

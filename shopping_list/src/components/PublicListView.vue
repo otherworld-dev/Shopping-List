@@ -137,6 +137,12 @@
 						<span v-if="byline(item)!.guest" class="public-list__by-guest">{{ guestText }}</span>
 						<span v-else-if="byline(item)!.app" class="public-list__by-guest public-list__by-app">{{ appText }}</span>
 					</span>
+					<span v-if="getAreaName(item.shopAreaId)" class="public-list__area">
+						<span v-if="getAreaColor(item.shopAreaId)"
+							class="public-list__area-dot"
+							:style="{ backgroundColor: getAreaColor(item.shopAreaId)! }" />
+						{{ getAreaName(item.shopAreaId) }}
+					</span>
 				</div>
 			</div>
 		</div>
@@ -152,7 +158,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { NcIconSvgWrapper, NcLoadingIcon } from '@nextcloud/vue'
 import { mdiChevronDown } from '@mdi/js'
-import { t } from '@nextcloud/l10n'
+import { getLanguage, t } from '@nextcloud/l10n'
 import { publicApi } from '../composables/useApi'
 import type { Item, ShopArea } from '../types'
 import { Permission } from '../types'
@@ -165,6 +171,7 @@ import { readGuestName, writeGuestName } from '../utils/guestName'
 import { createIngredientParser } from '../utils/parseIngredient'
 import { getParsingPack } from '../utils/localePacks'
 import { NO_TICK, tickFrom } from '../utils/tickFields'
+import { sortBought } from '../utils/itemSort'
 
 const props = defineProps<{
 	token: string
@@ -200,7 +207,9 @@ function thumbUrl(item: Item): string | null {
 }
 
 const uncheckedItems = computed(() => items.value.filter(i => !i.checked))
-const checkedItems = computed(() => items.value.filter(i => i.checked))
+// Checked-off items follow the list's area order, the app's default for this
+// section, so a link shows them the way the owner sees them.
+const checkedItems = computed(() => sortBought(items.value.filter(i => i.checked), 'area', areas.value, getLanguage()))
 
 interface AreaGroup {
 	areaId: number | null
