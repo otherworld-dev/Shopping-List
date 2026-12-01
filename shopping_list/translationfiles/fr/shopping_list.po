@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: shopping-list-for-nextcloud\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-05-11 21:00+0000\n"
-"PO-Revision-Date: 2026-12-01 16:39\n"
+"PO-Revision-Date: 2026-12-01 20:06\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -124,6 +124,14 @@ msgstr "Ajouter un élément à la liste..."
 #: src/components/PublicListView.vue
 msgid "Your name (optional)"
 msgstr "Votre nom (facultatif)"
+
+#: src/components/PublicListView.vue
+msgid "Your name"
+msgstr ""
+
+#: src/components/PublicListView.vue
+msgid "Enter your name to add or check off items"
+msgstr ""
 
 #: src/components/ItemEditor.vue
 msgid "Add an item or paste a list..."
@@ -448,6 +456,10 @@ msgstr "Saisissez ces informations dans l'application Android Shopping List pour
 #: src/components/ShareDialog.vue
 msgid "Show members' names"
 msgstr "Afficher les noms des membres"
+
+#: src/components/ShareDialog.vue
+msgid "Guests must give a name"
+msgstr ""
 
 #: src/components/TagInput.vue
 msgid "Add tags..."
