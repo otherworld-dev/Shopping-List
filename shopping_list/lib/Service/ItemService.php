@@ -360,11 +360,28 @@ class ItemService {
 
 	public function reorder(int $listId, array $sortedIds, string $userId): void {
 		$this->listService->assertWriteAccess($listId, $userId);
-
-		foreach ($sortedIds as $index => $id) {
-			$this->mapper->updateSortOrder((int)$id, $index);
-		}
+		$this->reorderEntities($listId, $sortedIds);
 		$this->pushService->notifyItemUpdate($listId, 0, 'reordered', $userId);
+	}
+
+	/**
+	 * Save a new order for a list the caller has already checked write access
+	 * to. Only ids that belong to the list are written, so an id from another
+	 * list never moves, and one deleted since the client last loaded is skipped
+	 * rather than failing the whole order. Each item keeps its position in the
+	 * order given, which is what the client already shows. The public link
+	 * controller uses this too.
+	 */
+	public function reorderEntities(int $listId, array $sortedIds): void {
+		$listIds = [];
+		foreach ($this->mapper->findAllByList($listId) as $item) {
+			$listIds[$item->getId()] = true;
+		}
+		foreach (array_values($sortedIds) as $index => $id) {
+			if (is_numeric($id) && isset($listIds[(int)$id])) {
+				$this->mapper->updateSortOrder($listId, (int)$id, $index);
+			}
+		}
 	}
 
 	public function clearChecked(int $listId, string $userId): void {
