@@ -32,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On a public link the checked off items now show their area and follow the
   list's area order, the same as in the app, rather than sitting in the order
   they were added (#71)
+- Reordering items now only changes items in the list being reordered, before
+  it would also change the position of an item in another list if its id was
+  sent. An item deleted elsewhere since the page loaded is now skipped rather
+  than making a public link refuse the whole new order (#79)
 
 ## [1.15.0] - 2026-11-13
 

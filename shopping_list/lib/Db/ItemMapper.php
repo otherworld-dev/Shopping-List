@@ -143,11 +143,13 @@ class ItemMapper extends QBMapper {
 		return $counts;
 	}
 
-	public function updateSortOrder(int $id, int $sortOrder): void {
+	/** Only touches the row if the item is in the given list. */
+	public function updateSortOrder(int $listId, int $id, int $sortOrder): void {
 		$qb = $this->db->getQueryBuilder();
 		$qb->update($this->getTableName())
 			->set('sort_order', $qb->createNamedParameter($sortOrder, IQueryBuilder::PARAM_INT))
 			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('list_id', $qb->createNamedParameter($listId, IQueryBuilder::PARAM_INT)))
 			->executeStatement();
 	}
 }
