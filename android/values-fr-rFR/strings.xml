@@ -216,7 +216,7 @@
     <string name="dialog_tag_name_label">Nom de l’étiquette</string>
     <!-- Sharing -->
     <string name="share_title">Partager « %1$s »</string>
-    <string name="section_people_groups">People &amp; groups</string>
+    <string name="section_people_groups">Personnes &amp; groupes</string>
     <string name="share_none_yet">Pas encore partagée.</string>
     <string name="section_public_link">Lien public</string>
     <string name="share_search_placeholder">Chercher des personnes ou des groupes…</string>
