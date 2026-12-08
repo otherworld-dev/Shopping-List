@@ -25,7 +25,7 @@
     <string name="error_photo_upload_failed">Impossible d\'ajouter la photo.</string>
     <string name="error_photo_remove_failed">Impossible de supprimer la photo.</string>
     <string name="error_no_camera">Il n\'y a pas d\'application appareil photo sur ce téléphone.</string>
-    <string name="notice_item_moved">Moved “%1$s” to %2$s</string>
+    <string name="notice_item_moved">« %1$s » déplacé vers %2$s</string>
     <string name="notice_keywords_added">Mots clés pour votre langue ajoutés</string>
     <!-- Content descriptions -->
     <string name="cd_back">Précédent</string>
@@ -53,7 +53,7 @@
     <string name="cert_dialog_mismatch_intro">Le certificat de ce serveur ne correspond pas à l\'adresse que vous avez saisie. Ne continuez que si vous êtes sûr qu\'il s\'agit de votre serveur.</string>
     <string name="cert_dialog_both_intro">Le certificat de sécurité de ce serveur n’est pas approuvé par votre appareil et ne correspond pas à l’adresse que vous avez saisie. Ne continuez que si vous êtes sûr qu\'il s\'agit de votre serveur.</string>
     <string name="cert_field_server">Serveur</string>
-    <string name="cert_field_subject">Issued to</string>
+    <string name="cert_field_subject">Délivré à</string>
     <string name="cert_field_issuer">Issued by</string>
     <string name="cert_field_validity">Valid</string>
     <string name="cert_field_fingerprint">SHA-256 fingerprint</string>
