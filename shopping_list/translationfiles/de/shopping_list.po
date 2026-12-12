@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: shopping-list-for-nextcloud\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-05-11 21:00+0000\n"
-"PO-Revision-Date: 2026-12-12 11:11\n"
+"PO-Revision-Date: 2026-12-12 12:18\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -895,7 +895,7 @@ msgstr "Mich benachrichtigen, wenn jemand Artikel einer Liste zufügt"
 
 #: src/components/NotificationSettings.vue
 msgid "Items added close together arrive as one notification, in Nextcloud and on your phone through the Nextcloud app."
-msgstr ""
+msgstr "Kurz hintereinander zugefügte Artikel kommen als eine Benachrichtigung an – in Nextcloud und auf deinem Gerät durch die Nextcloud App."
 
 #: src/components/ItemImagesSettings.vue src/components/NotificationSettings.vue src/stores/lists.ts
 msgid "Failed to save setting"
@@ -950,15 +950,15 @@ msgstr[1] "%1$s hat %n Artikel zu %2$s zugefügt"
 #: lib/Notification/Notifier.php
 msgid "%1$s and %2$s added an item to %3$s"
 msgid_plural "%1$s and %2$s added %n items to %3$s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$s und %2$s hat einen Artikel zu %3$s zugefügt"
+msgstr[1] "%1$s und %2$s hat %n Artikel zu %3$s zugefügt"
 
 #. %1$s is the most recent of three or more people who added the items, %2$s the list's name
 #: lib/Notification/Notifier.php
 msgid "%1$s and others added an item to %2$s"
 msgid_plural "%1$s and others added %n items to %2$s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1$s und andere haben einen Artikel zu %2$s zugefügt"
+msgstr[1] "%1$s und andere haben %n Artikel zu %2$s zugefügt"
 
 #. Follows the first few item names in a notification: "Milk, Eggs, Bread and 3 more"
 #: lib/Notification/Notifier.php
