@@ -383,20 +383,9 @@ class PublicListController extends OCSController {
 		try {
 			$share = $this->authenticate($token);
 			$this->assertWrite($share);
-			$listId = $share->getListId();
-
-			// Validate all IDs belong to this list
-			$listItems = $this->itemMapper->findAllByList($listId);
-			$validIds = array_map(fn($i) => $i->getId(), $listItems);
-			foreach ($sortedIds as $id) {
-				if (!in_array((int)$id, $validIds, true)) {
-					throw new NotFoundException('Item not found');
-				}
-			}
-
-			foreach ($sortedIds as $index => $id) {
-				$this->itemMapper->updateSortOrder((int)$id, $index);
-			}
+			// Ids not in this list are skipped, so a guest whose page still
+			// shows an item deleted elsewhere can still reorder the rest.
+			$this->itemService->reorderEntities($share->getListId(), $sortedIds);
 			return new DataResponse(null);
 		} catch (PasswordRequiredException) {
 			return new DataResponse(['passwordRequired' => true], Http::STATUS_FORBIDDEN);
