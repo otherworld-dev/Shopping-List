@@ -1,5 +1,5 @@
 const appName = "shopping_list";
-const appVersion = "1.15.0";
+const appVersion = "1.16.0";
 const global = globalThis || void 0 || self;
 /**
 * @vue/shared v3.5.32
@@ -11326,4 +11326,4 @@ export {
   ref as y,
   createTextVNode as z
 };
-//# sourceMappingURL=runtime-dom.esm-bundler-dXnZ4yXB.chunk.mjs.map
+//# sourceMappingURL=runtime-dom.esm-bundler-BKddG7UZ.chunk.mjs.map

@@ -1,10 +1,10 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-CFsxpj5h.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/itemSort-DFDaDOav.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/runtime-dom.esm-bundler-dXnZ4yXB.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-DGhlQ_KK.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-CkpmUUbg.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/itemSort-ChEuYz-U.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/runtime-dom.esm-bundler-BKddG7UZ.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-8ScqLuZs.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
 const appName = "shopping_list";
-const appVersion = "1.15.0";
-import { o as openBlock, c as createElementBlock, t as toDisplayString, r as resolveComponent, a as createBaseVNode, w as withDirectives, v as vModelRadio, n as normalizeClass, b as createVNode, u as useModel, d as createBlock, e as renderSlot, f as createCommentVNode, g as defineComponent, h as useSlots, i as useTemplateRef, j as withCtx, k as unref, l as resolveDynamicComponent, m as mergeProps, p as toHandlers, F as Fragment, q as renderList, s as mergeModels, x as computed, y as ref, z as createTextVNode, A as useCssModule, B as provide, N as NOOP, C as extend$1, D as isString, E as NO, G as isSymbol, H as isBuiltInDirective, I as capitalize, J as camelize, K as EMPTY_OBJ, L as isObject, M as toHandlerKey, O as isArray, P as isOn, Q as isReservedProp, R as isVoidTag, S as isHTMLTag, T as isSVGTag, U as isMathMLTag, V as parseStringStyle, W as makeMap, X as generateCodeFrame, Y as runtimeDom_esmBundler, Z as shared_esmBundler, _ as readonly, $ as watch, a0 as onMounted, a1 as onUnmounted, a2 as withKeys, a3 as withModifiers, a4 as vModelText, a5 as normalizeStyle, a6 as Teleport, a7 as nextTick, a8 as isRef, a9 as vShow, aa as shallowRef, ab as vModelSelect, ac as Transition, ad as createApp } from "./runtime-dom.esm-bundler-dXnZ4yXB.chunk.mjs";
-import { _ as _export_sfc, N as NC_ACTIONS_IS_SEMANTIC_MENU, A as ActionGlobalMixin, a as NcIconSvgWrapper, m as mdiRadioboxMarked, b as mdiRadioboxBlank, c as createElementId, d as NcLoadingIcon, e as NcInputConfirmCancel, u as useElementSize, f as _sfc_main$p, g as NcModal, h as NC_FORM_BOX_CONTEXT_KEY, I as INSIDE_RADIO_GROUP_KEY, i as getGettextBuilder, j as getLoggerBuilder, k as defineStore, l as loadState, n as markServerFetched, o as hasMorphology, p as getParsingPack, q as loadValue, s as saveValue, r as NO_TICK, t as tickFrom, v as mdiPlus, w as NcAppNavigationCaption, x as NcActionButton, y as NcAppNavigationItem, z as mdiDeleteOutline, B as NcActions, C as ImageViewer, D as attribution, E as itemImageUrl, F as createIngredientParser, G as NcPopover, H as NcButton, J as mdiHelpCircleOutline, K as useCollapsedAreas, L as NcAvatar, M as mdiChevronDown, O as NcCheckboxRadioSwitch, P as NcAppNavigation, Q as NcAppNavigationSettings, R as NcAppContent, S as NcContent, T as createPinia, U as offlinePersistPlugin } from "./useCollapsedAreas-DGhlQ_KK.chunk.mjs";
-import { g as getAugmentedNamespace, a as getDefaultExportFromCjs, b as api, t as translate, c as getLanguage, d as translatePlural, _ as _export_sfc$1, e as getCurrentUser, P as Permission, f as browserStorage, l as loadOpenSort, h as loadBoughtSort, S as ShareType, s as saveOpenSort, i as saveBoughtSort, j as sortBought, k as groupOpenItems, m as getRootUrl, n as generateOcsUrl, o as cancelableClient, p as generateUrl } from "./itemSort-DFDaDOav.chunk.mjs";
-import { _ as __vitePreload } from "./preload-helper-Gz10EGqC.chunk.mjs";
+const appVersion = "1.16.0";
+import { o as openBlock, c as createElementBlock, t as toDisplayString, r as resolveComponent, a as createBaseVNode, w as withDirectives, v as vModelRadio, n as normalizeClass, b as createVNode, u as useModel, d as createBlock, e as renderSlot, f as createCommentVNode, g as defineComponent, h as useSlots, i as useTemplateRef, j as withCtx, k as unref, l as resolveDynamicComponent, m as mergeProps, p as toHandlers, F as Fragment, q as renderList, s as mergeModels, x as computed, y as ref, z as createTextVNode, A as useCssModule, B as provide, N as NOOP, C as extend$1, D as isString, E as NO, G as isSymbol, H as isBuiltInDirective, I as capitalize, J as camelize, K as EMPTY_OBJ, L as isObject, M as toHandlerKey, O as isArray, P as isOn, Q as isReservedProp, R as isVoidTag, S as isHTMLTag, T as isSVGTag, U as isMathMLTag, V as parseStringStyle, W as makeMap, X as generateCodeFrame, Y as runtimeDom_esmBundler, Z as shared_esmBundler, _ as readonly, $ as watch, a0 as onMounted, a1 as onUnmounted, a2 as withKeys, a3 as withModifiers, a4 as vModelText, a5 as normalizeStyle, a6 as Teleport, a7 as nextTick, a8 as isRef, a9 as vShow, aa as shallowRef, ab as vModelSelect, ac as Transition, ad as createApp } from "./runtime-dom.esm-bundler-BKddG7UZ.chunk.mjs";
+import { _ as _export_sfc, N as NC_ACTIONS_IS_SEMANTIC_MENU, A as ActionGlobalMixin, a as NcIconSvgWrapper, m as mdiRadioboxMarked, b as mdiRadioboxBlank, c as createElementId, d as NcLoadingIcon, e as NcInputConfirmCancel, u as useElementSize, f as _sfc_main$p, g as NcModal, h as NC_FORM_BOX_CONTEXT_KEY, I as INSIDE_RADIO_GROUP_KEY, i as getGettextBuilder, j as getLoggerBuilder, k as defineStore, l as loadState, n as markServerFetched, o as hasMorphology, p as getParsingPack, q as loadValue, s as saveValue, r as NO_TICK, t as tickFrom, v as mdiPlus, w as NcAppNavigationCaption, x as NcActionButton, y as NcAppNavigationItem, z as mdiDeleteOutline, B as NcActions, C as ImageViewer, D as attribution, E as itemImageUrl, F as createIngredientParser, G as NcPopover, H as NcButton, J as mdiHelpCircleOutline, K as useCollapsedAreas, L as NcAvatar, M as mdiChevronDown, O as NcCheckboxRadioSwitch, P as NcAppNavigation, Q as NcAppNavigationSettings, R as NcAppContent, S as NcContent, T as createPinia, U as offlinePersistPlugin } from "./useCollapsedAreas-8ScqLuZs.chunk.mjs";
+import { g as getAugmentedNamespace, a as getDefaultExportFromCjs, b as api, t as translate, c as getLanguage, d as translatePlural, _ as _export_sfc$1, e as getCurrentUser, P as Permission, f as browserStorage, l as loadOpenSort, h as loadBoughtSort, S as ShareType, s as saveOpenSort, i as saveBoughtSort, j as sortBought, k as groupOpenItems, m as getRootUrl, n as generateOcsUrl, o as cancelableClient, p as generateUrl } from "./itemSort-ChEuYz-U.chunk.mjs";
+import { _ as __vitePreload } from "./preload-helper-CqKDVBGP.chunk.mjs";
 const _sfc_main$o = {
   name: "NcActionCaption",
   inject: {
@@ -19127,6 +19127,17 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
 const ShareDialog = /* @__PURE__ */ _export_sfc$1(_sfc_main$3, [["__scopeId", "data-v-47a09943"]]);
 const notes = [
   {
+    version: "1.16.0",
+    title: "Dashboard widgets, undo and shared keywords",
+    items: [
+      "There are two widgets for the Nextcloud dashboard. Shopping lists shows what is left on each list, and Shopping items lets you check off and add items on one list. Turn them on with Customize at the bottom of the dashboard.",
+      "Deleting an item, Delete all and Restore all can now be undone, with an Undo button that stays for 10 seconds.",
+      "A list can use one set of keywords shared across all of your lists. New lists have it on, and for an existing list you turn on Use my shared keywords in its settings.",
+      "A public link that can edit can ask guests for their name before they add or check off items."
+    ],
+    link: "https://github.com/otherworld-dev/Shopping-List/blob/main/shopping_list/CHANGELOG.md"
+  },
+  {
     version: "1.15.0",
     title: "Copy to another list, and notifications",
     items: [
@@ -19336,7 +19347,7 @@ function usePush() {
   if (hasPushServer) {
     try {
       __vitePreload(async () => {
-        const { listen } = await import("./index-CFsxpj5h.chunk.mjs").then((n) => n.i);
+        const { listen } = await import("./index-CkpmUUbg.chunk.mjs").then((n) => n.i);
         return { listen };
       }, true ? __vite__mapDeps([0,1,2,3,4]) : void 0, import.meta.url).then(({ listen }) => {
         listen("shopping_list_item_update", () => {

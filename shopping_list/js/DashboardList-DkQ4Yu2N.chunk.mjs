@@ -1,9 +1,9 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-CFsxpj5h.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/itemSort-DFDaDOav.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/runtime-dom.esm-bundler-dXnZ4yXB.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-DGhlQ_KK.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-CkpmUUbg.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/itemSort-ChEuYz-U.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/runtime-dom.esm-bundler-BKddG7UZ.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-8ScqLuZs.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
 const appName = "shopping_list";
-const appVersion = "1.15.0";
-import { _ as __vitePreload } from "./preload-helper-Gz10EGqC.chunk.mjs";
-import { g as defineComponent, y as ref, a0 as onMounted, aC as onBeforeUnmount, o as openBlock, c as createElementBlock, a as createBaseVNode, t as toDisplayString, k as unref, F as Fragment, q as renderList, f as createCommentVNode, n as normalizeClass, w as withDirectives, a4 as vModelText, a2 as withKeys, a3 as withModifiers, aa as shallowRef, x as computed } from "./runtime-dom.esm-bundler-dXnZ4yXB.chunk.mjs";
-import { k as groupOpenItems, t as translate, f as browserStorage, p as generateUrl, b as api, P as Permission, c as getLanguage, l as loadOpenSort, _ as _export_sfc } from "./itemSort-DFDaDOav.chunk.mjs";
+const appVersion = "1.16.0";
+import { _ as __vitePreload } from "./preload-helper-CqKDVBGP.chunk.mjs";
+import { g as defineComponent, y as ref, a0 as onMounted, aC as onBeforeUnmount, o as openBlock, c as createElementBlock, a as createBaseVNode, t as toDisplayString, k as unref, F as Fragment, q as renderList, f as createCommentVNode, n as normalizeClass, w as withDirectives, a4 as vModelText, a2 as withKeys, a3 as withModifiers, aa as shallowRef, x as computed } from "./runtime-dom.esm-bundler-BKddG7UZ.chunk.mjs";
+import { k as groupOpenItems, t as translate, f as browserStorage, p as generateUrl, b as api, P as Permission, c as getLanguage, l as loadOpenSort, _ as _export_sfc } from "./itemSort-ChEuYz-U.chunk.mjs";
 const DASHBOARD_LIST_KEY = "shopping_list.dashboardList";
 function loadDashboardList(storage) {
   try {
@@ -181,7 +181,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
       const oc = window.OC;
       if (oc?.config?.notify_push) {
         __vitePreload(async () => {
-          const { listen } = await import("./index-CFsxpj5h.chunk.mjs").then((n) => n.i);
+          const { listen } = await import("./index-CkpmUUbg.chunk.mjs").then((n) => n.i);
           return { listen };
         }, true ? __vite__mapDeps([0,1,2,3,4]) : void 0, import.meta.url).then(({ listen }) => {
           listen("shopping_list_item_update", refresh);
@@ -267,4 +267,4 @@ const DashboardList = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "dat
 export {
   DashboardList as default
 };
-//# sourceMappingURL=DashboardList-DrUe3wn_.chunk.mjs.map
+//# sourceMappingURL=DashboardList-DkQ4Yu2N.chunk.mjs.map

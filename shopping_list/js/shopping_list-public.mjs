@@ -1,8 +1,8 @@
 const appName = "shopping_list";
-const appVersion = "1.15.0";
-import { g as defineComponent, a0 as onMounted, y as ref, $ as watch, o as openBlock, c as createElementBlock, a as createBaseVNode, t as toDisplayString, w as withDirectives, a4 as vModelText, k as unref, n as normalizeClass, f as createCommentVNode, a2 as withKeys, a3 as withModifiers, b as createVNode, F as Fragment, q as renderList, a5 as normalizeStyle, a9 as vShow, z as createTextVNode, d as createBlock, x as computed, ad as createApp } from "./runtime-dom.esm-bundler-dXnZ4yXB.chunk.mjs";
-import { K as useCollapsedAreas, F as createIngredientParser, p as getParsingPack, d as NcLoadingIcon, M as mdiChevronDown, a as NcIconSvgWrapper, C as ImageViewer, V as publicItemImageUrl, D as attribution, t as tickFrom, r as NO_TICK, l as loadState, T as createPinia, U as offlinePersistPlugin } from "./useCollapsedAreas-DGhlQ_KK.chunk.mjs";
-import { f as browserStorage, t as translate, q as publicApi, P as Permission, j as sortBought, c as getLanguage, _ as _export_sfc } from "./itemSort-DFDaDOav.chunk.mjs";
+const appVersion = "1.16.0";
+import { g as defineComponent, a0 as onMounted, y as ref, $ as watch, o as openBlock, c as createElementBlock, a as createBaseVNode, t as toDisplayString, w as withDirectives, a4 as vModelText, k as unref, n as normalizeClass, f as createCommentVNode, a2 as withKeys, a3 as withModifiers, b as createVNode, F as Fragment, q as renderList, a5 as normalizeStyle, a9 as vShow, z as createTextVNode, d as createBlock, x as computed, ad as createApp } from "./runtime-dom.esm-bundler-BKddG7UZ.chunk.mjs";
+import { K as useCollapsedAreas, F as createIngredientParser, p as getParsingPack, d as NcLoadingIcon, M as mdiChevronDown, a as NcIconSvgWrapper, C as ImageViewer, V as publicItemImageUrl, D as attribution, t as tickFrom, r as NO_TICK, l as loadState, T as createPinia, U as offlinePersistPlugin } from "./useCollapsedAreas-8ScqLuZs.chunk.mjs";
+import { f as browserStorage, t as translate, q as publicApi, P as Permission, j as sortBought, c as getLanguage, _ as _export_sfc } from "./itemSort-ChEuYz-U.chunk.mjs";
 const KEY = "shopping_list_guest_name";
 function readGuestName(storage = browserStorage()) {
   try {

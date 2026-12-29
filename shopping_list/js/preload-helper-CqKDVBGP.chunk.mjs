@@ -1,5 +1,5 @@
 const appName = "shopping_list";
-const appVersion = "1.15.0";
+const appVersion = "1.16.0";
 const scriptRel = "modulepreload";
 const assetsURL = function(dep, importerUrl) {
   return new URL(dep, importerUrl).href;
@@ -61,4 +61,4 @@ const __vitePreload = function preload(baseModule, deps, importerUrl) {
 export {
   __vitePreload as _
 };
-//# sourceMappingURL=preload-helper-Gz10EGqC.chunk.mjs.map
+//# sourceMappingURL=preload-helper-CqKDVBGP.chunk.mjs.map

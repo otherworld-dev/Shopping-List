@@ -1,6 +1,6 @@
 const appName = "shopping_list";
-const appVersion = "1.15.0";
-import { aK, aL, ax, aM, aN, aO, aP, F, aQ, aR, aS, aT, a6, ay, aU, ac, aV, aW, aX, aY, aZ, a_, J, I, a$, b0, x, ad, d, f, c, a, b1, b2, b3, b4, aG, b5, z, b, b6, b7, g, b8, b9, ba, bb, bc, bd, be, bf, bg, bh, ae, aA, ak, bi, bj, av, aw, bk, ah, bl, bm, bn, bo, bp, bq, br, ag, bs, bt, ai, bu, a8, bv, bw, bx, af, by, s, m, a7, bz, n, au, a5, bA, aH, aC, aJ, bB, bC, a0, bD, bE, al, bF, a1, bG, bH, o, bI, as, B, bJ, ar, bK, am, _, y, bL, aI, q, e, r, aF, l, bM, bN, bO, bP, bQ, bR, az, aa, bS, bT, bU, t, M, p, aj, aE, an, aq, bV, bW, k, ap, A, ao, bX, bY, u, bZ, b_, h, i, b$, c0, c1, v, ab, a4, a9, c2, aD, $, aB, c3, c4, c5, j, c6, w, a2, c7, a3, at } from "./runtime-dom.esm-bundler-dXnZ4yXB.chunk.mjs";
+const appVersion = "1.16.0";
+import { aK, aL, ax, aM, aN, aO, aP, F, aQ, aR, aS, aT, a6, ay, aU, ac, aV, aW, aX, aY, aZ, a_, J, I, a$, b0, x, ad, d, f, c, a, b1, b2, b3, b4, aG, b5, z, b, b6, b7, g, b8, b9, ba, bb, bc, bd, be, bf, bg, bh, ae, aA, ak, bi, bj, av, aw, bk, ah, bl, bm, bn, bo, bp, bq, br, ag, bs, bt, ai, bu, a8, bv, bw, bx, af, by, s, m, a7, bz, n, au, a5, bA, aH, aC, aJ, bB, bC, a0, bD, bE, al, bF, a1, bG, bH, o, bI, as, B, bJ, ar, bK, am, _, y, bL, aI, q, e, r, aF, l, bM, bN, bO, bP, bQ, bR, az, aa, bS, bT, bU, t, M, p, aj, aE, an, aq, bV, bW, k, ap, A, ao, bX, bY, u, bZ, b_, h, i, b$, c0, c1, v, ab, a4, a9, c2, aD, $, aB, c3, c4, c5, j, c6, w, a2, c7, a3, at } from "./runtime-dom.esm-bundler-BKddG7UZ.chunk.mjs";
 /**
 * vue v3.5.32
 * (c) 2018-present Yuxi (Evan) You and Vue contributors
@@ -181,4 +181,4 @@ export {
   a3 as withModifiers,
   at as withScopeId
 };
-//# sourceMappingURL=vue.runtime.esm-bundler-ChdBZEss.chunk.mjs.map
+//# sourceMappingURL=vue.runtime.esm-bundler-BnhFBkqP.chunk.mjs.map

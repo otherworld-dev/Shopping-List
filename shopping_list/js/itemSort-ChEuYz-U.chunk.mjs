@@ -1,6 +1,6 @@
 const appName = "shopping_list";
-const appVersion = "1.15.0";
-import { c8 as global$1 } from "./runtime-dom.esm-bundler-dXnZ4yXB.chunk.mjs";
+const appVersion = "1.16.0";
+import { c8 as global$1 } from "./runtime-dom.esm-bundler-BKddG7UZ.chunk.mjs";
 /*! @license DOMPurify 3.3.3 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.3.3/LICENSE */
 const {
   entries,
@@ -7066,4 +7066,4 @@ export {
   emit as y,
   subscribe as z
 };
-//# sourceMappingURL=itemSort-DFDaDOav.chunk.mjs.map
+//# sourceMappingURL=itemSort-ChEuYz-U.chunk.mjs.map
