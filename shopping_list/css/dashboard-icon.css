@@ -1,0 +1,5 @@
+/* Written by hand, not built: the icon the Nextcloud dashboard shows for this app's widgets. */
+.icon-shopping-list-dashboard {
+	background-image: url('../img/app-dark.svg');
+	filter: var(--background-invert-if-dark);
+}

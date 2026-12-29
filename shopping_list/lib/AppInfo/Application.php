@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace OCA\Shopping_List\AppInfo;
 
 use OCA\Shopping_List\Capabilities;
+use OCA\Shopping_List\Dashboard\ListItemsWidget;
+use OCA\Shopping_List\Dashboard\ListsWidget;
 use OCA\Shopping_List\Listener\MissingColumnsListener;
 use OCA\Shopping_List\Listener\UserDeletedListener;
 use OCA\Shopping_List\Notification\Notifier;
@@ -27,6 +29,8 @@ class Application extends App implements IBootstrap {
 		$context->registerNotifierService(Notifier::class);
 		$context->registerUserMigrator(ShoppingListMigrator::class);
 		$context->registerCapability(Capabilities::class);
+		$context->registerDashboardWidget(ListsWidget::class);
+		$context->registerDashboardWidget(ListItemsWidget::class);
 		$context->registerEventListener(UserDeletedEvent::class, UserDeletedListener::class);
 		$context->registerEventListener(AddMissingColumnsEvent::class, MissingColumnsListener::class);
 	}

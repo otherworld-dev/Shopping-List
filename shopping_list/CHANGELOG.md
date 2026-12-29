@@ -22,6 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   straight away with an Undo button in the corner for 10 seconds, and it is
   only sent to the server once that goes, so Undo puts everything back as it
   was, who ticked an item included (#62)
+- Added two widgets for the Nextcloud dashboard. "Shopping lists" shows the
+  lists that still have something to buy with the first few items on each, and
+  "Shopping items" shows one list of your choice, where you can check items off
+  and add new ones without opening the app. Turn them on with Customize at the
+  bottom of the dashboard (#78)
 
 ### Changed
 - An item that arrives with no area is now matched against the list's
