@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: shopping-list-for-nextcloud\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-05-11 21:00+0000\n"
-"PO-Revision-Date: 2026-12-01 21:08\n"
+"PO-Revision-Date: 2026-12-29 03:37\n"
 "Last-Translator: \n"
 "Language-Team: Dutch\n"
 "Language: nl_NL\n"
@@ -1036,4 +1036,42 @@ msgstr "Begrepen"
 #: src/components/WhatsNewButton.vue
 msgid "What's new"
 msgstr "Wat is er nieuw"
+
+#. Title of the dashboard widget that shows the user's lists.
+#: lib/Dashboard/ListsWidget.php
+msgid "Shopping lists"
+msgstr ""
+
+#. Title of the dashboard widget that shows the items on one list.
+#: lib/Dashboard/ListItemsWidget.php
+msgid "Shopping items"
+msgstr ""
+
+#. "Shopping List" is the name of the app.
+#: lib/Dashboard/ListsWidget.php src/components/DashboardList.vue
+msgid "Open Shopping List"
+msgstr ""
+
+#: lib/Dashboard/ListsWidget.php src/components/DashboardList.vue
+msgid "Nothing to buy"
+msgstr ""
+
+#: src/components/DashboardList.vue
+msgid "No shopping lists yet"
+msgstr ""
+
+#: src/components/DashboardList.vue
+msgid "Choose a list"
+msgstr ""
+
+#: src/components/DashboardList.vue
+msgid "Open list"
+msgstr ""
+
+#. Under a list's name on the dashboard. %n is how many items are left to buy, %s is the first few of them, "Milk, Bread, Eggs".
+#: lib/Dashboard/ListsWidget.php
+msgid "%n left: %s"
+msgid_plural "%n left: %s"
+msgstr[0] ""
+msgstr[1] ""
 
