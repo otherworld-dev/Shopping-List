@@ -35,6 +35,7 @@ Shopping List is developed by Otherworld Dev. These are the **official** links �
 - **Offline mode** — data persists locally so the app works without network; changes queue and sync automatically when connectivity returns
 - **Real-time sync** — changes from other users appear via Nextcloud's notify_push or polling fallback
 - **Check off items** — tick items as you shop; checked items collapse into a separate section, sorted by area, A to Z, or most recent first
+- **Dashboard widgets** — see what is left on your lists from the Nextcloud dashboard, or check off and add items on one list there
 - **Bulk actions** — restore all checked items or delete them in one go, with a prompt first so a stray tap can't clear the list
 
 ## Requirements

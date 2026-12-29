@@ -1,7 +1,10 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-lVVPXr1r.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-B4vKh4T5.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-CFsxpj5h.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/itemSort-DFDaDOav.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/runtime-dom.esm-bundler-dXnZ4yXB.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-DGhlQ_KK.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
 const appName = "shopping_list";
 const appVersion = "1.15.0";
-import { _ as _export_sfc, N as NC_ACTIONS_IS_SEMANTIC_MENU, o as openBlock, c as createElementBlock, t as toDisplayString, A as ActionGlobalMixin, a as NcIconSvgWrapper, r as resolveComponent, b as createBaseVNode, w as withDirectives, v as vModelRadio, n as normalizeClass, d as createVNode, m as mdiRadioboxMarked, e as mdiRadioboxBlank, u as useModel, f as createElementId, g as NcLoadingIcon, h as NcInputConfirmCancel, i as createBlock, j as renderSlot, k as createCommentVNode, l as defineComponent, p as useSlots, q as useTemplateRef, s as useElementSize, x as withCtx, y as unref, z as resolveDynamicComponent, B as mergeProps, C as toHandlers, F as Fragment, D as renderList, E as _sfc_main$p, G as NcModal, H as mergeModels, I as computed, J as ref, K as createTextVNode, L as useCssModule, M as provide, O as NC_FORM_BOX_CONTEXT_KEY, P as INSIDE_RADIO_GROUP_KEY, Q as NOOP, R as extend$1, S as isString, T as NO, U as isSymbol, V as isBuiltInDirective, W as capitalize, X as camelize, Y as EMPTY_OBJ, Z as isObject, $ as toHandlerKey, a0 as isArray, a1 as isOn, a2 as isReservedProp, a3 as isVoidTag, a4 as isHTMLTag, a5 as isSVGTag, a6 as isMathMLTag, a7 as parseStringStyle, a8 as makeMap, a9 as generateCodeFrame, aa as getAugmentedNamespace, ab as runtimeDom_esmBundler, ac as shared_esmBundler, ad as getDefaultExportFromCjs, ae as getGettextBuilder, af as getLoggerBuilder, ag as defineStore, ah as loadState, ai as api, aj as markServerFetched, ak as translate, al as getLanguage, am as hasMorphology, an as getParsingPack, ao as loadValue, ap as saveValue, aq as readonly, ar as NO_TICK, as as tickFrom, at as translatePlural, au as watch, av as mdiPlus, aw as NcAppNavigationCaption, ax as NcActionButton, ay as NcAppNavigationItem, az as _export_sfc$1, aA as getCurrentUser, aB as onMounted, aC as onUnmounted, aD as withKeys, aE as withModifiers, aF as vModelText, aG as normalizeStyle, aH as Teleport, aI as mdiDeleteOutline, aJ as NcActions, aK as ImageViewer, aL as Permission, aM as attribution, aN as nextTick, aO as itemImageUrl, aP as createIngredientParser, aQ as NcPopover, aR as NcButton, aS as mdiHelpCircleOutline, aT as browserStorage, aU as loadOpenSort, aV as loadBoughtSort, aW as useCollapsedAreas, aX as ShareType, aY as NcAvatar, aZ as isRef, a_ as mdiChevronDown, a$ as vShow, b0 as saveOpenSort, b1 as saveBoughtSort, b2 as sortBought, b3 as shallowRef, b4 as groupOpenItems, b5 as vModelSelect, b6 as NcCheckboxRadioSwitch, b7 as Transition, b8 as getRootUrl, b9 as generateOcsUrl, ba as cancelableClient, bb as generateUrl, bc as NcAppNavigation, bd as NcAppNavigationSettings, be as NcAppContent, bf as NcContent, bg as createPinia, bh as offlinePersistPlugin, bi as createApp } from "./useCollapsedAreas-B4vKh4T5.chunk.mjs";
+import { o as openBlock, c as createElementBlock, t as toDisplayString, r as resolveComponent, a as createBaseVNode, w as withDirectives, v as vModelRadio, n as normalizeClass, b as createVNode, u as useModel, d as createBlock, e as renderSlot, f as createCommentVNode, g as defineComponent, h as useSlots, i as useTemplateRef, j as withCtx, k as unref, l as resolveDynamicComponent, m as mergeProps, p as toHandlers, F as Fragment, q as renderList, s as mergeModels, x as computed, y as ref, z as createTextVNode, A as useCssModule, B as provide, N as NOOP, C as extend$1, D as isString, E as NO, G as isSymbol, H as isBuiltInDirective, I as capitalize, J as camelize, K as EMPTY_OBJ, L as isObject, M as toHandlerKey, O as isArray, P as isOn, Q as isReservedProp, R as isVoidTag, S as isHTMLTag, T as isSVGTag, U as isMathMLTag, V as parseStringStyle, W as makeMap, X as generateCodeFrame, Y as runtimeDom_esmBundler, Z as shared_esmBundler, _ as readonly, $ as watch, a0 as onMounted, a1 as onUnmounted, a2 as withKeys, a3 as withModifiers, a4 as vModelText, a5 as normalizeStyle, a6 as Teleport, a7 as nextTick, a8 as isRef, a9 as vShow, aa as shallowRef, ab as vModelSelect, ac as Transition, ad as createApp } from "./runtime-dom.esm-bundler-dXnZ4yXB.chunk.mjs";
+import { _ as _export_sfc, N as NC_ACTIONS_IS_SEMANTIC_MENU, A as ActionGlobalMixin, a as NcIconSvgWrapper, m as mdiRadioboxMarked, b as mdiRadioboxBlank, c as createElementId, d as NcLoadingIcon, e as NcInputConfirmCancel, u as useElementSize, f as _sfc_main$p, g as NcModal, h as NC_FORM_BOX_CONTEXT_KEY, I as INSIDE_RADIO_GROUP_KEY, i as getGettextBuilder, j as getLoggerBuilder, k as defineStore, l as loadState, n as markServerFetched, o as hasMorphology, p as getParsingPack, q as loadValue, s as saveValue, r as NO_TICK, t as tickFrom, v as mdiPlus, w as NcAppNavigationCaption, x as NcActionButton, y as NcAppNavigationItem, z as mdiDeleteOutline, B as NcActions, C as ImageViewer, D as attribution, E as itemImageUrl, F as createIngredientParser, G as NcPopover, H as NcButton, J as mdiHelpCircleOutline, K as useCollapsedAreas, L as NcAvatar, M as mdiChevronDown, O as NcCheckboxRadioSwitch, P as NcAppNavigation, Q as NcAppNavigationSettings, R as NcAppContent, S as NcContent, T as createPinia, U as offlinePersistPlugin } from "./useCollapsedAreas-DGhlQ_KK.chunk.mjs";
+import { g as getAugmentedNamespace, a as getDefaultExportFromCjs, b as api, t as translate, c as getLanguage, d as translatePlural, _ as _export_sfc$1, e as getCurrentUser, P as Permission, f as browserStorage, l as loadOpenSort, h as loadBoughtSort, S as ShareType, s as saveOpenSort, i as saveBoughtSort, j as sortBought, k as groupOpenItems, m as getRootUrl, n as generateOcsUrl, o as cancelableClient, p as generateUrl } from "./itemSort-DFDaDOav.chunk.mjs";
+import { _ as __vitePreload } from "./preload-helper-Gz10EGqC.chunk.mjs";
 const _sfc_main$o = {
   name: "NcActionCaption",
   inject: {
@@ -28,64 +31,6 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
   }, toDisplayString($props.name), 9, _hoisted_1$j);
 }
 const NcActionCaption = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$3], ["__scopeId", "data-v-1009e96c"]]);
-const scriptRel = "modulepreload";
-const assetsURL = function(dep, importerUrl) {
-  return new URL(dep, importerUrl).href;
-};
-const seen$2 = {};
-const __vitePreload = function preload(baseModule, deps, importerUrl) {
-  let promise = Promise.resolve();
-  if (deps && deps.length > 0) {
-    let allSettled = function(promises$2) {
-      return Promise.all(promises$2.map((p) => Promise.resolve(p).then((value$1) => ({
-        status: "fulfilled",
-        value: value$1
-      }), (reason) => ({
-        status: "rejected",
-        reason
-      }))));
-    };
-    const links = document.getElementsByTagName("link");
-    const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
-    const cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");
-    promise = allSettled(deps.map((dep) => {
-      dep = assetsURL(dep, importerUrl);
-      if (dep in seen$2) return;
-      seen$2[dep] = true;
-      const isCss = dep.endsWith(".css");
-      const cssSelector = isCss ? '[rel="stylesheet"]' : "";
-      if (!!importerUrl) for (let i$1 = links.length - 1; i$1 >= 0; i$1--) {
-        const link$1 = links[i$1];
-        if (link$1.href === dep && (!isCss || link$1.rel === "stylesheet")) return;
-      }
-      else if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) return;
-      const link = document.createElement("link");
-      link.rel = isCss ? "stylesheet" : scriptRel;
-      if (!isCss) link.as = "script";
-      link.crossOrigin = "";
-      link.href = dep;
-      if (cspNonce) link.setAttribute("nonce", cspNonce);
-      document.head.appendChild(link);
-      if (isCss) return new Promise((res, rej) => {
-        link.addEventListener("load", res);
-        link.addEventListener("error", () => rej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`)));
-      });
-    }));
-  }
-  function handlePreloadError(err$2) {
-    const e$1 = new Event("vite:preloadError", { cancelable: true });
-    e$1.payload = err$2;
-    window.dispatchEvent(e$1);
-    if (!e$1.defaultPrevented) throw err$2;
-  }
-  return promise.then((res) => {
-    for (const item of res || []) {
-      if (item.status !== "rejected") continue;
-      handlePreloadError(item.reason);
-    }
-    return baseModule().catch(handlePreloadError);
-  });
-};
 const _sfc_main$n = {
   name: "NcActionRadio",
   components: {
@@ -19391,9 +19336,9 @@ function usePush() {
   if (hasPushServer) {
     try {
       __vitePreload(async () => {
-        const { listen } = await import("./index-lVVPXr1r.chunk.mjs").then((n) => n.i);
+        const { listen } = await import("./index-CFsxpj5h.chunk.mjs").then((n) => n.i);
         return { listen };
-      }, true ? __vite__mapDeps([0,1,2]) : void 0, import.meta.url).then(({ listen }) => {
+      }, true ? __vite__mapDeps([0,1,2,3,4]) : void 0, import.meta.url).then(({ listen }) => {
         listen("shopping_list_item_update", () => {
           if (listsStore.currentListId) {
             itemsStore.fetchByList(listsStore.currentListId);
