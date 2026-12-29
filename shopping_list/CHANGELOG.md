@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-29
+
 ### Added
 - Added a "Guests must give a name" option for public links that can edit,
   with it on a guest has to enter their name before they can add or check off

@@ -1,5 +1,16 @@
 [
 	{
+		"version": "1.16.0",
+		"title": "Dashboard widgets, undo and shared keywords",
+		"items": [
+			"There are two widgets for the Nextcloud dashboard. Shopping lists shows what is left on each list, and Shopping items lets you check off and add items on one list. Turn them on with Customize at the bottom of the dashboard.",
+			"Deleting an item, Delete all and Restore all can now be undone, with an Undo button that stays for 10 seconds.",
+			"A list can use one set of keywords shared across all of your lists. New lists have it on, and for an existing list you turn on Use my shared keywords in its settings.",
+			"A public link that can edit can ask guests for their name before they add or check off items."
+		],
+		"link": "https://github.com/otherworld-dev/Shopping-List/blob/main/shopping_list/CHANGELOG.md"
+	},
+	{
 		"version": "1.15.0",
 		"title": "Copy to another list, and notifications",
 		"items": [
