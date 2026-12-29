@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: shopping-list-for-nextcloud\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-05-11 21:00+0000\n"
-"PO-Revision-Date: 2026-11-13 14:37\n"
+"PO-Revision-Date: 2026-12-01 21:08\n"
 "Last-Translator: \n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -124,6 +124,14 @@ msgstr "Ajouter un élément à la liste..."
 #: src/components/PublicListView.vue
 msgid "Your name (optional)"
 msgstr "Votre nom (facultatif)"
+
+#: src/components/PublicListView.vue
+msgid "Your name"
+msgstr ""
+
+#: src/components/PublicListView.vue
+msgid "Enter your name to add or check off items"
+msgstr ""
 
 #: src/components/ItemEditor.vue
 msgid "Add an item or paste a list..."
@@ -279,7 +287,7 @@ msgstr "Non catégorisé"
 
 #: src/components/ListView.vue src/components/PublicListView.vue src/components/ItemEditor.vue
 msgid "Checked off"
-msgstr "Décoché"
+msgstr "Cochés"
 
 #: src/components/ListView.vue
 msgid "Restore all"
@@ -292,11 +300,11 @@ msgstr "Tout supprimer"
 #. Asked before "Restore all" puts every checked-off item back on the list.
 #: src/components/ListView.vue
 msgid "Put all checked-off items back on the list?"
-msgstr ""
+msgstr "Remettre tous les éléments cochés dans la liste ?"
 
 #. Asked before "Delete all" removes every checked-off item.
 #: src/components/ListView.vue
-msgid "Delete all checked-off items? This cannot be undone."
+msgid "Delete all checked-off items?"
 msgstr ""
 
 #. Heading in the list's menu, above the three ways to order the open items.
@@ -449,6 +457,10 @@ msgstr "Saisissez ces informations dans l'application Android Shopping List pour
 msgid "Show members' names"
 msgstr "Afficher les noms des membres"
 
+#: src/components/ShareDialog.vue
+msgid "Guests must give a name"
+msgstr ""
+
 #: src/components/TagInput.vue
 msgid "Add tags..."
 msgstr "Ajouter des balises..."
@@ -484,6 +496,25 @@ msgstr "Impossible d'effacer les articles cochés"
 #: src/stores/items.ts
 msgid "Failed to uncheck items"
 msgstr "Impossible de décocher les articles"
+
+#. Shown with an Undo button after one item is deleted.
+#: src/stores/items.ts
+msgid "\"{name}\" deleted"
+msgstr ""
+
+#. Shown with an Undo button after "Delete all" removes the checked-off items.
+#: src/stores/items.ts
+msgid "%n checked-off item deleted"
+msgid_plural "%n checked-off items deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Shown with an Undo button after "Restore all" puts checked-off items back.
+#: src/stores/items.ts
+msgid "%n item put back on the list"
+msgid_plural "%n items put back on the list"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/stores/lists.ts
 msgid "Failed to load shopping lists"
@@ -577,6 +608,46 @@ msgstr "Aucune"
 msgid "Items that match no keyword go here."
 msgstr "Les articles qui ne correspondent à aucun mot-clé vont ici."
 
+#: src/components/AreaKeywordsSettings.vue
+msgid "Use my shared keywords"
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Shared keywords work in every list of yours that uses them. Keywords marked \"this list\" only work here."
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "This list also uses its owner's shared keywords. Only the owner can change them."
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Move this list's keywords to shared"
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Move this list's keywords to your shared keywords? Your other lists that use shared keywords will start using them too."
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Add shared keyword..."
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "shared"
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "this list"
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Move to shared keywords"
+msgstr ""
+
+#: src/components/AreaKeywordsSettings.vue
+msgid "Keep for this list only"
+msgstr ""
+
 #: src/stores/shopAreas.ts
 msgid "Keywords for your language added"
 msgstr "Les mots-clés pour votre langue ont été ajoutés"
@@ -596,6 +667,18 @@ msgstr "Impossible de mettre à jour l'allée"
 #: src/stores/shopAreas.ts
 msgid "Failed to delete shop area"
 msgstr "Impossible de supprimer l'allée"
+
+#: src/stores/shopAreas.ts
+msgid "Failed to update shared keywords"
+msgstr ""
+
+#: src/stores/shopAreas.ts
+msgid "Keywords moved to shared"
+msgstr ""
+
+#: src/stores/shopAreas.ts
+msgid "Failed to move keywords"
+msgstr ""
 
 #: src/stores/tags.ts
 msgid "Failed to load tags"
@@ -667,7 +750,7 @@ msgstr "Déplacer vers une liste"
 
 #: src/components/ItemRow.vue
 msgid "Copy to list"
-msgstr ""
+msgstr "Copier vers une liste"
 
 #: src/components/ItemRow.vue
 msgid "Add image"
@@ -692,11 +775,11 @@ msgstr "invité"
 
 #: src/components/ItemRow.vue src/components/PublicListView.vue
 msgid "app"
-msgstr ""
+msgstr "application"
 
 #: src/components/ItemRow.vue src/components/PublicListView.vue
 msgid "{account}, through {label}"
-msgstr ""
+msgstr "{account}, via {label}"
 
 #: src/components/ItemRow.vue
 msgid "Uploading image…"
@@ -724,7 +807,7 @@ msgstr "Vous êtes hors ligne — le déplacement d'articles nécessite une conn
 
 #: src/stores/items.ts
 msgid "Failed to copy item"
-msgstr ""
+msgstr "Échec de la copie de l'élément"
 
 #: src/stores/items.ts
 msgid "Copied \"{name}\" to {list}"
@@ -845,7 +928,7 @@ msgstr "Disponible sur Google Play"
 #. Shown in a notification in place of the name of someone on a public link who gave none
 #: lib/Notification/Notifier.php
 msgid "A guest"
-msgstr ""
+msgstr "Un invité."
 
 #: lib/Notification/Notifier.php
 msgid "Someone"

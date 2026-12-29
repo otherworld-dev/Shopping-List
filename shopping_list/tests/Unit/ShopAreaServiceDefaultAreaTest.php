@@ -33,6 +33,7 @@ class ShopAreaServiceDefaultAreaTest extends TestCase {
 			$db,
 			$this->createMock(IL10N::class),
 			$this->lists,
+			$this->createMock(\OCA\Shopping_List\Db\SharedKeywordsMapper::class),
 		);
 	}
 

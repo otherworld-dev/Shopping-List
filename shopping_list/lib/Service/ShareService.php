@@ -194,6 +194,7 @@ class ShareService {
 		bool $removeExpiry,
 		string $userId,
 		?bool $showNames = null,
+		?bool $requireGuestName = null,
 	): ListShare {
 		try {
 			$share = $this->shareMapper->find($shareId);
@@ -222,6 +223,9 @@ class ShareService {
 		}
 		if ($showNames !== null) {
 			$share->setShowNames($showNames);
+		}
+		if ($requireGuestName !== null) {
+			$share->setRequireGuestName($requireGuestName);
 		}
 
 		return $this->shareMapper->update($share);

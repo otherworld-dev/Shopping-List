@@ -28,6 +28,7 @@ class BackupSerializer {
 	 * @param array<int, Item[]> $itemsByListId
 	 * @param array<int, string[]> $tagNamesByItemId
 	 * @param array<int, bool> $pinnedByListId
+	 * @param array<string, string[]> $sharedKeywords the user's shared keywords by area key
 	 */
 	public function serialize(
 		array $lists,
@@ -36,6 +37,7 @@ class BackupSerializer {
 		array $tagNamesByItemId,
 		array $pinnedByListId,
 		DateTimeInterface $exportedAt,
+		array $sharedKeywords = [],
 	): array {
 		$exportedLists = [];
 
@@ -53,6 +55,7 @@ class BackupSerializer {
 				'createdAt' => $list->getCreatedAt()?->format(DateTimeInterface::ATOM),
 				'updatedAt' => $list->getUpdatedAt()?->format(DateTimeInterface::ATOM),
 				'pinned' => ($pinnedByListId[$listId] ?? false) === true,
+				'useSharedKeywords' => $list->getUseSharedKeywords() === true,
 				// By name, like an item's area: ids mean nothing in another install.
 				'defaultArea' => $list->getDefaultAreaId() !== null ? ($areaNamesById[$list->getDefaultAreaId()] ?? null) : null,
 				'areas' => array_map(
@@ -86,7 +89,45 @@ class BackupSerializer {
 			'version' => self::VERSION,
 			'exportedAt' => $exportedAt->format(DateTimeInterface::ATOM),
 			'lists' => $exportedLists,
+			// Area key => keywords. An area key is a default area's English
+			// name or a custom area's folded name, never an id.
+			'sharedKeywords' => array_map(
+				fn (array $words): array => array_values($words),
+				$sharedKeywords,
+			),
 		];
+	}
+
+	/**
+	 * The shared keywords in a backup, by area key. A backup from before
+	 * shared keywords has none; anything malformed in the entry is skipped
+	 * rather than failing the restore, as the lists themselves are intact.
+	 *
+	 * @return array<string, string[]>
+	 */
+	public function parseSharedKeywords(array $payload): array {
+		$raw = $payload['sharedKeywords'] ?? [];
+		if (!is_array($raw)) {
+			return [];
+		}
+		$result = [];
+		foreach ($raw as $key => $words) {
+			// PHP turns a digits-only key (a custom area called "7") into an int
+			$key = (string)$key;
+			if (trim($key) === '' || mb_strlen($key) > 255 || !is_array($words)) {
+				continue;
+			}
+			$clean = [];
+			foreach ($words as $word) {
+				if (is_string($word) && trim($word) !== '') {
+					$clean[mb_strtolower(trim($word))] = true;
+				}
+			}
+			if ($clean !== []) {
+				$result[$key] = array_map('strval', array_keys($clean));
+			}
+		}
+		return $result;
 	}
 
 	/**
@@ -160,6 +201,7 @@ class BackupSerializer {
 			'createdAt' => $this->stringOrNull($raw, 'createdAt'),
 			'updatedAt' => $this->stringOrNull($raw, 'updatedAt'),
 			'pinned' => ($raw['pinned'] ?? false) === true,
+			'useSharedKeywords' => ($raw['useSharedKeywords'] ?? false) === true,
 			'defaultArea' => $defaultArea === '' ? null : $defaultArea,
 			'areas' => $areas,
 			'items' => $items,

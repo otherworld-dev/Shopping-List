@@ -143,11 +143,36 @@ class ItemMapper extends QBMapper {
 		return $counts;
 	}
 
-	public function updateSortOrder(int $id, int $sortOrder): void {
+	/**
+	 * The names of a list's first few unticked items, in list order.
+	 *
+	 * @return string[]
+	 */
+	public function findUncheckedNames(int $listId, int $limit): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('name')
+			->from($this->getTableName())
+			->where($qb->expr()->eq('list_id', $qb->createNamedParameter($listId, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('checked', $qb->createNamedParameter(false, IQueryBuilder::PARAM_BOOL)))
+			->orderBy('sort_order', 'ASC')
+			->addOrderBy('created_at', 'DESC')
+			->setMaxResults($limit);
+		$result = $qb->executeQuery();
+		$names = [];
+		while ($row = $result->fetch()) {
+			$names[] = (string)$row['name'];
+		}
+		$result->closeCursor();
+		return $names;
+	}
+
+	/** Only touches the row if the item is in the given list. */
+	public function updateSortOrder(int $listId, int $id, int $sortOrder): void {
 		$qb = $this->db->getQueryBuilder();
 		$qb->update($this->getTableName())
 			->set('sort_order', $qb->createNamedParameter($sortOrder, IQueryBuilder::PARAM_INT))
 			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('list_id', $qb->createNamedParameter($listId, IQueryBuilder::PARAM_INT)))
 			->executeStatement();
 	}
 }

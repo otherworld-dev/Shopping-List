@@ -76,6 +76,23 @@ class ListController extends OCSController {
 	}
 
 	/**
+	 * Switch the list's use of the owner's shared keywords on or off.
+	 */
+	#[NoAdminRequired]
+	public function setSharedKeywords(int $id, mixed $enabled = null): DataResponse {
+		if (!is_bool($enabled)) {
+			return new DataResponse(['message' => 'enabled must be true or false'], Http::STATUS_BAD_REQUEST);
+		}
+		try {
+			return new DataResponse($this->service->setUseSharedKeywords($id, $enabled, $this->userId));
+		} catch (NotFoundException $e) {
+			return new DataResponse(['message' => $e->getMessage()], Http::STATUS_NOT_FOUND);
+		} catch (NoPermissionException $e) {
+			return new DataResponse(['message' => $e->getMessage()], Http::STATUS_FORBIDDEN);
+		}
+	}
+
+	/**
 	 * The area this list's new items go to when no keyword places them;
 	 * shopAreaId null for none. The field has to be there: a request that
 	 * leaves it out is refused rather than read as "clear it".

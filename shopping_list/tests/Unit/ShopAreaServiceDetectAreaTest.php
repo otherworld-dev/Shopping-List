@@ -31,6 +31,7 @@ class ShopAreaServiceDetectAreaTest extends TestCase {
 			$this->createMock(IDBConnection::class),
 			$this->createMock(IL10N::class),
 			$lists,
+			$this->createMock(\OCA\Shopping_List\Db\SharedKeywordsMapper::class),
 		);
 		$this->areas->method('findByList')->with(1)->willReturn([
 			$this->area(3, 'Meat', ['ham']),

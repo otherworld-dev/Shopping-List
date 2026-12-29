@@ -18,6 +18,8 @@ export const api = {
 		reorder: (listIds: number[]) => axios.post(url('lists/reorder'), { listIds }),
 		setDefaultArea: (id: number, shopAreaId: number | null) =>
 			axios.put(url(`lists/${id}/default-area`), { shopAreaId }),
+		setSharedKeywords: (id: number, enabled: boolean) =>
+			axios.put(url(`lists/${id}/shared-keywords`), { enabled }),
 	},
 	items: {
 		getAll: (listId: number) => axios.get(url(`lists/${listId}/items`)),
@@ -72,6 +74,10 @@ export const api = {
 			axios.post(url(`lists/${listId}/areas/copy`), { sourceListId }),
 		applyKeywords: (listId: number) =>
 			axios.post(url(`lists/${listId}/areas/apply-keywords`)),
+		setShared: (listId: number, id: number, keywords: string[]) =>
+			axios.put(url(`lists/${listId}/areas/${id}/shared-keywords`), { keywords }),
+		moveToShared: (listId: number) =>
+			axios.post(url(`lists/${listId}/areas/move-to-shared`)),
 	},
 	tags: {
 		getAll: () => axios.get(url('tags')),

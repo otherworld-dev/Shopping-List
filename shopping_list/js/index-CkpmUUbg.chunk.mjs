@@ -1,6 +1,7 @@
 const appName = "shopping_list";
-const appVersion = "1.15.0";
-import { aa as getAugmentedNamespace, bf as dist$6, bg as requireMajor, bh as requireValid, bi as dist$7, bj as process$1, bk as commonjsGlobal, bl as Buffer, ad as getDefaultExportFromCjs } from "./useCollapsedAreas-LuuIo5Zy.chunk.mjs";
+const appVersion = "1.16.0";
+import { g as getAugmentedNamespace, D as requireMajor, E as requireValid, F as dist$7, G as process$1, H as commonjsGlobal, I as Buffer, a as getDefaultExportFromCjs } from "./itemSort-ChEuYz-U.chunk.mjs";
+import { W as dist$6 } from "./useCollapsedAreas-8ScqLuZs.chunk.mjs";
 function _mergeNamespaces(n, m) {
   for (var i = 0; i < m.length; i++) {
     const e = m[i];
@@ -3284,4 +3285,4 @@ const index$1 = /* @__PURE__ */ _mergeNamespaces({
 export {
   index$1 as i
 };
-//# sourceMappingURL=index-aVGx_bNd.chunk.mjs.map
+//# sourceMappingURL=index-CkpmUUbg.chunk.mjs.map

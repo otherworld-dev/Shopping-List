@@ -129,6 +129,24 @@ export const useListsStore = defineStore('lists', () => {
 		}
 	}
 
+	/** Owner only: whether the list also matches on the owner's shared keywords. */
+	async function setUseSharedKeywords(id: number, enabled: boolean): Promise<boolean> {
+		const list = lists.value.find(l => l.id === id)
+		const previous = list?.useSharedKeywords ?? false
+		if (list) list.useSharedKeywords = enabled
+		try {
+			const response = await api.lists.setSharedKeywords(id, enabled)
+			const updated: ShoppingList = response.data.ocs.data
+			if (list) list.useSharedKeywords = updated.useSharedKeywords ?? false
+			return true
+		} catch (e) {
+			if (list) list.useSharedKeywords = previous
+			showError(t('shopping_list', 'Failed to save setting'))
+			console.error(e)
+			return false
+		}
+	}
+
 	/** Show a new order at once; the server confirms it or the lists are fetched again. */
 	function applyPositions(ids: number[]) {
 		ids.forEach((id, index) => {
@@ -192,6 +210,7 @@ export const useListsStore = defineStore('lists', () => {
 		selectList,
 		setPinned,
 		setDefaultArea,
+		setUseSharedKeywords,
 		reorderSection,
 		setListSort,
 	}

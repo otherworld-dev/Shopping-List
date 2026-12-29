@@ -39,7 +39,8 @@
 		<PublicListView v-else
 			:token="token"
 			:title="listTitle"
-			:permission="listPermission" />
+			:permission="listPermission"
+			:require-guest-name="requireGuestName" />
 	</div>
 </template>
 
@@ -60,6 +61,7 @@ const needsPassword = ref(false)
 const notFound = ref(false)
 const listTitle = ref('')
 const listPermission = ref(Permission.READ)
+const requireGuestName = ref(false)
 const password = ref('')
 const passwordError = ref(false)
 const passwordRef = ref<HTMLInputElement | null>(null)
@@ -85,6 +87,7 @@ onMounted(async () => {
 		} else {
 			listTitle.value = data.title
 			listPermission.value = data.permission
+			requireGuestName.value = data.requireGuestName === true
 		}
 	} catch (e: unknown) {
 		const err = e as { response?: { status?: number; data?: { ocs?: { data?: { passwordRequired?: boolean } } } } }
@@ -105,6 +108,7 @@ async function onSubmitPassword() {
 		const data = response.data.ocs.data
 		listTitle.value = data.title
 		listPermission.value = data.permission
+		requireGuestName.value = data.requireGuestName === true
 		needsPassword.value = false
 	} catch {
 		passwordError.value = true

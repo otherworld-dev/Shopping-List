@@ -28,6 +28,8 @@ use OCP\AppFramework\Db\Entity;
  * @method void setCode(?string $code)
  * @method ?bool getShowNames()
  * @method void setShowNames(?bool $showNames)
+ * @method ?bool getRequireGuestName()
+ * @method void setRequireGuestName(?bool $requireGuestName)
  */
 class ListShare extends Entity implements JsonSerializable {
 	protected $listId;
@@ -42,6 +44,8 @@ class ListShare extends Entity implements JsonSerializable {
 	protected $code;
 	/** Link shares: whether members' names show on the public page; null (never set) means yes */
 	protected $showNames;
+	/** Link shares: whether guests must give a name to add or tick off items; null (never set) means no */
+	protected $requireGuestName;
 
 	/** @var string Transient display name */
 	private string $sharedWithDisplayName = '';
@@ -52,10 +56,15 @@ class ListShare extends Entity implements JsonSerializable {
 		$this->addType('sharedWithType', 'integer');
 		$this->addType('permission', 'integer');
 		$this->addType('showNames', 'boolean');
+		$this->addType('requireGuestName', 'boolean');
 	}
 
 	public function showsNames(): bool {
 		return $this->showNames !== false;
+	}
+
+	public function requiresGuestName(): bool {
+		return $this->requireGuestName === true;
 	}
 
 	public function setSharedWithDisplayName(string $name): void {
@@ -80,6 +89,7 @@ class ListShare extends Entity implements JsonSerializable {
 			$data['expiresAt'] = $this->expiresAt;
 			$data['code'] = $this->code;
 			$data['showNames'] = $this->showsNames();
+			$data['requireGuestName'] = $this->requiresGuestName();
 		}
 
 		return $data;

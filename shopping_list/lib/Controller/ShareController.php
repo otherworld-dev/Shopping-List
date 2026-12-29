@@ -99,9 +99,10 @@ class ShareController extends OCSController {
 		$expiresAt = $params['expiresAt'] ?? null;
 		$removeExpiry = !empty($params['removeExpiry']);
 		$showNames = array_key_exists('showNames', $params) ? (bool)$params['showNames'] : null;
+		$requireGuestName = array_key_exists('requireGuestName', $params) ? (bool)$params['requireGuestName'] : null;
 
 		try {
-			$share = $this->service->updateLinkShare($id, $permission, $password, $removePassword, $expiresAt, $removeExpiry, $this->userId, $showNames);
+			$share = $this->service->updateLinkShare($id, $permission, $password, $removePassword, $expiresAt, $removeExpiry, $this->userId, $showNames, $requireGuestName);
 			return new DataResponse($share);
 		} catch (\InvalidArgumentException $e) {
 			return new DataResponse(['message' => $e->getMessage()], Http::STATUS_BAD_REQUEST);

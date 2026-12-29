@@ -43,6 +43,28 @@ describe('detectArea', () => {
 	})
 })
 
+describe('detectArea with shared keywords', () => {
+	const shared = (a: ShopArea, sharedKeywords: string[]): ShopArea => ({ ...a, sharedKeywords })
+
+	it('matches on the owner\'s shared keywords too', () => {
+		expect(detectArea('Oat milk', [meat, shared(area(2, 'Dairy', []), ['milk'])])).toBe(2)
+	})
+
+	it('lets the list\'s own keyword beat a shared one of the same length', () => {
+		const produce = shared(area(1, 'Produce', []), ['nuts'])
+		const baking = area(5, 'Baking', ['nuts'])
+		expect(detectArea('Nuts', [produce, baking])).toBe(5)
+	})
+
+	it('still lets a longer shared keyword win', () => {
+		expect(detectArea('Shampoo', [meat, shared(area(3, 'Care', []), ['shampoo'])])).toBe(3)
+	})
+
+	it('reads an area from an older server, with no shared keywords, as before', () => {
+		expect(detectArea('Oat milk', areas)).toBe(dairy.id)
+	})
+})
+
 describe('areaForNewItem', () => {
 	it('uses the area the user picked over everything else', () => {
 		expect(areaForNewItem('Milk', areas, care.id, other.id)).toBe(care.id)

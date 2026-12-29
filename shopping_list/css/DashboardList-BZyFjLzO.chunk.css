@@ -1,0 +1,97 @@
+
+/* The dashboard gives a widget 424px on a wide screen, and its element has no
+   height of its own to fill. A longer list scrolls between the picker and the
+   add box; on a phone a short one takes only the room it needs. */
+.dashboard-list[data-v-85633f98] {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 200px;
+	max-height: 424px;
+}
+@media only screen and (min-width: 710px) {
+.dashboard-list[data-v-85633f98] {
+		height: 424px;
+}
+}
+.dashboard-list__loading[data-v-85633f98] {
+	flex: 1;
+}
+.dashboard-list .dashboard-list__picker[data-v-85633f98],
+.dashboard-list .dashboard-list__add[data-v-85633f98] {
+	flex: none;
+	width: 100%;
+	margin: 0;
+}
+.dashboard-list__picker[data-v-85633f98] {
+	font-weight: bold;
+	text-overflow: ellipsis;
+}
+.dashboard-list__items[data-v-85633f98] {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+}
+.dashboard-list__item[data-v-85633f98] {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 40px;
+	padding-inline: 8px;
+	border-radius: var(--border-radius-element, var(--border-radius-large));
+	cursor: pointer;
+}
+.dashboard-list__item[data-v-85633f98]:hover {
+	background-color: var(--color-background-hover);
+}
+.dashboard-list__item input[type="checkbox"][data-v-85633f98] {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	min-height: 0;
+	margin: 0;
+	accent-color: var(--color-primary-element);
+	cursor: inherit;
+}
+.dashboard-list__item[data-v-85633f98]:has(input:disabled) {
+	cursor: default;
+}
+.dashboard-list__name[data-v-85633f98] {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.dashboard-list__quantity[data-v-85633f98] {
+	flex: none;
+	color: var(--color-text-maxcontrast);
+}
+.dashboard-list__item--checked .dashboard-list__name[data-v-85633f98] {
+	color: var(--color-text-maxcontrast);
+	text-decoration: line-through;
+}
+.dashboard-list__empty[data-v-85633f98] {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	color: var(--color-text-maxcontrast);
+	text-align: center;
+}
+.dashboard-list__error[data-v-85633f98] {
+	color: var(--color-error-text);
+}
+.dashboard-list__open[data-v-85633f98] {
+	flex: none;
+	padding: 4px;
+	color: var(--color-text-maxcontrast);
+	text-align: center;
+}
+.dashboard-list__open[data-v-85633f98]:hover,
+.dashboard-list__open[data-v-85633f98]:focus-visible {
+	color: var(--color-main-text);
+	text-decoration: underline;
+}

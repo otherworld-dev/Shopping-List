@@ -155,4 +155,47 @@ class PublicListControllerGuestNameTest extends TestCase {
 		$updated = $this->controller()->updateItem('tok', 9)->getData()->jsonSerialize();
 		self::assertNull($updated['addedByName']);
 	}
+
+	private function requiringLink(): void {
+		$this->share = new ListShare();
+		$this->share->setListId(5);
+		$this->share->setPermission(1);
+		$this->share->setRequireGuestName(true);
+	}
+
+	public function testALinkThatRequiresANameRefusesAnAddWithoutOne(): void {
+		$this->requiringLink();
+		$this->added = $this->createMock(AddedItemNotifications::class);
+		$this->added->expects(self::never())->method('itemAdded');
+		foreach ([[], ['guestName' => '   '], ['guestName' => "\u{202E}"]] as $sent) {
+			$this->params = ['name' => 'Milk'] + $sent;
+			$response = $this->controller()->createItem('tok');
+			self::assertSame(400, $response->getStatus());
+			self::assertSame('Name required', $response->getData()['message']);
+		}
+	}
+
+	public function testALinkThatRequiresANameTakesAnAddWithOne(): void {
+		$this->requiringLink();
+		$this->params = ['name' => 'Milk', 'guestName' => 'Anna'];
+		$response = $this->controller()->createItem('tok');
+		self::assertSame(201, $response->getStatus());
+		self::assertSame('Anna', $response->getData()->jsonSerialize()['addedByName']);
+	}
+
+	public function testALinkThatRequiresANameRefusesATickWithoutOne(): void {
+		$this->requiringLink();
+		$this->item([]);
+		$response = $this->controller()->checkItem('tok', 9, true);
+		self::assertSame(400, $response->getStatus());
+		self::assertFalse($this->stored->getChecked());
+	}
+
+	public function testUntickingNeedsNoNameEvenWhenRequired(): void {
+		$this->requiringLink();
+		$this->item(['checked' => true, 'checkedByName' => 'Anna']);
+		$response = $this->controller()->checkItem('tok', 9, false);
+		self::assertSame(200, $response->getStatus());
+		self::assertNull($response->getData()->jsonSerialize()['checkedByName']);
+	}
 }

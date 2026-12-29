@@ -1,7 +1,10 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-aVGx_bNd.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-LuuIo5Zy.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=[window.OC.filePath('shopping_list', '', 'js/index-CkpmUUbg.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/itemSort-ChEuYz-U.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/runtime-dom.esm-bundler-BKddG7UZ.chunk.mjs'),window.OC.filePath('shopping_list', '', 'js/useCollapsedAreas-8ScqLuZs.chunk.mjs'),window.OC.filePath('shopping_list', '', 'css/useCollapsedAreas-Bde3_OpS.chunk.css')])))=>i.map(i=>d[i]);
 const appName = "shopping_list";
-const appVersion = "1.15.0";
-import { _ as _export_sfc, N as NC_ACTIONS_IS_SEMANTIC_MENU, o as openBlock, c as createElementBlock, t as toDisplayString, A as ActionGlobalMixin, a as NcIconSvgWrapper, r as resolveComponent, b as createBaseVNode, w as withDirectives, v as vModelRadio, n as normalizeClass, d as createVNode, m as mdiRadioboxMarked, e as mdiRadioboxBlank, u as useModel, f as createElementId, g as NcLoadingIcon, h as NcInputConfirmCancel, i as createBlock, j as renderSlot, k as createCommentVNode, l as defineComponent, p as useSlots, q as useTemplateRef, s as useElementSize, x as withCtx, y as unref, z as resolveDynamicComponent, B as mergeProps, C as toHandlers, F as Fragment, D as renderList, E as _sfc_main$p, G as NcModal, H as mergeModels, I as computed, J as ref, K as createTextVNode, L as useCssModule, M as provide, O as NC_FORM_BOX_CONTEXT_KEY, P as INSIDE_RADIO_GROUP_KEY, Q as NOOP, R as extend$1, S as isString, T as NO, U as isSymbol, V as isBuiltInDirective, W as capitalize, X as camelize, Y as EMPTY_OBJ, Z as isObject, $ as toHandlerKey, a0 as isArray, a1 as isOn, a2 as isReservedProp, a3 as isVoidTag, a4 as isHTMLTag, a5 as isSVGTag, a6 as isMathMLTag, a7 as parseStringStyle, a8 as makeMap, a9 as generateCodeFrame, aa as getAugmentedNamespace, ab as runtimeDom_esmBundler, ac as shared_esmBundler, ad as getDefaultExportFromCjs, ae as getGettextBuilder, af as getLoggerBuilder, ag as defineStore, ah as loadState, ai as api, aj as markServerFetched, ak as translate, al as getLanguage, am as hasMorphology, an as getParsingPack, ao as loadValue, ap as saveValue, aq as readonly, ar as NO_TICK, as as tickFrom, at as watch, au as mdiPlus, av as NcAppNavigationCaption, aw as NcActionButton, ax as NcAppNavigationItem, ay as _export_sfc$1, az as getCurrentUser, aA as onMounted, aB as onUnmounted, aC as withKeys, aD as withModifiers, aE as vModelText, aF as normalizeStyle, aG as Teleport, aH as mdiDeleteOutline, aI as NcActions, aJ as ImageViewer, aK as Permission, aL as attribution, aM as nextTick, aN as itemImageUrl, aO as createIngredientParser, aP as NcPopover, aQ as NcButton, aR as mdiHelpCircleOutline, aS as browserStorage, aT as useCollapsedAreas, aU as ShareType, aV as NcAvatar, aW as isRef, aX as mdiChevronDown, aY as vShow, aZ as shallowRef, a_ as vModelSelect, a$ as NcCheckboxRadioSwitch, b0 as translatePlural, b1 as Transition, b2 as getRootUrl, b3 as generateOcsUrl, b4 as cancelableClient, b5 as generateUrl, b6 as NcAppNavigation, b7 as NcAppNavigationSettings, b8 as NcAppContent, b9 as NcContent, ba as createPinia, bb as offlinePersistPlugin, bc as createApp } from "./useCollapsedAreas-LuuIo5Zy.chunk.mjs";
+const appVersion = "1.16.0";
+import { o as openBlock, c as createElementBlock, t as toDisplayString, r as resolveComponent, a as createBaseVNode, w as withDirectives, v as vModelRadio, n as normalizeClass, b as createVNode, u as useModel, d as createBlock, e as renderSlot, f as createCommentVNode, g as defineComponent, h as useSlots, i as useTemplateRef, j as withCtx, k as unref, l as resolveDynamicComponent, m as mergeProps, p as toHandlers, F as Fragment, q as renderList, s as mergeModels, x as computed, y as ref, z as createTextVNode, A as useCssModule, B as provide, N as NOOP, C as extend$1, D as isString, E as NO, G as isSymbol, H as isBuiltInDirective, I as capitalize, J as camelize, K as EMPTY_OBJ, L as isObject, M as toHandlerKey, O as isArray, P as isOn, Q as isReservedProp, R as isVoidTag, S as isHTMLTag, T as isSVGTag, U as isMathMLTag, V as parseStringStyle, W as makeMap, X as generateCodeFrame, Y as runtimeDom_esmBundler, Z as shared_esmBundler, _ as readonly, $ as watch, a0 as onMounted, a1 as onUnmounted, a2 as withKeys, a3 as withModifiers, a4 as vModelText, a5 as normalizeStyle, a6 as Teleport, a7 as nextTick, a8 as isRef, a9 as vShow, aa as shallowRef, ab as vModelSelect, ac as Transition, ad as createApp } from "./runtime-dom.esm-bundler-BKddG7UZ.chunk.mjs";
+import { _ as _export_sfc, N as NC_ACTIONS_IS_SEMANTIC_MENU, A as ActionGlobalMixin, a as NcIconSvgWrapper, m as mdiRadioboxMarked, b as mdiRadioboxBlank, c as createElementId, d as NcLoadingIcon, e as NcInputConfirmCancel, u as useElementSize, f as _sfc_main$p, g as NcModal, h as NC_FORM_BOX_CONTEXT_KEY, I as INSIDE_RADIO_GROUP_KEY, i as getGettextBuilder, j as getLoggerBuilder, k as defineStore, l as loadState, n as markServerFetched, o as hasMorphology, p as getParsingPack, q as loadValue, s as saveValue, r as NO_TICK, t as tickFrom, v as mdiPlus, w as NcAppNavigationCaption, x as NcActionButton, y as NcAppNavigationItem, z as mdiDeleteOutline, B as NcActions, C as ImageViewer, D as attribution, E as itemImageUrl, F as createIngredientParser, G as NcPopover, H as NcButton, J as mdiHelpCircleOutline, K as useCollapsedAreas, L as NcAvatar, M as mdiChevronDown, O as NcCheckboxRadioSwitch, P as NcAppNavigation, Q as NcAppNavigationSettings, R as NcAppContent, S as NcContent, T as createPinia, U as offlinePersistPlugin } from "./useCollapsedAreas-8ScqLuZs.chunk.mjs";
+import { g as getAugmentedNamespace, a as getDefaultExportFromCjs, b as api, t as translate, c as getLanguage, d as translatePlural, _ as _export_sfc$1, e as getCurrentUser, P as Permission, f as browserStorage, l as loadOpenSort, h as loadBoughtSort, S as ShareType, s as saveOpenSort, i as saveBoughtSort, j as sortBought, k as groupOpenItems, m as getRootUrl, n as generateOcsUrl, o as cancelableClient, p as generateUrl } from "./itemSort-ChEuYz-U.chunk.mjs";
+import { _ as __vitePreload } from "./preload-helper-CqKDVBGP.chunk.mjs";
 const _sfc_main$o = {
   name: "NcActionCaption",
   inject: {
@@ -28,64 +31,6 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
   }, toDisplayString($props.name), 9, _hoisted_1$j);
 }
 const NcActionCaption = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["render", _sfc_render$3], ["__scopeId", "data-v-1009e96c"]]);
-const scriptRel = "modulepreload";
-const assetsURL = function(dep, importerUrl) {
-  return new URL(dep, importerUrl).href;
-};
-const seen$2 = {};
-const __vitePreload = function preload(baseModule, deps, importerUrl) {
-  let promise = Promise.resolve();
-  if (deps && deps.length > 0) {
-    let allSettled = function(promises$2) {
-      return Promise.all(promises$2.map((p) => Promise.resolve(p).then((value$1) => ({
-        status: "fulfilled",
-        value: value$1
-      }), (reason) => ({
-        status: "rejected",
-        reason
-      }))));
-    };
-    const links = document.getElementsByTagName("link");
-    const cspNonceMeta = document.querySelector("meta[property=csp-nonce]");
-    const cspNonce = cspNonceMeta?.nonce || cspNonceMeta?.getAttribute("nonce");
-    promise = allSettled(deps.map((dep) => {
-      dep = assetsURL(dep, importerUrl);
-      if (dep in seen$2) return;
-      seen$2[dep] = true;
-      const isCss = dep.endsWith(".css");
-      const cssSelector = isCss ? '[rel="stylesheet"]' : "";
-      if (!!importerUrl) for (let i$1 = links.length - 1; i$1 >= 0; i$1--) {
-        const link$1 = links[i$1];
-        if (link$1.href === dep && (!isCss || link$1.rel === "stylesheet")) return;
-      }
-      else if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) return;
-      const link = document.createElement("link");
-      link.rel = isCss ? "stylesheet" : scriptRel;
-      if (!isCss) link.as = "script";
-      link.crossOrigin = "";
-      link.href = dep;
-      if (cspNonce) link.setAttribute("nonce", cspNonce);
-      document.head.appendChild(link);
-      if (isCss) return new Promise((res, rej) => {
-        link.addEventListener("load", res);
-        link.addEventListener("error", () => rej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`)));
-      });
-    }));
-  }
-  function handlePreloadError(err$2) {
-    const e$1 = new Event("vite:preloadError", { cancelable: true });
-    e$1.payload = err$2;
-    window.dispatchEvent(e$1);
-    if (!e$1.defaultPrevented) throw err$2;
-  }
-  return promise.then((res) => {
-    for (const item of res || []) {
-      if (item.status !== "rejected") continue;
-      handlePreloadError(item.reason);
-    }
-    return baseModule().catch(handlePreloadError);
-  });
-};
 const _sfc_main$n = {
   name: "NcActionRadio",
   components: {
@@ -13942,7 +13887,7 @@ for (const data of [{ "language": "ar", "translations": [{ "msgid": '"{name}" is
 }
 const gt = gtBuilder.build();
 gt.ngettext.bind(gt);
-gt.gettext.bind(gt);
+const t = gt.gettext.bind(gt);
 /*!
  * SPDX-FileCopyrightText: 2023 Nextcloud GmbH and Nextcloud contributors
  * SPDX-License-Identifier: AGPL-3.0-or-later
@@ -13957,6 +13902,7 @@ var ToastAriaLive = /* @__PURE__ */ ((ToastAriaLive2) => {
   ToastAriaLive2[ToastAriaLive2["ASSERTIVE"] = TOAST_ARIA_LIVE_ASSERTIVE] = "ASSERTIVE";
   return ToastAriaLive2;
 })(ToastAriaLive || {});
+const TOAST_UNDO_TIMEOUT = 1e4;
 const TOAST_DEFAULT_TIMEOUT = 7e3;
 function showMessage(data, options) {
   options = {
@@ -14018,17 +13964,46 @@ function showSuccess(text, options) {
     /* SUCCESS */
   });
 }
+function showUndo(text, onUndo, options) {
+  if (!(onUndo instanceof Function)) {
+    throw new Error("Please provide a valid onUndo method");
+  }
+  options = Object.assign(options || {}, {
+    // force 10 seconds of timeout
+    timeout: TOAST_UNDO_TIMEOUT
+  });
+  const undoContent = document.createElement("span");
+  const undoButton = document.createElement("button");
+  undoContent.classList.add("toast-undo-container");
+  undoButton.classList.add("toast-undo-button");
+  undoButton.innerText = t("Undo");
+  undoContent.innerText = text;
+  undoContent.appendChild(undoButton);
+  const toast = showMessage(undoContent, {
+    ...options,
+    type: "toast-undo"
+    /* UNDO */
+  });
+  undoButton.addEventListener("click", function(event) {
+    event.stopPropagation();
+    onUndo(event);
+    if (toast?.hideToast instanceof Function) {
+      toast.hideToast();
+    }
+  });
+  return toast;
+}
 const LIST_SORTS = ["updated", "alpha", "custom"];
 function readListSort(raw) {
   return LIST_SORTS.find((sort2) => sort2 === raw) ?? "updated";
 }
-function time$1(list) {
+function time(list) {
   const ms = Date.parse(list.updatedAt);
   return Number.isNaN(ms) ? -Infinity : ms;
 }
 function newestFirst(a, b) {
-  const ta = time$1(a);
-  const tb = time$1(b);
+  const ta = time(a);
+  const tb = time(b);
   if (ta === tb) return 0;
   return tb > ta ? 1 : -1;
 }
@@ -14163,6 +14138,22 @@ const useListsStore = defineStore("lists", () => {
       console.error(e);
     }
   }
+  async function setUseSharedKeywords(id, enabled) {
+    const list = lists.value.find((l) => l.id === id);
+    const previous = list?.useSharedKeywords ?? false;
+    if (list) list.useSharedKeywords = enabled;
+    try {
+      const response = await api.lists.setSharedKeywords(id, enabled);
+      const updated = response.data.ocs.data;
+      if (list) list.useSharedKeywords = updated.useSharedKeywords ?? false;
+      return true;
+    } catch (e) {
+      if (list) list.useSharedKeywords = previous;
+      showError(translate("shopping_list", "Failed to save setting"));
+      console.error(e);
+      return false;
+    }
+  }
   function applyPositions(ids) {
     ids.forEach((id, index2) => {
       const list = lists.value.find((l) => l.id === id);
@@ -14219,6 +14210,7 @@ const useListsStore = defineStore("lists", () => {
     selectList,
     setPinned,
     setDefaultArea,
+    setUseSharedKeywords,
     reorderSection,
     setListSort
   };
@@ -14295,8 +14287,34 @@ const useShopAreasStore = defineStore("shopAreas", () => {
       console.error(e);
     }
   }
+  async function setShared(listId, id, keywords) {
+    try {
+      const response = await api.areas.setShared(listId, id, keywords);
+      const updated = response.data.ocs.data;
+      const areas = areasByList.value[listId];
+      const idx = areas ? areas.findIndex((a) => a.id === id) : -1;
+      if (areas && idx !== -1) areas[idx] = updated;
+      return true;
+    } catch (e) {
+      showError(translate("shopping_list", "Failed to update shared keywords"));
+      console.error(e);
+      return false;
+    }
+  }
+  async function moveToShared(listId) {
+    try {
+      const response = await api.areas.moveToShared(listId);
+      areasByList.value[listId] = response.data.ocs.data;
+      showSuccess(translate("shopping_list", "Keywords moved to shared"));
+    } catch (e) {
+      showError(translate("shopping_list", "Failed to move keywords"));
+      console.error(e);
+    }
+  }
   return {
     areasByList,
+    setShared,
+    moveToShared,
     fetchByList,
     create,
     update,
@@ -14581,7 +14599,73 @@ function clearImageKeys(items, imageKey, name) {
     }
   }
 }
+function applyPending(listId, items, pending) {
+  let result = items;
+  for (const change of pending) {
+    if (change.listId !== listId) continue;
+    if (change.hide) {
+      const hide = change.hide;
+      result = result.filter((i) => !hide.has(i.id));
+    }
+    if (change.uncheck) {
+      const uncheck = change.uncheck;
+      result = result.map((i) => uncheck.has(i.id) && i.checked ? { ...i, checked: false, ...NO_TICK } : i);
+    }
+  }
+  return result;
+}
+function reinsert(items, removed) {
+  const result = [...items];
+  const sorted = [...removed].sort((a, b) => a.index - b.index);
+  for (const { index: index2, item } of sorted) {
+    if (result.some((i) => i.id === item.id)) continue;
+    result.splice(Math.min(index2, result.length), 0, item);
+  }
+  return result;
+}
 const imageUploads = ref({});
+const pendingChanges = [];
+const pendingFinishes = /* @__PURE__ */ new Map();
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", () => {
+    for (const finish of [...pendingFinishes.keys()]) finish();
+  });
+}
+async function flushPending(listId) {
+  const finishes = [...pendingFinishes].filter(([, id]) => id === listId).map(([finish]) => finish);
+  await Promise.all(finishes.map((finish) => finish()));
+}
+function holdForUndo(change, text, send, undo) {
+  pendingChanges.push(change);
+  let undone = false;
+  let finished = false;
+  const drop3 = () => {
+    const index2 = pendingChanges.indexOf(change);
+    if (index2 !== -1) pendingChanges.splice(index2, 1);
+  };
+  let toast = null;
+  const finish = async () => {
+    if (finished) return;
+    finished = true;
+    pendingFinishes.delete(finish);
+    toast?.hideToast();
+    if (undone) {
+      drop3();
+      undo();
+      return;
+    }
+    const sent = await send();
+    drop3();
+    if (!sent) undo();
+  };
+  pendingFinishes.set(finish, change.listId);
+  toast = showUndo(text, () => {
+    undone = true;
+    finish();
+  }, { onRemove: () => {
+    finish();
+  } });
+}
 const useItemsStore = defineStore("items", () => {
   const itemsByList = ref({});
   const loading = ref(false);
@@ -14613,7 +14697,7 @@ const useItemsStore = defineStore("items", () => {
     }
     try {
       const response = await api.items.getAll(listId);
-      itemsByList.value[listId] = response.data.ocs.data;
+      itemsByList.value[listId] = applyPending(listId, response.data.ocs.data, pendingChanges);
       markServerFetched("items");
     } catch (e) {
       if (isInitialLoad) {
@@ -14772,6 +14856,7 @@ const useItemsStore = defineStore("items", () => {
     if (!item.checked) {
       Object.assign(item, NO_TICK);
     }
+    await flushPending(listId);
     if (!isOnline2.value) {
       await enqueue({ type: "item.check", listId, itemId: id, payload: { checked: item.checked } });
       return;
@@ -14798,25 +14883,36 @@ const useItemsStore = defineStore("items", () => {
     const index2 = items.findIndex((i) => i.id === id);
     if (index2 === -1) return;
     const removed = items.splice(index2, 1)[0];
+    holdForUndo(
+      { listId, hide: /* @__PURE__ */ new Set([id]) },
+      translate("shopping_list", '"{name}" deleted', { name: removed.name }),
+      () => sendDelete(listId, id),
+      () => putBack(listId, [{ index: index2, item: removed }])
+    );
+  }
+  async function sendDelete(listId, id) {
     if (!isOnline2.value) {
       if (id > 0) {
         await enqueue({ type: "item.delete", listId, itemId: id, payload: {} });
       }
-      return;
+      return true;
     }
     try {
       await api.items.delete(listId, id);
     } catch (e) {
-      if (isNetworkError(e)) {
-        if (id > 0) {
-          await enqueue({ type: "item.delete", listId, itemId: id, payload: {} });
-        }
-      } else {
-        items.splice(index2, 0, removed);
+      if (!isNetworkError(e)) {
         showError(translate("shopping_list", "Failed to delete item"));
         console.error(e);
+        return false;
+      }
+      if (id > 0) {
+        await enqueue({ type: "item.delete", listId, itemId: id, payload: {} });
       }
     }
+    return true;
+  }
+  function putBack(listId, removed) {
+    itemsByList.value[listId] = reinsert(itemsByList.value[listId] ?? [], removed);
   }
   async function move(listId, id, targetListId) {
     const items = itemsByList.value[listId] ?? [];
@@ -14888,49 +14984,77 @@ const useItemsStore = defineStore("items", () => {
     }
   }
   async function clearChecked(listId) {
+    await flushPending(listId);
     const items = itemsByList.value[listId] ?? [];
-    const previousItems = [...items];
+    const removed = items.map((item, index2) => ({ index: index2, item })).filter((r) => r.item.checked);
+    if (removed.length === 0) return;
     itemsByList.value[listId] = items.filter((i) => !i.checked);
+    holdForUndo(
+      { listId, hide: new Set(removed.map((r) => r.item.id)) },
+      translatePlural("shopping_list", "%n checked-off item deleted", "%n checked-off items deleted", removed.length),
+      () => sendClearChecked(listId),
+      () => putBack(listId, removed)
+    );
+  }
+  async function sendClearChecked(listId) {
     if (!isOnline2.value) {
       await enqueue({ type: "item.clearChecked", listId, payload: {} });
-      return;
+      return true;
     }
     try {
       await api.items.clearChecked(listId);
     } catch (e) {
-      if (isNetworkError(e)) {
-        await enqueue({ type: "item.clearChecked", listId, payload: {} });
-      } else {
-        itemsByList.value[listId] = previousItems;
+      if (!isNetworkError(e)) {
         showError(translate("shopping_list", "Failed to clear checked items"));
         console.error(e);
+        return false;
       }
+      await enqueue({ type: "item.clearChecked", listId, payload: {} });
     }
+    return true;
   }
   async function uncheckAll(listId) {
+    await flushPending(listId);
     const items = itemsByList.value[listId] ?? [];
-    const previousStates = items.map((i) => ({ id: i.id, checked: i.checked }));
-    items.forEach((i) => {
-      i.checked = false;
-    });
+    const ticked = /* @__PURE__ */ new Map();
+    for (const item of items) {
+      if (item.checked) ticked.set(item.id, { ...tickFrom(item), updatedAt: item.updatedAt });
+    }
+    if (ticked.size === 0) return;
+    for (const item of items) {
+      if (item.checked) {
+        item.checked = false;
+        Object.assign(item, NO_TICK);
+      }
+    }
+    holdForUndo(
+      { listId, uncheck: new Set(ticked.keys()) },
+      translatePlural("shopping_list", "%n item put back on the list", "%n items put back on the list", ticked.size),
+      () => sendUncheckAll(listId),
+      () => {
+        for (const item of itemsByList.value[listId] ?? []) {
+          const before = ticked.get(item.id);
+          if (before && !item.checked) Object.assign(item, { checked: true, ...before });
+        }
+      }
+    );
+  }
+  async function sendUncheckAll(listId) {
     if (!isOnline2.value) {
       await enqueue({ type: "item.uncheckAll", listId, payload: {} });
-      return;
+      return true;
     }
     try {
       await api.items.uncheckAll(listId);
     } catch (e) {
-      if (isNetworkError(e)) {
-        await enqueue({ type: "item.uncheckAll", listId, payload: {} });
-      } else {
-        previousStates.forEach(({ id, checked }) => {
-          const item = items.find((i) => i.id === id);
-          if (item) item.checked = checked;
-        });
+      if (!isNetworkError(e)) {
         showError(translate("shopping_list", "Failed to uncheck items"));
         console.error(e);
+        return false;
       }
+      await enqueue({ type: "item.uncheckAll", listId, payload: {} });
     }
+    return true;
   }
   function replaceTempId(listId, tempId, realItem) {
     const items = itemsByList.value[listId];
@@ -15942,15 +16066,19 @@ const ItemRow = /* @__PURE__ */ _export_sfc$1(_sfc_main$e, [["__scopeId", "data-
 function detectArea(name, areas) {
   const needle = fold(name);
   let bestArea = null;
-  let bestLen = 0;
+  let bestScore = 0;
   for (const area of areas) {
-    if (!area.keywords) continue;
-    for (const keyword of area.keywords) {
-      if (!keyword) continue;
-      const k = fold(keyword);
-      if (k.length > bestLen && needle.includes(k)) {
-        bestLen = k.length;
-        bestArea = area.id;
+    const sets = [[area.keywords, 1], [area.sharedKeywords, 0]];
+    for (const [keywords, own] of sets) {
+      if (!keywords) continue;
+      for (const keyword of keywords) {
+        if (!keyword) continue;
+        const k = fold(keyword);
+        const score = k.length * 2 + own;
+        if (score > bestScore && needle.includes(k)) {
+          bestScore = score;
+          bestArea = area.id;
+        }
       }
     }
   }
@@ -16288,95 +16416,6 @@ function formatListAsText(items) {
     return parts.join(" ");
   }).join("\n");
 }
-const OPEN_SORTS = ["area", "areaAlpha", "alpha"];
-const BOUGHT_SORTS = ["area", "alpha", "recent"];
-const OPEN_SORT_KEY = "shopping_list.openSort";
-const BOUGHT_SORT_KEY = "shopping_list.boughtSort";
-function byName(language) {
-  const collator = new Intl.Collator(language, { sensitivity: "base", numeric: true });
-  return (a, b) => collator.compare(a.name, b.name);
-}
-function time(item) {
-  const ms = Date.parse(item.updatedAt);
-  return Number.isNaN(ms) ? -Infinity : ms;
-}
-function groupOpenItems(items, areas, sort2, language) {
-  if (items.length === 0) return [];
-  if (sort2 === "alpha") {
-    return [{ areaId: null, areaName: null, areaColor: null, items: [...items].sort(byName(language)) }];
-  }
-  const grouped = /* @__PURE__ */ new Map();
-  for (const item of items) {
-    const list = grouped.get(item.shopAreaId);
-    if (list) {
-      list.push(item);
-    } else {
-      grouped.set(item.shopAreaId, [item]);
-    }
-  }
-  const result = [];
-  for (const area of areas) {
-    const areaItems = grouped.get(area.id);
-    if (areaItems) {
-      result.push({ areaId: area.id, areaName: area.name, areaColor: area.color, items: areaItems });
-      grouped.delete(area.id);
-    }
-  }
-  const uncategorized = [...grouped.values()].flat();
-  if (uncategorized.length > 0) {
-    result.push({ areaId: null, areaName: null, areaColor: null, items: uncategorized });
-  }
-  if (sort2 === "areaAlpha") {
-    const compare = byName(language);
-    for (const group of result) group.items.sort(compare);
-  }
-  return result;
-}
-function sortBought(items, sort2, areas, language) {
-  const sorted = [...items];
-  if (sort2 === "area") {
-    const position = new Map(areas.map((area, index2) => [area.id, index2]));
-    const rank = (item) => (item.shopAreaId === null ? void 0 : position.get(item.shopAreaId)) ?? areas.length;
-    sorted.sort((a, b) => rank(a) - rank(b));
-  } else if (sort2 === "alpha") {
-    sorted.sort(byName(language));
-  } else {
-    sorted.sort((a, b) => time(b) - time(a));
-  }
-  return sorted;
-}
-function loadChoice(storage, key, choices) {
-  if (!storage) return choices[0];
-  try {
-    const raw = storage.getItem(key);
-    return choices.find((choice) => choice === raw) ?? choices[0];
-  } catch {
-    return choices[0];
-  }
-}
-function saveChoice(storage, key, choices, value) {
-  if (!storage) return;
-  try {
-    if (value === choices[0]) {
-      storage.removeItem(key);
-    } else {
-      storage.setItem(key, value);
-    }
-  } catch {
-  }
-}
-function loadOpenSort(storage) {
-  return loadChoice(storage, OPEN_SORT_KEY, OPEN_SORTS);
-}
-function saveOpenSort(storage, sort2) {
-  saveChoice(storage, OPEN_SORT_KEY, OPEN_SORTS, sort2);
-}
-function loadBoughtSort(storage) {
-  return loadChoice(storage, BOUGHT_SORT_KEY, BOUGHT_SORTS);
-}
-function saveBoughtSort(storage, sort2) {
-  saveChoice(storage, BOUGHT_SORT_KEY, BOUGHT_SORTS, sort2);
-}
 const _hoisted_1$9 = { class: "list-view" };
 const _hoisted_2$8 = { class: "list-view__header" };
 const _hoisted_3$5 = { class: "list-view__actions" };
@@ -16485,7 +16524,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
     const uncheckAllText = translate("shopping_list", "Restore all");
     const clearCheckedText = translate("shopping_list", "Delete all");
     const confirmUncheckAllText = translate("shopping_list", "Put all checked-off items back on the list?");
-    const confirmClearCheckedText = translate("shopping_list", "Delete all checked-off items? This cannot be undone.");
+    const confirmClearCheckedText = translate("shopping_list", "Delete all checked-off items?");
     const sortItemsText = translate("shopping_list", "Sort items");
     const sortCheckedText = translate("shopping_list", "Sort checked-off items");
     const byAreaText = translate("shopping_list", "By area");
@@ -16799,7 +16838,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const ListView = /* @__PURE__ */ _export_sfc$1(_sfc_main$c, [["__scopeId", "data-v-634a28c7"]]);
+const ListView = /* @__PURE__ */ _export_sfc$1(_sfc_main$c, [["__scopeId", "data-v-28cbc798"]]);
 function planAreaMove(areas, index2, direction) {
   const target = index2 + direction;
   if (index2 < 0 || index2 >= areas.length || target < 0 || target >= areas.length) {
@@ -16849,31 +16888,51 @@ const _hoisted_20$1 = {
   class: "area-settings__loadlang"
 };
 const _hoisted_21$1 = ["disabled", "title"];
-const _hoisted_22$1 = { class: "area-settings__search" };
-const _hoisted_23$1 = ["placeholder"];
-const _hoisted_24$1 = ["onClick"];
-const _hoisted_25$1 = { class: "area-settings__section-toggle" };
-const _hoisted_26$1 = ["value", "title", "onInput"];
-const _hoisted_27$1 = ["onKeydown", "onBlur"];
-const _hoisted_28$1 = ["onDblclick"];
-const _hoisted_29$1 = ["title", "onClick"];
-const _hoisted_30$1 = { class: "area-settings__section-count" };
-const _hoisted_31$1 = ["disabled", "title", "onClick"];
-const _hoisted_32$1 = ["disabled", "title", "onClick"];
-const _hoisted_33$1 = ["title", "onClick"];
-const _hoisted_34$1 = {
+const _hoisted_22$1 = {
+  key: 4,
+  class: "area-settings__shared"
+};
+const _hoisted_23$1 = { class: "area-settings__shared-toggle" };
+const _hoisted_24$1 = ["checked", "disabled"];
+const _hoisted_25$1 = { class: "area-settings__default-hint" };
+const _hoisted_26$1 = ["disabled"];
+const _hoisted_27$1 = {
+  key: 5,
+  class: "area-settings__default-hint area-settings__shared"
+};
+const _hoisted_28$1 = { class: "area-settings__search" };
+const _hoisted_29$1 = ["placeholder"];
+const _hoisted_30$1 = ["onClick"];
+const _hoisted_31$1 = { class: "area-settings__section-toggle" };
+const _hoisted_32$1 = ["value", "title", "onInput"];
+const _hoisted_33$1 = ["onKeydown", "onBlur"];
+const _hoisted_34$1 = ["onDblclick"];
+const _hoisted_35$1 = ["title", "onClick"];
+const _hoisted_36$1 = { class: "area-settings__section-count" };
+const _hoisted_37$1 = ["disabled", "title", "onClick"];
+const _hoisted_38$1 = ["disabled", "title", "onClick"];
+const _hoisted_39$1 = ["title", "onClick"];
+const _hoisted_40$1 = {
   key: 0,
   class: "area-settings__section-body"
 };
-const _hoisted_35$1 = {
+const _hoisted_41$1 = {
   key: 0,
   class: "area-settings__add"
 };
-const _hoisted_36$1 = ["onUpdate:modelValue", "placeholder", "onKeydown"];
-const _hoisted_37$1 = ["disabled", "onClick"];
-const _hoisted_38$1 = { class: "area-settings__keywords" };
-const _hoisted_39$1 = ["onClick"];
-const _hoisted_40$1 = {
+const _hoisted_42$1 = ["onUpdate:modelValue", "placeholder", "onKeydown"];
+const _hoisted_43$1 = ["disabled", "onClick"];
+const _hoisted_44$1 = { class: "area-settings__keywords" };
+const _hoisted_45$1 = {
+  key: 0,
+  class: "area-settings__keyword-tag"
+};
+const _hoisted_46$1 = ["title", "onClick"];
+const _hoisted_47$1 = ["onClick"];
+const _hoisted_48$1 = { class: "area-settings__keyword-tag" };
+const _hoisted_49$1 = ["title", "onClick"];
+const _hoisted_50$1 = ["onClick"];
+const _hoisted_51$1 = {
   key: 0,
   class: "area-settings__empty"
 };
@@ -16904,6 +16963,16 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
     const defaultAreaText = translate("shopping_list", "Default area");
     const noDefaultAreaText = translate("shopping_list", "None");
     const defaultAreaHint = translate("shopping_list", "Items that match no keyword go here.");
+    const useSharedText = translate("shopping_list", "Use my shared keywords");
+    const useSharedHint = translate("shopping_list", 'Shared keywords work in every list of yours that uses them. Keywords marked "this list" only work here.');
+    const sharedByOwnerHint = translate("shopping_list", "This list also uses its owner's shared keywords. Only the owner can change them.");
+    const moveAllToSharedText = translate("shopping_list", "Move this list's keywords to shared");
+    const moveAllToSharedConfirm = translate("shopping_list", "Move this list's keywords to your shared keywords? Your other lists that use shared keywords will start using them too.");
+    const addSharedPlaceholder = translate("shopping_list", "Add shared keyword...");
+    const sharedTag = translate("shopping_list", "shared");
+    const thisListTag = translate("shopping_list", "this list");
+    const moveToSharedTitle = translate("shopping_list", "Move to shared keywords");
+    const moveToListTitle = translate("shopping_list", "Keep for this list only");
     const search = ref("");
     const newKeyword = ref({});
     const openSections = ref({});
@@ -16938,6 +17007,69 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
       } finally {
         savingDefault.value = false;
       }
+    }
+    const isOwner = computed(() => listsStore.currentList?.isOwner === true);
+    const usesShared = computed(() => listsStore.currentList?.useSharedKeywords === true);
+    const editsShared = computed(() => isOwner.value && usesShared.value);
+    const savingShared = ref(false);
+    const movingToShared = ref(false);
+    async function onToggleShared(event) {
+      const { checked } = event.target;
+      if (listId.value === null || savingShared.value) return;
+      const lid = listId.value;
+      savingShared.value = true;
+      try {
+        if (await listsStore.setUseSharedKeywords(lid, checked)) {
+          await shopAreasStore.fetchByList(lid);
+        }
+      } finally {
+        savingShared.value = false;
+      }
+    }
+    async function onMoveToShared() {
+      if (listId.value === null || movingToShared.value) return;
+      if (!confirm(moveAllToSharedConfirm)) return;
+      movingToShared.value = true;
+      try {
+        await shopAreasStore.moveToShared(listId.value);
+      } finally {
+        movingToShared.value = false;
+      }
+    }
+    function filteredShared(area) {
+      const words = area.sharedKeywords ?? [];
+      const q = search.value.toLowerCase().trim();
+      if (!q) return [...words].sort();
+      return words.filter((w) => w.includes(q)).sort();
+    }
+    async function saveOwnNow(area, keywords) {
+      if (listId.value === null) return;
+      if (saveTimeout[area.id]) clearTimeout(saveTimeout[area.id]);
+      area.keywords = keywords;
+      await shopAreasStore.update(listId.value, area.id, { keywords });
+    }
+    async function onMoveKeywordToShared(area, word) {
+      if (listId.value === null) return;
+      const shared = area.sharedKeywords ?? [];
+      const lid = listId.value;
+      const own = area.keywords.filter((w) => w !== word);
+      if (await shopAreasStore.setShared(lid, area.id, shared.includes(word) ? shared : [...shared, word])) {
+        const updated = areas.value.find((a) => a.id === area.id);
+        if (updated) await saveOwnNow(updated, own);
+      }
+    }
+    async function onMoveKeywordToList(area, word) {
+      if (listId.value === null) return;
+      const lid = listId.value;
+      const own = area.keywords.includes(word) ? area.keywords : [...area.keywords, word];
+      if (await shopAreasStore.setShared(lid, area.id, (area.sharedKeywords ?? []).filter((w) => w !== word))) {
+        const updated = areas.value.find((a) => a.id === area.id);
+        if (updated) await saveOwnNow(updated, own);
+      }
+    }
+    async function onRemoveShared(area, word) {
+      if (listId.value === null) return;
+      await shopAreasStore.setShared(listId.value, area.id, (area.sharedKeywords ?? []).filter((w) => w !== word));
     }
     const otherLists = computed(
       () => listsStore.lists.filter((l) => l.id !== listId.value).slice().sort((a, b) => a.title.localeCompare(b.title))
@@ -16978,6 +17110,14 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
     function onAddKeyword(area) {
       const word = newKeyword.value[area.id]?.trim().toLowerCase();
       if (!word || listId.value === null) return;
+      if (editsShared.value) {
+        const shared = area.sharedKeywords ?? [];
+        newKeyword.value[area.id] = "";
+        if (!shared.includes(word)) {
+          shopAreasStore.setShared(listId.value, area.id, [...shared, word]);
+        }
+        return;
+      }
       if (area.keywords.includes(word)) {
         newKeyword.value[area.id] = "";
         return;
@@ -17144,13 +17284,31 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
             onClick: onLoadLanguageKeywords
           }, toDisplayString(unref(loadLangText)), 9, _hoisted_21$1)
         ])) : createCommentVNode("", true),
-        createBaseVNode("div", _hoisted_22$1, [
+        isOwner.value ? (openBlock(), createElementBlock("div", _hoisted_22$1, [
+          createBaseVNode("label", _hoisted_23$1, [
+            createBaseVNode("input", {
+              type: "checkbox",
+              checked: usesShared.value,
+              disabled: savingShared.value,
+              onChange: onToggleShared
+            }, null, 40, _hoisted_24$1),
+            createTextVNode(" " + toDisplayString(unref(useSharedText)), 1)
+          ]),
+          createBaseVNode("p", _hoisted_25$1, toDisplayString(unref(useSharedHint)), 1),
+          usesShared.value ? (openBlock(), createElementBlock("button", {
+            key: 0,
+            class: "area-settings__loadlang-btn",
+            disabled: movingToShared.value,
+            onClick: onMoveToShared
+          }, toDisplayString(unref(moveAllToSharedText)), 9, _hoisted_26$1)) : createCommentVNode("", true)
+        ])) : usesShared.value ? (openBlock(), createElementBlock("p", _hoisted_27$1, toDisplayString(unref(sharedByOwnerHint)), 1)) : createCommentVNode("", true),
+        createBaseVNode("div", _hoisted_28$1, [
           withDirectives(createBaseVNode("input", {
             "onUpdate:modelValue": _cache[4] || (_cache[4] = ($event) => search.value = $event),
             type: "text",
             placeholder: unref(searchPlaceholder),
             class: "area-settings__search-input"
-          }, null, 8, _hoisted_23$1), [
+          }, null, 8, _hoisted_29$1), [
             [vModelText, search.value]
           ])
         ]),
@@ -17163,7 +17321,7 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
               class: "area-settings__section-header",
               onClick: ($event) => toggleSection(area.id)
             }, [
-              createBaseVNode("span", _hoisted_25$1, toDisplayString(openSections.value[area.id] ? "▾" : "▸"), 1),
+              createBaseVNode("span", _hoisted_31$1, toDisplayString(openSections.value[area.id] ? "▾" : "▸"), 1),
               canEdit.value ? (openBlock(), createElementBlock("input", {
                 key: 0,
                 type: "color",
@@ -17173,7 +17331,7 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
                 onClick: _cache[5] || (_cache[5] = withModifiers(() => {
                 }, ["stop"])),
                 onInput: ($event) => onColorChange(area.id, $event.target.value)
-              }, null, 40, _hoisted_26$1)) : (openBlock(), createElementBlock("span", {
+              }, null, 40, _hoisted_32$1)) : (openBlock(), createElementBlock("span", {
                 key: 1,
                 class: "area-settings__color-swatch",
                 style: normalizeStyle({ backgroundColor: area.color || "#9E9E9E" })
@@ -17193,73 +17351,100 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
                   withKeys(withModifiers(cancelRename, ["prevent"]), ["escape"])
                 ],
                 onBlur: ($event) => saveRename(area.id)
-              }, null, 40, _hoisted_27$1)), [
+              }, null, 40, _hoisted_33$1)), [
                 [vModelText, renameValue.value]
               ]) : (openBlock(), createElementBlock(Fragment, { key: 3 }, [
                 createBaseVNode("span", {
                   class: "area-settings__section-name",
                   onDblclick: withModifiers(($event) => canEdit.value && startRename(area), ["stop"])
-                }, toDisplayString(area.name), 41, _hoisted_28$1),
+                }, toDisplayString(area.name), 41, _hoisted_34$1),
                 canEdit.value ? (openBlock(), createElementBlock("button", {
                   key: 0,
                   class: "area-settings__action-btn area-settings__action-btn--rename",
                   title: unref(renameText),
                   onClick: withModifiers(($event) => startRename(area), ["stop"])
-                }, " ✎ ", 8, _hoisted_29$1)) : createCommentVNode("", true)
+                }, " ✎ ", 8, _hoisted_35$1)) : createCommentVNode("", true)
               ], 64)),
-              createBaseVNode("span", _hoisted_30$1, toDisplayString(filteredKeywords(area).length), 1),
+              createBaseVNode("span", _hoisted_36$1, toDisplayString(filteredKeywords(area).length + filteredShared(area).length), 1),
               canEdit.value ? (openBlock(), createElementBlock(Fragment, { key: 4 }, [
                 createBaseVNode("button", {
                   class: "area-settings__action-btn",
                   disabled: index2 === 0,
                   title: unref(moveUpText),
                   onClick: withModifiers(($event) => moveArea(index2, -1), ["stop"])
-                }, " ▲ ", 8, _hoisted_31$1),
+                }, " ▲ ", 8, _hoisted_37$1),
                 createBaseVNode("button", {
                   class: "area-settings__action-btn",
                   disabled: index2 === areas.value.length - 1,
                   title: unref(moveDownText),
                   onClick: withModifiers(($event) => moveArea(index2, 1), ["stop"])
-                }, " ▼ ", 8, _hoisted_32$1),
+                }, " ▼ ", 8, _hoisted_38$1),
                 createBaseVNode("button", {
                   class: "area-settings__action-btn area-settings__action-btn--delete",
                   title: unref(deleteText),
                   onClick: withModifiers(($event) => onDeleteArea(area), ["stop"])
-                }, " ✕ ", 8, _hoisted_33$1)
+                }, " ✕ ", 8, _hoisted_39$1)
               ], 64)) : createCommentVNode("", true)
-            ], 8, _hoisted_24$1),
-            openSections.value[area.id] ? (openBlock(), createElementBlock("div", _hoisted_34$1, [
-              canEdit.value ? (openBlock(), createElementBlock("div", _hoisted_35$1, [
+            ], 8, _hoisted_30$1),
+            openSections.value[area.id] ? (openBlock(), createElementBlock("div", _hoisted_40$1, [
+              canEdit.value ? (openBlock(), createElementBlock("div", _hoisted_41$1, [
                 withDirectives(createBaseVNode("input", {
                   "onUpdate:modelValue": ($event) => newKeyword.value[area.id] = $event,
                   type: "text",
-                  placeholder: unref(addPlaceholder),
+                  placeholder: editsShared.value ? unref(addSharedPlaceholder) : unref(addPlaceholder),
                   class: "area-settings__add-input",
                   onKeydown: withKeys(withModifiers(($event) => onAddKeyword(area), ["prevent"]), ["enter"])
-                }, null, 40, _hoisted_36$1), [
+                }, null, 40, _hoisted_42$1), [
                   [vModelText, newKeyword.value[area.id]]
                 ]),
                 createBaseVNode("button", {
                   class: "area-settings__add-btn",
                   disabled: !newKeyword.value[area.id]?.trim(),
                   onClick: ($event) => onAddKeyword(area)
-                }, " + ", 8, _hoisted_37$1)
+                }, " + ", 8, _hoisted_43$1)
               ])) : createCommentVNode("", true),
-              createBaseVNode("div", _hoisted_38$1, [
+              createBaseVNode("div", _hoisted_44$1, [
                 (openBlock(true), createElementBlock(Fragment, null, renderList(filteredKeywords(area), (word) => {
                   return openBlock(), createElementBlock("span", {
-                    key: word,
+                    key: "own-" + word,
                     class: "area-settings__keyword"
                   }, [
                     createTextVNode(toDisplayString(word) + " ", 1),
+                    usesShared.value ? (openBlock(), createElementBlock("span", _hoisted_45$1, toDisplayString(unref(thisListTag)), 1)) : createCommentVNode("", true),
+                    editsShared.value ? (openBlock(), createElementBlock("button", {
+                      key: 1,
+                      class: "area-settings__keyword-move",
+                      title: unref(moveToSharedTitle),
+                      onClick: ($event) => onMoveKeywordToShared(area, word)
+                    }, " ⇄ ", 8, _hoisted_46$1)) : createCommentVNode("", true),
                     canEdit.value ? (openBlock(), createElementBlock("button", {
-                      key: 0,
+                      key: 2,
                       class: "area-settings__keyword-remove",
                       onClick: ($event) => onRemoveKeyword(area, word)
-                    }, "✕", 8, _hoisted_39$1)) : createCommentVNode("", true)
+                    }, "✕", 8, _hoisted_47$1)) : createCommentVNode("", true)
                   ]);
                 }), 128)),
-                filteredKeywords(area).length === 0 ? (openBlock(), createElementBlock("span", _hoisted_40$1, toDisplayString(unref(noKeywordsText)), 1)) : createCommentVNode("", true)
+                (openBlock(true), createElementBlock(Fragment, null, renderList(filteredShared(area), (word) => {
+                  return openBlock(), createElementBlock("span", {
+                    key: "shared-" + word,
+                    class: "area-settings__keyword area-settings__keyword--shared"
+                  }, [
+                    createTextVNode(toDisplayString(word) + " ", 1),
+                    createBaseVNode("span", _hoisted_48$1, toDisplayString(unref(sharedTag)), 1),
+                    editsShared.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [
+                      createBaseVNode("button", {
+                        class: "area-settings__keyword-move",
+                        title: unref(moveToListTitle),
+                        onClick: ($event) => onMoveKeywordToList(area, word)
+                      }, " ⇄ ", 8, _hoisted_49$1),
+                      createBaseVNode("button", {
+                        class: "area-settings__keyword-remove",
+                        onClick: ($event) => onRemoveShared(area, word)
+                      }, "✕", 8, _hoisted_50$1)
+                    ], 64)) : createCommentVNode("", true)
+                  ]);
+                }), 128)),
+                filteredKeywords(area).length + filteredShared(area).length === 0 ? (openBlock(), createElementBlock("span", _hoisted_51$1, toDisplayString(unref(noKeywordsText)), 1)) : createCommentVNode("", true)
               ])
             ])) : createCommentVNode("", true)
           ]);
@@ -17268,7 +17453,7 @@ const _sfc_main$b = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const AreaKeywordsSettings = /* @__PURE__ */ _export_sfc$1(_sfc_main$b, [["__scopeId", "data-v-696d08c1"]]);
+const AreaKeywordsSettings = /* @__PURE__ */ _export_sfc$1(_sfc_main$b, [["__scopeId", "data-v-119b6b60"]]);
 const _sfc_main$a = /* @__PURE__ */ defineComponent({
   __name: "ListSortSettings",
   setup(__props) {
@@ -18552,12 +18737,17 @@ const _hoisted_40 = { value: 0 };
 const _hoisted_41 = { value: 1 };
 const _hoisted_42 = { class: "share-modal__link-option" };
 const _hoisted_43 = ["checked"];
-const _hoisted_44 = { class: "share-modal__link-option" };
-const _hoisted_45 = { class: "share-modal__link-password-row" };
-const _hoisted_46 = ["placeholder"];
-const _hoisted_47 = { class: "share-modal__link-option" };
-const _hoisted_48 = ["value", "min"];
-const _hoisted_49 = {
+const _hoisted_44 = {
+  key: 0,
+  class: "share-modal__link-option"
+};
+const _hoisted_45 = ["checked"];
+const _hoisted_46 = { class: "share-modal__link-option" };
+const _hoisted_47 = { class: "share-modal__link-password-row" };
+const _hoisted_48 = ["placeholder"];
+const _hoisted_49 = { class: "share-modal__link-option" };
+const _hoisted_50 = ["value", "min"];
+const _hoisted_51 = {
   key: 4,
   class: "share-modal__empty"
 };
@@ -18597,6 +18787,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
     const deleteLinkText = translate("shopping_list", "Delete public link");
     const showQrText = translate("shopping_list", "Show QR code");
     const showNamesLabel = translate("shopping_list", "Show members' names");
+    const requireGuestNameLabel = translate("shopping_list", "Guests must give a name");
     const hideQrText = translate("shopping_list", "Hide QR code");
     const qrAltText = translate("shopping_list", "QR code of the public link");
     const inviteCodeText = translate("shopping_list", "Invite code");
@@ -18712,6 +18903,11 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
         await sharesStore.updateLinkShare(linkShare.value.id, props.listId, { showNames });
       }
     }
+    async function onRequireGuestNameChange(requireGuestName) {
+      if (linkShare.value) {
+        await sharesStore.updateLinkShare(linkShare.value.id, props.listId, { requireGuestName });
+      }
+    }
     async function onSetPassword() {
       if (linkShare.value && linkPassword.value) {
         await sharesStore.updateLinkShare(linkShare.value.id, props.listId, { password: linkPassword.value });
@@ -18738,7 +18934,7 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", {
         class: "share-overlay",
-        onClick: _cache[8] || (_cache[8] = withModifiers(($event) => _ctx.$emit("close"), ["self"]))
+        onClick: _cache[9] || (_cache[9] = withModifiers(($event) => _ctx.$emit("close"), ["self"]))
       }, [
         createBaseVNode("div", _hoisted_1$1, [
           createBaseVNode("div", _hoisted_2$1, [
@@ -18874,15 +19070,23 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                     onChange: _cache[5] || (_cache[5] = ($event) => onShowNamesChange($event.target.checked))
                   }, null, 40, _hoisted_43)
                 ]),
-                createBaseVNode("label", _hoisted_44, [
+                linkShare.value.permission >= 1 ? (openBlock(), createElementBlock("label", _hoisted_44, [
+                  createTextVNode(toDisplayString(unref(requireGuestNameLabel)) + " ", 1),
+                  createBaseVNode("input", {
+                    type: "checkbox",
+                    checked: linkShare.value.requireGuestName === true,
+                    onChange: _cache[6] || (_cache[6] = ($event) => onRequireGuestNameChange($event.target.checked))
+                  }, null, 40, _hoisted_45)
+                ])) : createCommentVNode("", true),
+                createBaseVNode("label", _hoisted_46, [
                   createTextVNode(toDisplayString(unref(passwordLabel)) + " ", 1),
-                  createBaseVNode("div", _hoisted_45, [
+                  createBaseVNode("div", _hoisted_47, [
                     withDirectives(createBaseVNode("input", {
-                      "onUpdate:modelValue": _cache[6] || (_cache[6] = ($event) => linkPassword.value = $event),
+                      "onUpdate:modelValue": _cache[7] || (_cache[7] = ($event) => linkPassword.value = $event),
                       type: "password",
                       placeholder: linkShare.value.hasPassword ? unref(passwordSetText) : unref(passwordPlaceholder),
                       class: "share-modal__link-input"
-                    }, null, 8, _hoisted_46), [
+                    }, null, 8, _hoisted_48), [
                       [vModelText, linkPassword.value]
                     ]),
                     linkPassword.value ? (openBlock(), createElementBlock("button", {
@@ -18897,15 +19101,15 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
                     }, toDisplayString(unref(removeText)), 1)) : createCommentVNode("", true)
                   ])
                 ]),
-                createBaseVNode("label", _hoisted_47, [
+                createBaseVNode("label", _hoisted_49, [
                   createTextVNode(toDisplayString(unref(expiryLabel)) + " ", 1),
                   createBaseVNode("input", {
                     type: "date",
                     value: linkShare.value.expiresAt?.split("T")[0] ?? "",
                     min: unref(todayStr),
                     class: "share-modal__link-input",
-                    onChange: _cache[7] || (_cache[7] = ($event) => onExpiryChange($event.target.value))
-                  }, null, 40, _hoisted_48)
+                    onChange: _cache[8] || (_cache[8] = ($event) => onExpiryChange($event.target.value))
+                  }, null, 40, _hoisted_50)
                 ])
               ]),
               createBaseVNode("button", {
@@ -18914,14 +19118,25 @@ const _sfc_main$3 = /* @__PURE__ */ defineComponent({
               }, toDisplayString(unref(deleteLinkText)), 1)
             ]))
           ])) : createCommentVNode("", true),
-          shares.value.length === 0 && searchQuery.value.length === 0 && !linkShare.value ? (openBlock(), createElementBlock("div", _hoisted_49, toDisplayString(unref(emptyText)), 1)) : createCommentVNode("", true)
+          shares.value.length === 0 && searchQuery.value.length === 0 && !linkShare.value ? (openBlock(), createElementBlock("div", _hoisted_51, toDisplayString(unref(emptyText)), 1)) : createCommentVNode("", true)
         ])
       ]);
     };
   }
 });
-const ShareDialog = /* @__PURE__ */ _export_sfc$1(_sfc_main$3, [["__scopeId", "data-v-68c481e8"]]);
+const ShareDialog = /* @__PURE__ */ _export_sfc$1(_sfc_main$3, [["__scopeId", "data-v-47a09943"]]);
 const notes = [
+  {
+    version: "1.16.0",
+    title: "Dashboard widgets, undo and shared keywords",
+    items: [
+      "There are two widgets for the Nextcloud dashboard. Shopping lists shows what is left on each list, and Shopping items lets you check off and add items on one list. Turn them on with Customize at the bottom of the dashboard.",
+      "Deleting an item, Delete all and Restore all can now be undone, with an Undo button that stays for 10 seconds.",
+      "A list can use one set of keywords shared across all of your lists. New lists have it on, and for an existing list you turn on Use my shared keywords in its settings.",
+      "A public link that can edit can ask guests for their name before they add or check off items."
+    ],
+    link: "https://github.com/otherworld-dev/Shopping-List/blob/main/shopping_list/CHANGELOG.md"
+  },
   {
     version: "1.15.0",
     title: "Copy to another list, and notifications",
@@ -19132,9 +19347,9 @@ function usePush() {
   if (hasPushServer) {
     try {
       __vitePreload(async () => {
-        const { listen } = await import("./index-aVGx_bNd.chunk.mjs").then((n) => n.i);
+        const { listen } = await import("./index-CkpmUUbg.chunk.mjs").then((n) => n.i);
         return { listen };
-      }, true ? __vite__mapDeps([0,1,2]) : void 0, import.meta.url).then(({ listen }) => {
+      }, true ? __vite__mapDeps([0,1,2,3,4]) : void 0, import.meta.url).then(({ listen }) => {
         listen("shopping_list_item_update", () => {
           if (listsStore.currentListId) {
             itemsStore.fetchByList(listsStore.currentListId);

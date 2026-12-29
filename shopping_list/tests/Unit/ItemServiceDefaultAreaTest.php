@@ -84,4 +84,25 @@ class ItemServiceDefaultAreaTest extends TestCase {
 
 		self::assertNull($this->service->update(7, ['shopAreaId' => null], 'ben')->getShopAreaId());
 	}
+
+	/** An older phone knows nothing of shared keywords, so the server tries its own before the default (#72). */
+	public function testAnItemSentWithNoAreaIsMatchedByTheServersKeywordsFirst(): void {
+		$this->areas->method('detectArea')->with(1, 'Oat milk')->willReturn(4);
+		$this->areas->expects(self::never())->method('defaultAreaFor');
+
+		self::assertSame(4, $this->service->create(1, 'Oat milk', null, null, null, 'ben')->getShopAreaId());
+	}
+
+	public function testAnExplicitNoAreaIsNotMatchedByKeyword(): void {
+		$this->areas->expects(self::never())->method('detectArea');
+		$this->areas->method('defaultAreaFor')->willReturn(null);
+
+		self::assertNull($this->service->create(1, 'Oat milk', null, null, null, 'ben', true)->getShopAreaId());
+	}
+
+	public function testTheUserIsPassedOnWhenAKeywordIsLearned(): void {
+		$this->areas->expects(self::once())->method('learnKeyword')->with(1, 5, 'Batteries', 'ben');
+
+		$this->service->create(1, 'Batteries', null, null, 5, 'ben', true);
+	}
 }

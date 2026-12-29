@@ -18,6 +18,8 @@ use OCP\AppFramework\Db\Entity;
  * @method void setUpdatedAt(\DateTime $updatedAt)
  * @method int|null getDefaultAreaId()
  * @method void setDefaultAreaId(?int $defaultAreaId)
+ * @method bool|null getUseSharedKeywords()
+ * @method void setUseSharedKeywords(?bool $useSharedKeywords)
  */
 class ShoppingList extends Entity implements JsonSerializable {
 	protected $userId;
@@ -26,6 +28,8 @@ class ShoppingList extends Entity implements JsonSerializable {
 	protected $updatedAt;
 	/** The shop area a new item goes to when no keyword puts it anywhere, or null for none. */
 	protected $defaultAreaId;
+	/** Whether the list also matches on its owner's shared keywords; null (never set) means no. */
+	protected $useSharedKeywords;
 
 	/** @var int Computed permission level for current user */
 	private int $permission = 1;
@@ -47,6 +51,7 @@ class ShoppingList extends Entity implements JsonSerializable {
 		$this->addType('createdAt', 'datetime');
 		$this->addType('updatedAt', 'datetime');
 		$this->addType('defaultAreaId', 'integer');
+		$this->addType('useSharedKeywords', 'boolean');
 	}
 
 	public function setPermission(int $permission): void {
@@ -99,6 +104,7 @@ class ShoppingList extends Entity implements JsonSerializable {
 			'isPinned' => $this->isPinned,
 			'position' => $this->position,
 			'defaultShopAreaId' => $this->defaultAreaId,
+			'useSharedKeywords' => $this->useSharedKeywords === true,
 			'uncheckedCount' => $this->uncheckedCount,
 			'createdAt' => $this->createdAt?->format(\DateTimeInterface::ATOM),
 			'updatedAt' => $this->updatedAt?->format(\DateTimeInterface::ATOM),

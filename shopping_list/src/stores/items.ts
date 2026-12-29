@@ -4,20 +4,77 @@ import { api } from '../composables/useApi'
 import type { Item } from '../types'
 import { useListsStore } from './lists'
 import { useShopAreasStore } from './shopAreas'
-import { showError, showSuccess } from '@nextcloud/dialogs'
-import { t } from '@nextcloud/l10n'
+import { showError, showSuccess, showUndo } from '@nextcloud/dialogs'
+import { n, t } from '@nextcloud/l10n'
 import { findCheckedMatch, findMatchingItem, mergeQuantities, pluralizeName } from '../utils/itemMerge'
 import { enqueue } from '../offline/mutationQueue'
 import { useNetworkStatus, isNetworkError } from '../offline/networkStatus'
 import { markServerFetched } from '../offline/piniaPlugin'
 import { shrinkImage } from '../utils/shrinkImage'
 import { clearImageKeys, spreadImageKey } from '../utils/imageSpread'
-import { NO_TICK, tickFrom } from '../utils/tickFields'
+import { NO_TICK, tickFrom, type Tick } from '../utils/tickFields'
+import { applyPending, reinsert, type PendingChange } from '../utils/pendingChanges'
 
 // Ids of items whose photo is being uploaded. Deliberately outside the store's
 // state: the offline plugin snapshots state to IndexedDB as JSON, and a stale
 // "uploading" flag must never come back after a reload.
 const imageUploads = ref<Record<number, true>>({})
+
+// Deletes and "Restore all" wait for their Undo toast to go before they reach
+// the server, so Undo only has to put things back on screen. Outside the
+// store's state for the same reason as imageUploads: nothing here may come
+// back from IndexedDB after a reload.
+const pendingChanges: PendingChange[] = []
+const pendingFinishes = new Map<() => Promise<void>, number>()
+
+// Leaving the page before a toast has gone sends what is waiting at once.
+if (typeof window !== 'undefined') {
+	window.addEventListener('pagehide', () => {
+		for (const finish of [...pendingFinishes.keys()]) finish()
+	})
+}
+
+/**
+ * Send what is waiting on a list before a newer change to it, so a late
+ * "Restore all" never unticks an item ticked after it.
+ */
+async function flushPending(listId: number) {
+	const finishes = [...pendingFinishes].filter(([, id]) => id === listId).map(([finish]) => finish)
+	await Promise.all(finishes.map(finish => finish()))
+}
+
+/**
+ * Show a change with an Undo toast. When the toast goes without Undo, `send`
+ * runs; it returns false when the server refused, and the change is undone.
+ */
+function holdForUndo(change: PendingChange, text: string, send: () => Promise<boolean>, undo: () => void) {
+	pendingChanges.push(change)
+	let undone = false
+	let finished = false
+	const drop = () => {
+		const index = pendingChanges.indexOf(change)
+		if (index !== -1) pendingChanges.splice(index, 1)
+	}
+	let toast: ReturnType<typeof showUndo> | null = null
+	const finish = async () => {
+		if (finished) return
+		finished = true
+		pendingFinishes.delete(finish)
+		// Sent early: an Undo left on screen would do nothing
+		toast?.hideToast()
+		if (undone) {
+			drop()
+			undo()
+			return
+		}
+		// Keep laying the change over refetches until the server has it
+		const sent = await send()
+		drop()
+		if (!sent) undo()
+	}
+	pendingFinishes.set(finish, change.listId)
+	toast = showUndo(text, () => { undone = true; finish() }, { onRemove: () => { finish() } })
+}
 
 export const useItemsStore = defineStore('items', () => {
 	const itemsByList = ref<Record<number, Item[]>>({})
@@ -56,7 +113,7 @@ export const useItemsStore = defineStore('items', () => {
 		}
 		try {
 			const response = await api.items.getAll(listId)
-			itemsByList.value[listId] = response.data.ocs.data
+			itemsByList.value[listId] = applyPending(listId, response.data.ocs.data, pendingChanges)
 			markServerFetched('items')
 		} catch (e) {
 			// Only show error if we have no cached data
@@ -252,6 +309,8 @@ export const useItemsStore = defineStore('items', () => {
 			Object.assign(item, NO_TICK)
 		}
 
+		await flushPending(listId)
+
 		if (!isOnline.value) {
 			await enqueue({ type: 'item.check', listId, itemId: id, payload: { checked: item.checked } })
 			return
@@ -281,30 +340,44 @@ export const useItemsStore = defineStore('items', () => {
 		const index = items.findIndex(i => i.id === id)
 		if (index === -1) return
 
-		// Optimistic delete
+		// Optimistic delete; the server hears of it once the Undo toast goes
 		const removed = items.splice(index, 1)[0]
 
+		holdForUndo(
+			{ listId, hide: new Set([id]) },
+			t('shopping_list', '"{name}" deleted', { name: removed.name }),
+			() => sendDelete(listId, id),
+			() => putBack(listId, [{ index, item: removed }]),
+		)
+	}
+
+	async function sendDelete(listId: number, id: number): Promise<boolean> {
+		// Don't queue deletes for temp items that haven't been synced yet
 		if (!isOnline.value) {
-			// Don't queue deletes for temp items that haven't been synced yet
 			if (id > 0) {
 				await enqueue({ type: 'item.delete', listId, itemId: id, payload: {} })
 			}
-			return
+			return true
 		}
 
 		try {
 			await api.items.delete(listId, id)
 		} catch (e) {
-			if (isNetworkError(e)) {
-				if (id > 0) {
-					await enqueue({ type: 'item.delete', listId, itemId: id, payload: {} })
-				}
-			} else {
-				items.splice(index, 0, removed)
+			if (!isNetworkError(e)) {
 				showError(t('shopping_list', 'Failed to delete item'))
 				console.error(e)
+				return false
+			}
+			if (id > 0) {
+				await enqueue({ type: 'item.delete', listId, itemId: id, payload: {} })
 			}
 		}
+		return true
+	}
+
+	/** Undo a delete. A refetch may have replaced the array in the meantime. */
+	function putBack(listId: number, removed: Array<{ index: number, item: Item }>) {
+		itemsByList.value[listId] = reinsert(itemsByList.value[listId] ?? [], removed)
 	}
 
 	async function move(listId: number, id: number, targetListId: number) {
@@ -396,56 +469,91 @@ export const useItemsStore = defineStore('items', () => {
 	}
 
 	async function clearChecked(listId: number) {
+		await flushPending(listId)
 		const items = itemsByList.value[listId] ?? []
-		const previousItems = [...items]
+		const removed = items
+			.map((item, index) => ({ index, item }))
+			.filter(r => r.item.checked)
+		if (removed.length === 0) return
 
-		// Optimistic
+		// Optimistic; the server hears of it once the Undo toast goes
 		itemsByList.value[listId] = items.filter(i => !i.checked)
 
+		holdForUndo(
+			{ listId, hide: new Set(removed.map(r => r.item.id)) },
+			n('shopping_list', '%n checked-off item deleted', '%n checked-off items deleted', removed.length),
+			() => sendClearChecked(listId),
+			() => putBack(listId, removed),
+		)
+	}
+
+	async function sendClearChecked(listId: number): Promise<boolean> {
 		if (!isOnline.value) {
 			await enqueue({ type: 'item.clearChecked', listId, payload: {} })
-			return
+			return true
 		}
 
 		try {
 			await api.items.clearChecked(listId)
 		} catch (e) {
-			if (isNetworkError(e)) {
-				await enqueue({ type: 'item.clearChecked', listId, payload: {} })
-			} else {
-				itemsByList.value[listId] = previousItems
+			if (!isNetworkError(e)) {
 				showError(t('shopping_list', 'Failed to clear checked items'))
 				console.error(e)
+				return false
 			}
+			await enqueue({ type: 'item.clearChecked', listId, payload: {} })
 		}
+		return true
 	}
 
 	async function uncheckAll(listId: number) {
+		await flushPending(listId)
 		const items = itemsByList.value[listId] ?? []
-		const previousStates = items.map(i => ({ id: i.id, checked: i.checked }))
+		const ticked = new Map<number, Tick & { updatedAt: string }>()
+		for (const item of items) {
+			if (item.checked) ticked.set(item.id, { ...tickFrom(item), updatedAt: item.updatedAt })
+		}
+		if (ticked.size === 0) return
 
-		// Optimistic
-		items.forEach(i => { i.checked = false })
+		// Optimistic; the server hears of it once the Undo toast goes
+		for (const item of items) {
+			if (item.checked) {
+				item.checked = false
+				Object.assign(item, NO_TICK)
+			}
+		}
 
+		holdForUndo(
+			{ listId, uncheck: new Set(ticked.keys()) },
+			n('shopping_list', '%n item put back on the list', '%n items put back on the list', ticked.size),
+			() => sendUncheckAll(listId),
+			() => {
+				// Tick them again as they were, who ticked them included
+				for (const item of itemsByList.value[listId] ?? []) {
+					const before = ticked.get(item.id)
+					if (before && !item.checked) Object.assign(item, { checked: true, ...before })
+				}
+			},
+		)
+	}
+
+	async function sendUncheckAll(listId: number): Promise<boolean> {
 		if (!isOnline.value) {
 			await enqueue({ type: 'item.uncheckAll', listId, payload: {} })
-			return
+			return true
 		}
 
 		try {
 			await api.items.uncheckAll(listId)
 		} catch (e) {
-			if (isNetworkError(e)) {
-				await enqueue({ type: 'item.uncheckAll', listId, payload: {} })
-			} else {
-				previousStates.forEach(({ id, checked }) => {
-					const item = items.find(i => i.id === id)
-					if (item) item.checked = checked
-				})
+			if (!isNetworkError(e)) {
 				showError(t('shopping_list', 'Failed to uncheck items'))
 				console.error(e)
+				return false
 			}
+			await enqueue({ type: 'item.uncheckAll', listId, payload: {} })
 		}
+		return true
 	}
 
 	/** Replace a temp ID with the real server ID after sync */

@@ -363,5 +363,33 @@ class BackupSerializerTest extends TestCase {
 		$parsed = $this->serializer->parse(['version' => 1, 'lists' => [['title' => 'Weekly shop']]]);
 
 		self::assertNull($parsed[0]['defaultArea']);
+		self::assertFalse($parsed[0]['useSharedKeywords']);
+		self::assertSame([], $this->serializer->parseSharedKeywords(['version' => 1, 'lists' => []]));
+	}
+
+	public function testSharedKeywordsRoundTrip(): void {
+		$list = new ShoppingList();
+		$list->setId(7);
+		$list->setTitle('Weekly shop');
+		$list->setUseSharedKeywords(true);
+
+		$exported = $this->serializer->serialize(
+			[$list], [], [], [], [], new DateTime('2026-12-01T09:00:00+00:00'),
+			['dairy' => ['milk', 'cream'], '7' => ['seven up']],
+		);
+		$decoded = json_decode(json_encode($exported), true);
+
+		self::assertTrue($this->serializer->parse($decoded)[0]['useSharedKeywords']);
+		self::assertSame(
+			['dairy' => ['milk', 'cream'], '7' => ['seven up']],
+			$this->serializer->parseSharedKeywords($decoded),
+		);
+	}
+
+	public function testMalformedSharedKeywordsAreSkipped(): void {
+		self::assertSame(['dairy' => ['milk']], $this->serializer->parseSharedKeywords([
+			'sharedKeywords' => ['dairy' => [' Milk ', 'milk', '', 3], 'bad' => 'milk', ' ' => ['x']],
+		]));
+		self::assertSame([], $this->serializer->parseSharedKeywords(['sharedKeywords' => 'nope']));
 	}
 }
