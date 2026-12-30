@@ -20,7 +20,7 @@ Official companion Android app: [Google Play](https://play.google.com/store/apps
 	<donation type="other" title="Support on Ko-fi">https://ko-fi.com/P5P31KQRF1</donation>
 	<dependencies>
 		<lib>intl</lib>
-		<nextcloud min-version="30" max-version="35"/>
+		<nextcloud min-version="33" max-version="35"/>
 	</dependencies>
 	<navigations>
 		<navigation>

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Nextcloud 33 or later is now needed. Nextcloud 30, 31 and 32 are no longer
+  supported by Nextcloud, and new installs of 1.16.0 failed on them
+
 ## [1.16.0] - 2026-12-29
 
 ### Added

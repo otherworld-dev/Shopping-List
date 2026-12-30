@@ -40,8 +40,8 @@ Shopping List is developed by Otherworld Dev. These are the **official** links â
 
 ## Requirements
 
-- Nextcloud 30 or later
-- PHP 8.1 or later
+- Nextcloud 33 or later
+- PHP 8.2 or later
 
 ## Installation
 
