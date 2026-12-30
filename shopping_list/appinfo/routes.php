@@ -52,6 +52,11 @@ return [
 		['name' => 'item_image#upload', 'url' => '/api/v1/lists/{listId}/items/{id}/image', 'verb' => 'POST'],
 		['name' => 'item_image#remove', 'url' => '/api/v1/lists/{listId}/items/{id}/image', 'verb' => 'DELETE'],
 
+		// Reading a list from a photo, with the server's own AI
+		['name' => 'scan#create', 'url' => '/api/v1/scans', 'verb' => 'POST'],
+		['name' => 'scan#show', 'url' => '/api/v1/scans/{id}', 'verb' => 'GET'],
+		['name' => 'scan#destroy', 'url' => '/api/v1/scans/{id}', 'verb' => 'DELETE'],
+
 		// Shares
 		['name' => 'share#index', 'url' => '/api/v1/lists/{listId}/shares', 'verb' => 'GET'],
 		['name' => 'share#create', 'url' => '/api/v1/lists/{listId}/shares', 'verb' => 'POST'],

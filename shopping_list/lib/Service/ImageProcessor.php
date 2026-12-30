@@ -31,7 +31,7 @@ class ImageProcessor {
 	 * @throws ImageTooLargeException over the byte, pixel or memory limit
 	 * @throws InvalidImageException not an image GD can read
 	 */
-	public function process(string $raw): ProcessedImage {
+	public function process(string $raw, int $maxSide = self::MAX_SIDE): ProcessedImage {
 		if ($raw === '') {
 			throw new InvalidImageException('Empty upload');
 		}
@@ -58,8 +58,8 @@ class ImageProcessor {
 			throw new InvalidImageException('Could not decode image');
 		}
 
-		$full = $this->scaleDown($source, self::MAX_SIDE);
-		// When the original was larger than MAX_SIDE this frees it before
+		$full = $this->scaleDown($source, $maxSide);
+		// When the original was larger than $maxSide this frees it before
 		// rotating; otherwise $full is the same image and nothing is lost.
 		unset($source);
 		if ($type === IMAGETYPE_JPEG) {

@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Read a shopping list from a photo, for the Android app. The photo is read by
+  the AI your administrator has set up in Nextcloud (the "Analyze images" task,
+  Nextcloud 32 or later) and deleted as soon as it has been. Without one the
+  option is not offered. Items that are crossed out may still be read, so check
+  the result before adding it
+
 ## [1.16.0] - 2026-12-29
 
 ### Added
