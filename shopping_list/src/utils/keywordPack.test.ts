@@ -38,6 +38,10 @@ describe('English keyword pack', () => {
 		['Toilet rolls', 'Household'],
 		['Braising steak', 'Meat & Seafood'],
 		['Sweet potatoes', 'Produce'],
+		['Mac & Cheese', 'General'],
+		['On the menu Mac & Cheese', 'Frozen'],
+		['Butter chicken', 'Frozen'],
+		['Fish & chips', 'Frozen'],
 	])('puts %s in %s', (item, area) => {
 		expect(areaName(item)).toBe(area)
 	})
