@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: shopping-list-for-nextcloud\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-05-11 21:00+0000\n"
-"PO-Revision-Date: 2026-12-30 10:58\n"
+"PO-Revision-Date: 2026-12-30 12:08\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -19,7 +19,7 @@ msgstr ""
 
 #: src/App.vue
 msgid "No list selected"
-msgstr "Keine Liste gewählt"
+msgstr "Keine Liste ausgewählt"
 
 #: src/App.vue
 msgid "Select a list from the sidebar or create a new one"
@@ -67,11 +67,11 @@ msgstr "Listeneinstellungen"
 
 #: src/components/AreaKeywordsSettings.vue
 msgid "Shop areas"
-msgstr "Shopkategorien"
+msgstr "Warenkategorien"
 
 #: src/components/AreaKeywordsSettings.vue
 msgid "Manage shop areas, keywords, and display order. Keywords auto-detect which area an item belongs to when added or pasted."
-msgstr "Shopkategorien, Stichwörter und Anzeigereihenfolge verwalten. Stichwort-Erkennung weist Artikel automatisch einem Bereich zu, wenn sie hinzugefügt werden."
+msgstr "Warenkategorien, Stichwörter und Anzeigereihenfolge verwalten. Die Stichwort-Erkennung weist Artikel automatisch einem Bereich zu, wenn sie hinzugefügt werden."
 
 #: src/components/AreaKeywordsSettings.vue
 msgid "Search keywords..."
@@ -666,7 +666,7 @@ msgstr "Fehler beim Aktualisieren der Shopkategorie"
 
 #: src/stores/shopAreas.ts
 msgid "Failed to delete shop area"
-msgstr "Fehler beim Löschen der Shopkategorie"
+msgstr "Fehler beim Löschen der Warenkategorie"
 
 #: src/stores/shopAreas.ts
 msgid "Failed to update shared keywords"
@@ -1040,29 +1040,29 @@ msgstr "Neuigkeiten"
 #. Title of the dashboard widget that shows the user's lists.
 #: lib/Dashboard/ListsWidget.php
 msgid "Shopping lists"
-msgstr ""
+msgstr "Einkaufslisten"
 
 #. Title of the dashboard widget that shows the items on one list.
 #: lib/Dashboard/ListItemsWidget.php
 msgid "Shopping items"
-msgstr ""
+msgstr "Einzukaufen"
 
 #. "Shopping List" is the name of the app.
 #: lib/Dashboard/ListsWidget.php src/components/DashboardList.vue
 msgid "Open Shopping List"
-msgstr ""
+msgstr "Einkaufsliste öffnen"
 
 #: lib/Dashboard/ListsWidget.php src/components/DashboardList.vue
 msgid "Nothing to buy"
-msgstr ""
+msgstr "Nichts einzukaufen"
 
 #: src/components/DashboardList.vue
 msgid "No shopping lists yet"
-msgstr ""
+msgstr "Noch keine Einkaufslisten"
 
 #: src/components/DashboardList.vue
 msgid "Choose a list"
-msgstr ""
+msgstr "Liste auswählen"
 
 #: src/components/DashboardList.vue
 msgid "Open list"
@@ -1072,6 +1072,6 @@ msgstr "Liste öffnen"
 #: lib/Dashboard/ListsWidget.php
 msgid "%n left: %s"
 msgid_plural "%n left: %s"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%n übrig: %s"
+msgstr[1] "%n übrig: %s"
 
