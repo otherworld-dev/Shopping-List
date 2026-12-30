@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- More English shop area keywords, about 590 of them. Common items that had none
+- More English shop area keywords, about 350 of them. Common items that had none
   now find their area, and ones that went to the wrong area find the right one,
   apple juice was going to Produce and hand cream to Dairy. New lists have them
   from the start, existing lists get them by loading the keywords for your
