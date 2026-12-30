@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: shopping-list-for-nextcloud\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-05-11 21:00+0000\n"
-"PO-Revision-Date: 2026-12-29 03:37\n"
+"PO-Revision-Date: 2026-12-30 10:58\n"
 "Last-Translator: \n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -1066,7 +1066,7 @@ msgstr ""
 
 #: src/components/DashboardList.vue
 msgid "Open list"
-msgstr ""
+msgstr "Liste öffnen"
 
 #. Under a list's name on the dashboard. %n is how many items are left to buy, %s is the first few of them, "Milk, Bread, Eggs".
 #: lib/Dashboard/ListsWidget.php
