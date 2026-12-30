@@ -4,6 +4,8 @@ files:
   - source: /shopping_list/resources/keywords/en.json
     translation: /shopping_list/resources/keywords/%two_letters_code%.json
     type: json
+    # Each language has a list of its own, which a change to the English one doesn't make wrong
+    update_option: update_without_changes
   - source: /shopping_list/resources/parsing/en.json
     translation: /shopping_list/resources/parsing/%two_letters_code%.json
     type: json
