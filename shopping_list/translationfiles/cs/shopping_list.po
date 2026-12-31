@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: shopping-list-for-nextcloud\n"
 "Report-Msgid-Bugs-To: translations\\@example.com\n"
 "POT-Creation-Date: 2026-05-11 21:00+0000\n"
-"PO-Revision-Date: 2026-12-29 03:37\n"
+"PO-Revision-Date: 2026-12-31 11:17\n"
 "Last-Translator: \n"
 "Language-Team: Czech\n"
 "Language: cs_CZ\n"
@@ -698,7 +698,7 @@ msgstr "Smazání štítku se nezdařilo"
 
 #: lib/Service/ShopAreaService.php
 msgid "Produce"
-msgstr "Čerstvé produkty"
+msgstr "Ovoce a zelenina"
 
 #: lib/Service/ShopAreaService.php
 msgid "Dairy"
@@ -710,11 +710,11 @@ msgstr "Pekárna"
 
 #: lib/Service/ShopAreaService.php
 msgid "Meat & Seafood"
-msgstr "Maso a mořské plody"
+msgstr "Maso, uzeniny a ryby"
 
 #: lib/Service/ShopAreaService.php
 msgid "Frozen"
-msgstr "Mražené"
+msgstr "Mražené potraviny"
 
 #: lib/Service/ShopAreaService.php
 msgid "Beverages"
@@ -722,7 +722,7 @@ msgstr "Nápoje"
 
 #: lib/Service/ShopAreaService.php
 msgid "Snacks"
-msgstr "Chuťovky"
+msgstr "Sladkosti a pochutiny"
 
 #: lib/Service/ShopAreaService.php
 msgid "Household"
@@ -730,7 +730,7 @@ msgstr "Domácnost"
 
 #: lib/Service/ShopAreaService.php
 msgid "Personal Care"
-msgstr "Osobní péče"
+msgstr "Drogerie a osobní hygiena"
 
 #: lib/Service/ShopAreaService.php
 msgid "General"
@@ -738,7 +738,7 @@ msgstr "Obecné"
 
 #: lib/Service/ShopAreaService.php
 msgid "Pets"
-msgstr "Domácí mazlíčci"
+msgstr "Chovatelské potřeby"
 
 #: lib/Service/ShopAreaService.php
 msgid "Other"
@@ -932,7 +932,7 @@ msgstr "Stáhněte z Google Play"
 #. Shown in a notification in place of the name of someone on a public link who gave none
 #: lib/Notification/Notifier.php
 msgid "A guest"
-msgstr ""
+msgstr "Host"
 
 #: lib/Notification/Notifier.php
 msgid "Someone"
@@ -958,7 +958,7 @@ msgid "%1$s and %2$s added an item to %3$s"
 msgid_plural "%1$s and %2$s added %n items to %3$s"
 msgstr[0] ""
 msgstr[1] ""
-msgstr[2] ""
+msgstr[2] "%1$s a %2$s přidaly %n položek do %3$s"
 msgstr[3] ""
 
 #. %1$s is the most recent of three or more people who added the items, %2$s the list's name
