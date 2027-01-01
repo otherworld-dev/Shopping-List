@@ -23,6 +23,7 @@ Shopping List is developed by Otherworld Dev. These are the **official** links �
 - **Shop area grouping** — items grouped by aisle/department (Produce, Dairy, Bakery, etc.) with color-coded headers; click a header to collapse that area, and each list remembers which areas you folded away. Or sort A to Z, within each area or as one list
 - **Inline editing** — click any item to edit name or quantity in place
 - **Item photos** — optionally attach a photo to an item and see a thumbnail in the list; off by default, switch it on in the app's settings
+- **Lists from a photo** — in the Android app, take a photo of a written or printed list and add what's on it, read by the AI your administrator has set up in Nextcloud (32 or later); check the result first, as it can misread handwriting and may include items that are crossed out ([how to set it up](SCANNING.md))
 - **Ingredient parsing** — paste a recipe ingredient list and items are parsed automatically (e.g. "2 cups flour" splits into quantity and name)
 - **Area auto-detection** — new items are automatically assigned to a shop area based on configurable keyword mappings
 - **Duplicate merging** — adding an item that already exists merges the quantities instead of creating duplicates
@@ -42,6 +43,7 @@ Shopping List is developed by Otherworld Dev. These are the **official** links �
 
 - Nextcloud 30 or later
 - PHP 8.1 or later
+- For reading lists from a photo: Nextcloud 32 or later, with an AI connected that can read images, see [Setting up list scanning](SCANNING.md)
 
 ## Installation
 
